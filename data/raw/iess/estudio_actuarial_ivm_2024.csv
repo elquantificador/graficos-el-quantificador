@@ -1,0 +1,9 @@
+escenario,grupo,descripcion,balance_actuarial_usd,prima_equilibrio_pct,reserva_hasta
+PIB 2025,PIB,Producto interno bruto nominal de Ecuador en 2025,-130320600000,,
+Pesimista,Sin reforma,El Estado no aporta el 40% de las pensiones,-250351955294.05,43.51,2025
+Base,Sin reforma,"El Estado paga parte de su 40%, con atrasos y sin superar el 3% del PIB",-168543902810.38,32.83,2028
+Legal,Sin reforma,El Estado paga completo el 40% y la deuda histórica 2011-2023,-110951978530.51,25.31,2031
+Optimista,Sin reforma,Como el legal y con el patrimonio contable como reserva inicial,-109377782767.84,25.10,2032
+Comisión 2023,Con reforma,Parámetros de la Comisión Interdisciplinaria de 2023,-26657055254.90,23.59,2036
+Reforma urgente,Con reforma,Medidas de liquidez de corto plazo propuestas por el IESS,-29092215433.32,28.63,2038
+Reforma integral,Con reforma,Reforma estructural propuesta por el IESS,12399398235.28,24.31,2064
