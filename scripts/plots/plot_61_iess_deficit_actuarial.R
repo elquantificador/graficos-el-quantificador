@@ -35,6 +35,8 @@ plot_df <- datos |>
   )
 
 title_raw <- "Sin reformas, el déficit actuarial del IESS superaría el tamaño de toda la economía ecuatoriana"
+# Saltos manuales pedidos por Daniel: "IESS" va en la primera línea
+title_txt <- "Sin reformas, el déficit actuarial del IESS\nsuperaría el tamaño de toda la economía\necuatoriana"
 subtitle_raw <- "Déficit actuarial por escenario, 2025-2064, miles de millones de USD. Entre paréntesis, fin de las reservas"
 caption_raw <- paste(
   "Fuente: IESS, Valuación actuarial del Seguro IVM con corte a 2024 (2026); BCE.",
@@ -63,7 +65,7 @@ p_base <- ggplot2::ggplot(plot_df, ggplot2::aes(x = escenario, y = deficit_mm)) 
   ) +
   ggplot2::coord_cartesian(clip = "off") +
   ggplot2::labs(
-    title = wrap_title_house(title_raw),
+    title = title_txt,
     subtitle = wrap_subtitle_house(subtitle_raw),
     x = NULL,
     y = NULL,
