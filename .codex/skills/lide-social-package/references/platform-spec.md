@@ -158,7 +158,33 @@ Provide the link-bearing version of the social package for a broad audience. Fac
 - Use 0-3 relevant hashtags. Do not append a large hashtag block.
 - Keep New Dimensions or another promotion separate from analytical copy unless the Facebook post itself is promotional.
 
-## 6. Attribution and institutional hierarchy
+## 6. Threads
+
+### Purpose
+A short, conversational version of the finding for the Threads audience. It is published from @elquantificador at the same time as the other networks.
+
+### Rules
+- Maximum 500 characters per post. Aim for 200-400.
+- Usually one post. Use a short thread only when the package has more than two charts.
+- A link is allowed but optional. If the post links, use the full article URL.
+- 0-1 hashtag. Threads shows one topic tag per post.
+- Do not copy the X or Instagram text. Write it for Threads.
+- Up to 10 images per post. Use the same images and order as Instagram.
+
+## 7. Bluesky
+
+### Purpose
+A short version of the finding for the Bluesky audience. Bluesky posts cannot be scheduled, so they are published by hand or by the amplification task.
+
+### Rules
+- Hard limit: 300 characters per post, counting a link at its full length. Aim for 220-280.
+- Up to 4 images per post.
+- Every image needs alt text. Write it in `textos.md`, one line per image: the chart type, what it shows and one or two key values.
+- A link is optional. If the full URL does not fit, use the short form `elquantificador.org/visualizaciones` and keep the finding.
+- 0-2 hashtags.
+- Do not copy the X text. Bluesky does not count links as 23 characters.
+
+## 8. Attribution and institutional hierarchy
 
 When an identifiable analyst exists, give visible credit. Preferred conceptual hierarchy:
 
@@ -173,7 +199,7 @@ Acceptable attribution patterns include:
 
 Use the shortest form that preserves useful credit and provenance.
 
-## 7. New Dimensions and other promotion
+## 9. New Dimensions and other promotion
 
 Treat promotion as a distinct content object.
 
@@ -185,7 +211,7 @@ For New Dimensions:
 - prefer a separate X tweet and, on LinkedIn/Facebook, a separate closing paragraph or standalone post when the main content is analytical;
 - on Instagram, never include a raw promotional URL. Use the bio destination if applicable.
 
-## 8. Fact discipline
+## 10. Fact discipline
 
 Use the chart, article, or supplied analysis as the source of truth.
 
