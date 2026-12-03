@@ -1,6 +1,6 @@
 ---
 name: lide-social-media
-description: Publicar, corregir y amplificar los posts de El Quantificador y LIDE en LinkedIn, X, Instagram y Facebook a partir del paquete que deja lide-social-package. Publica con el navegador, da likes y reposts desde las otras cuentas, corrige posts y actualiza los enlaces en el sitio y el catálogo. No redacta textos ni hace artes: eso lo hace lide-social-package.
+description: Publicar, corregir y amplificar los posts de El Quantificador y LIDE en LinkedIn, X, Instagram, Facebook, Threads y Bluesky a partir del paquete que deja lide-social-package. Publica con el navegador, da likes y reposts desde las otras cuentas, corrige posts y actualiza los enlaces en el sitio y el catálogo. No redacta textos ni hace artes: eso lo hace lide-social-package.
 ---
 
 # Redes sociales de El Quantificador y LIDE
@@ -27,9 +27,10 @@ Archivos de apoyo:
 | Facebook | Página El Quantificador (id 101766768141723) | CM Lide (perfil que administra las páginas), página LIDE ("Laboratorio de Investigación para el Desarrollo del Ecuador"), New Dimensions, Bridges to the Future |
 | LinkedIn | Página El Quantificador (company 65035345) | LIDE Community Management (perfil), Ecuadorian Development Research Lab (LIDE) (página), New Dimensions, Bridges to the Future |
 | X | @ElQuantificador | @LaboratorioLIDE, @newdimension_ec. Se cambia con "Cambiar cuentas". |
+| Threads | @elquantificador (https://www.threads.com/@elquantificador) | No se amplifica |
+| Bluesky | elquantificador.bsky.social (https://bsky.app/profile/elquantificador.bsky.social) | No se amplifica |
 
-El Quantificador también tiene Threads (@elquantificador) y Bluesky
-(elquantificador.bsky.social). Úsalos solo si Daniel los pide.
+Threads y Bluesky van solo si Daniel los pide o si el paquete trae su texto.
 
 Meta business_id: 1285696443612615.
 
@@ -68,10 +69,24 @@ página ya está en línea (con `lide-web-review`, o viendo que la URL responde
   editor colaborativo del feed: al adjuntar un documento cambia el autor a la
   cuenta personal.
 - X: hasta 4 imágenes por post.
+- Threads: publica desde https://www.threads.com/ con @elquantificador, un
+  post nuevo con el texto de Threads y las imágenes en el mismo orden que
+  Instagram. No uses la publicación simultánea desde Instagram: el texto de
+  Instagram no es el de Threads. Guarda la URL del post.
+- Bluesky: no se puede programar. Se publica a mano o en la tarea de
+  amplificación. En https://bsky.app/, confirma que el perfil activo es
+  elquantificador.bsky.social. Antes de publicar, revisa el perfil: si hoy
+  ya hay un post con ese texto, no publiques otro. Abre "New post", usa el
+  parche de archivos de la sección 5 y sube hasta 4 imágenes en orden. Pon
+  a cada imagen su texto alternativo de `textos.md` con el botón ALT. Pega
+  el texto (máximo 300 caracteres; el contador no debe ponerse rojo) y
+  publica una vez. La URL es
+  `https://bsky.app/profile/elquantificador.bsky.social/post/<id>`.
 - Si piden publicar "mañana" sin hora, usa las 12:30, hora de Quito.
 - Después de publicar, confirma el aviso de éxito y guarda el enlace de cada
   post en `enlaces.json`, en la carpeta del paquete (`null` en las redes que
-  no salieron). Otras tareas leen ese archivo.
+  no salieron). Las claves son `linkedin`, `linkedin_urn`, `facebook`,
+  `instagram`, `x`, `threads` y `bluesky`. Otras tareas leen ese archivo.
 
 ## 4. Likes y reposts
 
@@ -106,7 +121,7 @@ ni lo adelantes: omite esa red y dilo en el reporte.
   "Reposted".
 - En Facebook, confirma el destino del compartido y espera el aviso "Your
   Post is successfully shared". Cerrar el diálogo no basta.
-- Threads no se amplifica.
+- Threads y Bluesky no se amplifican.
 - En un hilo de X, da like y repost al primer post. A los demás posts del
   hilo (artículo, promoción) solo dales like.
 - En X, cambia de cuenta con el menú de la cuenta abajo a la izquierda. Si
@@ -227,11 +242,13 @@ horas son de Daniel (hora Central; las 7:00 son las 8:00 en Quito):
 |---|---|---|
 | 5:30 | Merge del PR del gráfico y del PR del sitio, y deploy para que la página esté en línea | `quantificador-viz-publishing` |
 | 7:00 | Publicar desde el paquete en LinkedIn, Facebook, Instagram, X y Threads | Secciones 2, 3 y 5 |
-| 8:00 | Likes y reposts (y Bluesky, si Daniel lo pidió) | Secciones 4 y 5 |
+| 8:00 | Bluesky, si el paquete lo trae, y likes y reposts | Secciones 3, 4 y 5 |
 | 9:00 | Enlace de LinkedIn en el catálogo y en la página | Sección 7 |
 
 Cada tarea lee `enlaces.json` de la carpeta del paquete, que deja la de las
 7:00.
+
+Para crear las cuatro tareas, usa `lide-launch-scheduler`.
 
 El prompt de cada tarea debe ser corto. Lleva solo lo que cambia en cada
 lanzamiento: la fecha y la hora, qué tiene permiso de hacer y qué no, la

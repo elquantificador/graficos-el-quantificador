@@ -1,6 +1,6 @@
 ---
 name: lide-social-package
-description: Preparar el paquete de redes sociales de El Quantificador y LIDE a partir de gráficos, análisis, artículos o convocatorias de cursos. Redacta un texto distinto para LinkedIn, X, Instagram y Facebook, hace los artes y carruseles, valida X (280 caracteres ponderados) e Instagram (sin enlaces, máximo 5 hashtags) y deja todo en una carpeta lista para publicar. No publica: eso lo hace lide-social-media.
+description: Preparar el paquete de redes sociales de El Quantificador y LIDE a partir de gráficos, análisis, artículos o convocatorias de cursos. Redacta un texto distinto para LinkedIn, X, Instagram, Facebook, Threads y Bluesky, hace los artes y carruseles, valida X (280 caracteres ponderados) e Instagram (sin enlaces, máximo 5 hashtags) y deja todo en una carpeta lista para publicar. No publica: eso lo hace lide-social-media.
 ---
 
 # Paquete de redes de El Quantificador y LIDE
@@ -55,6 +55,12 @@ Reglas por red:
 | X | 280 caracteres ponderados por post, un tema por post en hilos | Sí (cuenta como 23) | 0 a 2 |
 | Instagram | 50 a 120 palabras, un solo texto aunque sea carrusel | Nunca. Usa "link en la bio" | 3 a 5, máximo 5, al final |
 | Facebook | 70 a 160 palabras | Sí, el enlace directo va aquí | 0 a 3 |
+| Threads | Hasta 500 caracteres; mejor 200 a 400 | Opcional, enlace completo | 0 a 1 |
+| Bluesky | Hasta 300 caracteres, el enlace cuenta completo | Opcional | 0 a 2 |
+
+Threads y Bluesky van solo si Daniel los pide. Bluesky no se puede programar
+y cada imagen lleva texto alternativo. Escríbelo en `textos.md`, una línea
+por imagen. Cuenta los caracteres de Bluesky antes de entregar.
 
 Valida antes de entregar:
 
