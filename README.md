@@ -92,10 +92,12 @@ En preparacion (borradores sin numero hasta su publicacion):
 - `57_b_arroz-incidencia-inflacion-ecuador.png` (incidencia de los diez productos con mayor aporte a la inflación mensual de octubre de 2026, IPC del INEC; carrusel del arroz; publicado en LinkedIn el 24 de noviembre de 2026)
 - `57_c_arroz-indice-precios-ecuador.png` (índice nacional de precios al consumidor del arroz y general, base 2014, enero de 2015 a junio de 2026, IPC del INEC, con franjas de eventos; carrusel del arroz; publicado en LinkedIn el 24 de noviembre de 2026)
 - `58_salario-basico-precio-capital-ecuador.png` (salario básico unificado frente a los índices de precios productor de maquinaria, computadoras y software de Estados Unidos, 2007 a 2026, con 2007 = 100; Gráfico 4 del artículo sobre el salario básico de $500)
-- `60_gana-menos-basico-sector-ecuador.png` (porcentaje de personas que trabajan y ganan menos de $482, por sector y con o sin empleo formal, ENEMDU de enero a mayo de 2026; Gráfico 3 del artículo sobre el salario básico de $500; pausado hasta enero de 2027)
-- `61_deficit-actuarial-iess-ecuador.png` (déficit actuarial a 40 años del Seguro de Invalidez, Vejez y Muerte del IESS en los escenarios sin reforma, frente al PIB de 2025; valuación actuarial con corte a diciembre de 2024)
+- `60_a_gana-menos-basico-sector-ecuador.png` (porcentaje de personas que trabajan y ganan menos de $482, por sector y con o sin empleo formal, ENEMDU de enero a mayo de 2026; Gráfico 3 del artículo sobre el salario básico de $500; pausado hasta enero de 2027)
+- `60_b_vab-por-trabajador-sector-ecuador.png` (variación del valor agregado por trabajador por sector frente a la del salario básico, 2017-2025; BCE, OIT-ILOSTAT y Ministerio del Trabajo; Gráfico 2 del artículo sobre el salario básico de $500; carrusel 60).
+- `60_c_presion-basico-sector-ecuador.png` (variación del valor agregado por trabajador, 2017-2025, frente a la parte de los formales que gana hasta el básico, ENEMDU de enero a mayo de 2026, por sector; Gráfico 5 del artículo sobre el salario básico de $500; carrusel 60).
+- `59_deficit-actuarial-iess-ecuador.png` (déficit actuarial a 40 años del Seguro de Invalidez, Vejez y Muerte del IESS en los escenarios sin reforma, frente al PIB de 2025; valuación actuarial con corte a diciembre de 2024)
 
-- `59_importaciones-colombia-ecuador.png` (fila 47 del pipeline; importaciones y exportaciones mensuales FOB con Colombia, enero de 2024 a septiembre de 2026, en dólares nominales, con el período de la tasa de seguridad sombreado)
+- `62_importaciones-colombia-ecuador.png` (fila 47 del pipeline; importaciones y exportaciones mensuales FOB con Colombia, enero de 2024 a septiembre de 2026, en dólares nominales, con el período de la tasa de seguridad sombreado)
 
 ## Notas sobre los datos
 
