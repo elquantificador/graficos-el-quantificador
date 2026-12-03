@@ -10,8 +10,10 @@
 
 - Registra aqui los graficos en estado `draft` mientras esten en preparacion y
   actualiza su estado cuando pasen la revision editorial y la validacion tecnica.
-- `62` (comercio con Colombia) esta en estado `draft`, programado para el
+- `61` (comercio con Colombia) esta en estado `draft`, programado para el
   8 de diciembre de 2026; agregar el enlace de LinkedIn y pasarlo a `published`.
+- `62_a`, `62_b` y `62_c` (carrusel del salario basico de $500) estan en
+  `hold` para el 4 de enero de 2027, en un solo post.
 - `53_a` y `53_b` (ENDI R3) estan en estado `draft`; agregar la fecha y el
   enlace de LinkedIn cuando se publiquen y actualizar su estado.
 - Los borradores no llevan numero. Al publicarse reciben un identificador libre
