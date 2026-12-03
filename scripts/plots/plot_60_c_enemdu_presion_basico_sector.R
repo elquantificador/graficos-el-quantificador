@@ -73,7 +73,7 @@ p_base <- ggplot(presion, aes(x = cambio_vab_trabajador, y = formales_hasta_el_b
   annotate(
     "text",
     x = cambio_sbu + 1, y = 2,
-    label = paste0("Salario básico: +", round(cambio_sbu), "%"),
+    label = paste0("SBU: +", round(cambio_sbu), "%"),
     hjust = 0, size = 3, colour = "grey20"
   ) +
   annotate(
@@ -106,7 +106,7 @@ p_base <- ggplot(presion, aes(x = cambio_vab_trabajador, y = formales_hasta_el_b
         "INEC, ENEMDU de enero a mayo de 2026.",
         "Elaboración: Daniel Sánchez para El Quantificador de Laboratorio LIDE.",
         "Nota: en azul, los sectores donde lo que crea cada trabajador creció menos",
-        "que el básico y una parte mayor que el promedio de sus formales gana hasta",
+        "que el salario básico unificado (SBU) y una parte mayor que el promedio de sus formales gana hasta",
         "$506 (105% del básico de $482). El tamaño de cada círculo es la parte de",
         "quienes ganan entre $458 y $506 que trabaja en el sector."
       )
