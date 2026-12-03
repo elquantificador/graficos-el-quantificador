@@ -88,10 +88,9 @@ portrait_path <- "outputs/figures/12_exportaciones_eeuu_top10_2024-2025.png"
 
 build_chart <- function() {
   spec <- house_spec("portrait")
-  # Portrait conserva el título de dos líneas (salto manual) y el caption a 95
+  # La envoltura de la casa deja "Unidos" sola en la tercera línea.
+
   title_txt <- "El camarón y el petróleo son los productos\nmás exportados a Estados Unidos"
-  # El caption se renderiza a 5,5 pt (más pequeño que la casa), así que en
-  caption_w <- 95
 
   ggplot2::ggplot(
     top10_long,
@@ -121,7 +120,7 @@ build_chart <- function() {
       subtitle = "Top 10 productos exportados a E.E.U.U., 2024-2025",
       x = NULL,
       y = "Valor FOB (millones de USD)",
-      caption = stringr::str_wrap(caption_raw, width = caption_w)
+      caption = wrap_caption_house(caption_raw)
     ) +
     theme_quantificador() +
     ggplot2::theme(
@@ -131,8 +130,6 @@ build_chart <- function() {
       legend.text = ggplot2::element_text(size = 7),
       legend.background = ggplot2::element_blank(),
       legend.box.background = ggplot2::element_blank(),
-      plot.subtitle = ggplot2::element_text(size = 9, lineheight = 1.1, hjust = 0),
-      plot.caption = ggplot2::element_text(size = 5.5, lineheight = 1.15, hjust = 0, margin = ggplot2::margin(t = 8)),
       axis.title.y = ggplot2::element_text(
         colour = "grey20",
         hjust = 0.5,

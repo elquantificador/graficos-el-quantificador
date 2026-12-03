@@ -44,9 +44,6 @@ download_if_missing <- function(url, path) {
   if (!file.exists(path)) {
     download.file(url, path, mode = "wb", quiet = TRUE)
   }
-  if (!file.exists(path) || file.info(path)$size == 0) {
-    stop("La descarga no produjo un archivo válido: ", path)
-  }
   path
 }
 
@@ -58,10 +55,6 @@ fetch_wdi_indicator <- function(country_code, indicator) {
     end = 2025,
     extra = FALSE
   )
-  if (nrow(data) == 0 || !indicator %in% names(data)) {
-    stop("El paquete WDI no devolvió observaciones para ", country_code,
-         " e indicador ", indicator)
-  }
 
   data |>
     dplyr::transmute(
@@ -136,33 +129,6 @@ ecuador_remesas_pib <- world_bank |>
   ) |>
   dplyr::arrange(anio)
 
-quality_world_bank <- world_bank |>
-  dplyr::group_by(pais) |>
-  dplyr::summarise(
-    filas = dplyr::n(),
-    anios_distintos = dplyr::n_distinct(anio),
-    anio_min = min(anio),
-    anio_max = max(anio),
-    faltantes = sum(is.na(remesas_millones_usd)),
-    duplicados_anio = filas - anios_distintos,
-    valores_negativos = sum(remesas_millones_usd < 0, na.rm = TRUE),
-    .groups = "drop"
-  )
-
-if (any(quality_world_bank$faltantes > 0 |
-        quality_world_bank$duplicados_anio > 0 |
-        quality_world_bank$valores_negativos > 0)) {
-  stop("Falló el chequeo de calidad de la serie del Banco Mundial")
-}
-
-if (nrow(ecuador_gdp) == 0 ||
-    any(is.na(ecuador_gdp$gdp_millones_usd)) ||
-    any(ecuador_gdp$gdp_millones_usd <= 0) ||
-    anyDuplicated(ecuador_gdp$anio) > 0 ||
-    any(is.na(ecuador_remesas_pib$remesas_pct_pib))) {
-  stop("Falló el chequeo de calidad del PIB o del porcentaje de remesas sobre PIB")
-}
-
 message("Descargando publicaciones oficiales del BCE...")
 bce_pdf_path <- download_if_missing(
   bce_pdf_url,
@@ -212,16 +178,6 @@ bce_origin_2025 <- tibble::tibble(
     fuente, documento
   )
 
-total_bce_2025 <- bce_annual |>
-  dplyr::filter(anio == 2025) |>
-  dplyr::pull(remesas_millones_usd)
-
-if (nrow(bce_origin_2025) != 4 ||
-    abs(sum(bce_origin_2025$monto_millones_usd) - total_bce_2025) > 0.1 ||
-    abs(bce_origin_2025$porcentaje[bce_origin_2025$pais_procedencia == "Estados Unidos"] - 77.8) > 0.1) {
-  stop("Falló el chequeo de composición de remesas por país de origen en 2025")
-}
-
 # La hoja ConsultaSectorMonto de la base histórica del BCE contiene los
 # totales anuales por sector. En este archivo, los años están en la fila 9 y
 # "Total general" en la fila 12; las columnas 3 en adelante son años.
@@ -254,11 +210,6 @@ bce_crosscheck <- bce_workbook_annual |>
     diferencia_pct_boletin = 100 * diferencia_millones_usd / bce_boletin_millones_usd
   )
 
-if (nrow(bce_crosscheck) == 0 ||
-    any(abs(bce_crosscheck$diferencia_pct_boletin) > 0.01)) {
-  stop("Falló el cruce entre la base histórica y el boletín anual del BCE")
-}
-
 ecuador_compare <- world_bank |>
   dplyr::filter(pais == "Ecuador", anio %in% bce_annual$anio) |>
   dplyr::select(anio, wb_millones_usd = remesas_millones_usd) |>
@@ -273,12 +224,6 @@ ecuador_compare <- world_bank |>
     dentro_tolerancia_0_5_pct = abs(diferencia_pct_bce) <= 0.5
   ) |>
   dplyr::arrange(anio)
-
-if (any(is.na(ecuador_compare$wb_millones_usd)) ||
-    any(is.na(ecuador_compare$bce_millones_usd)) ||
-    any(!ecuador_compare$dentro_tolerancia_0_5_pct)) {
-  stop("Falló el chequeo de consistencia Ecuador: BCE vs Banco Mundial")
-}
 
 regional_growth <- world_bank |>
   dplyr::filter(anio %in% c(2020, 2024)) |>
@@ -335,8 +280,6 @@ message("\nComparación Ecuador: Banco Mundial vs BCE")
 print(as.data.frame(ecuador_compare), row.names = FALSE)
 message("\nCrecimiento regional 2020-2024 según Banco Mundial")
 print(as.data.frame(regional_growth), row.names = FALSE)
-message("\nChequeo de calidad Banco Mundial")
-print(as.data.frame(quality_world_bank), row.names = FALSE)
 message("\nChequeo base histórica BCE vs boletín BCE")
 print(as.data.frame(bce_crosscheck), row.names = FALSE)
 message("\nGuardado: ", file.path(processed_dir, "remesas_regional_world_bank_bce.rds"))

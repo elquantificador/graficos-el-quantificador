@@ -27,18 +27,18 @@ p99_income <- wtd_q(df$ingreso_total_hogar, df$fexp, 0.99)
 share_below_1500 <- 100 * sum(df$fexp[df$ingreso_total_hogar < 1500], na.rm = TRUE) / sum(df$fexp, na.rm = TRUE)
 share_at_or_above_1500 <- 100 - share_below_1500
 
-plot_df <- df %>%
-  filter(!is.na(ingreso_total_hogar), !is.na(fexp), ingreso_total_hogar >= 0) %>%
+plot_df <- df |>
+  filter(!is.na(ingreso_total_hogar), !is.na(fexp), ingreso_total_hogar >= 0) |>
   mutate(
     ingreso_plot = ingreso_total_hogar,
     fue_recortado = ingreso_total_hogar > p99_income,
     tramo_1500 = if_else(ingreso_total_hogar < 1500, "Menos de $1,500", "$1,500 o más")
-  ) %>%
+  ) |>
   filter(ingreso_plot <= p99_income)
 
-bin_df <- plot_df %>%
-  mutate(bin = floor(ingreso_plot / 100) * 100) %>%
-  group_by(bin) %>%
+bin_df <- plot_df |>
+  mutate(bin = floor(ingreso_plot / 100) * 100) |>
+  group_by(bin) |>
   summarise(weighted_count = sum(fexp, na.rm = TRUE), .groups = "drop")
 
 y_max <- max(bin_df$weighted_count, na.rm = TRUE)

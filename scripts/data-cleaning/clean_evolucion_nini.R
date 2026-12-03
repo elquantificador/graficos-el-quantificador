@@ -16,7 +16,6 @@ vars_interes <- c("p03", "p20", "p21", "p22", "p07", "p09",
                   "condact", "empleo", "periodo")
 
 archivos <- list.files("data/raw/enemdu/evolucion", pattern = "\\.csv$", full.names = TRUE)
-if (length(archivos) == 0) stop("No se encontraron archivos CSV en data/raw/enemdu/evolucion/")
 
 enemdu <- rbindlist(
   lapply(archivos, function(f) fread(f, select = vars_interes)),

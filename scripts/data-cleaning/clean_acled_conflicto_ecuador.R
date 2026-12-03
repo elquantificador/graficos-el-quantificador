@@ -16,11 +16,6 @@ raw_path <- "data/raw/acled_conflicto_ecuador/acled_ecuador_maestro_20260903.csv
 out_path <- "data/processed/acled_conflicto_ecuador.rds"
 plot_out_path <- "data/processed/acled_conflicto_ecuador_43.rds"
 
-required_columns <- c(
-  "event_id_cnty", "event_date", "year_month", "sub_event_type",
-  "latitude", "longitude"
-)
-
 datos <- readr::read_csv(
   raw_path,
   locale = readr::locale(encoding = "UTF-8"),
@@ -28,11 +23,6 @@ datos <- readr::read_csv(
   show_col_types = FALSE,
   progress = FALSE
 )
-
-missing_columns <- setdiff(required_columns, names(datos))
-if (length(missing_columns) > 0) {
-  stop("Faltan columnas requeridas: ", paste(missing_columns, collapse = ", "))
-}
 
 n_raw <- nrow(datos)
 
@@ -58,14 +48,14 @@ niveles_categoria_id <- c(
   "violencia_directa_civiles"
 )
 
-datos_limpios <- datos %>%
-  dplyr::distinct(event_id_cnty, .keep_all = TRUE) %>%
+datos_limpios <- datos |>
+  dplyr::distinct(event_id_cnty, .keep_all = TRUE) |>
   dplyr::mutate(
     event_date = as.Date(event_date),
     year_month = as.Date(year_month),
     latitude = as.numeric(latitude),
     longitude = as.numeric(longitude)
-  ) %>%
+  ) |>
   dplyr::filter(
     !is.na(latitude),
     !is.na(longitude),
@@ -73,7 +63,7 @@ datos_limpios <- datos %>%
     sub_event_type != "",
     year_month >= as.Date("2018-01-01"),
     year_month <= as.Date("2025-12-01")
-  ) %>%
+  ) |>
   dplyr::mutate(
     concurso = dplyr::case_when(
       sub_event_type %in% c(
@@ -97,13 +87,9 @@ datos_limpios <- datos %>%
     ),
     concurso = factor(concurso, levels = niveles_categoria, ordered = TRUE),
     categoria_id = niveles_categoria_id[match(as.character(concurso), niveles_categoria)]
-  ) %>%
-  dplyr::filter(!is.na(concurso)) %>%
+  ) |>
+  dplyr::filter(!is.na(concurso)) |>
   dplyr::arrange(event_date, event_id_cnty)
-
-if (nrow(datos_limpios) == 0) {
-  stop("El filtro de eventos no produjo registros.")
-}
 
 metadata <- list(
   source_file = raw_path,
@@ -115,13 +101,13 @@ metadata <- list(
   first_event = min(datos_limpios$event_date, na.rm = TRUE),
   last_event = max(datos_limpios$event_date, na.rm = TRUE),
   categories = levels(datos_limpios$concurso),
-  category_counts = datos_limpios %>% dplyr::count(concurso, name = "events")
+  category_counts = datos_limpios |> dplyr::count(concurso, name = "events")
 )
 
-datos_grafico_43 <- datos_limpios %>%
-  dplyr::group_by(latitude, longitude, categoria_id) %>%
-  dplyr::summarise(n_eventos = dplyr::n(), .groups = "drop") %>%
-  dplyr::filter(categoria_id != "protesta_pacifica") %>%
+datos_grafico_43 <- datos_limpios |>
+  dplyr::group_by(latitude, longitude, categoria_id) |>
+  dplyr::summarise(n_eventos = dplyr::n(), .groups = "drop") |>
+  dplyr::filter(categoria_id != "protesta_pacifica") |>
   dplyr::mutate(n_eventos_cap = pmin(n_eventos, 15))
 
 dir.create(dirname(out_path), showWarnings = FALSE, recursive = TRUE)

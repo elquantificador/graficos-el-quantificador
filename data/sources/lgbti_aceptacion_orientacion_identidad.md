@@ -11,7 +11,7 @@
 
 - Encuesta base: Encuesta Nacional de Condiciones de Vida de la Población LGBTI+ 2025.
 - Población de referencia: personas LGBTI+ encuestadas en la ENCV LGBTI+ 2025.
-- Base usada en este repo: `6.657` observaciones en el archivo crudo versionado.
+- Base usada en este repo: `6.657` observaciones en el archivo crudo.
 - Variables usadas: `s08_p01_1_1a`, `s08_p01_2_1a`, `s08_p01_5_1a`, `s08_p01_7_1a` y `s08_p01_8_1a`.
 - Grupos mostrados: madre, padre, hermanas/os, amigas/os y compañeras/os de estudio o trabajo.
 - Concepto medido: aceptación de la identidad de género u orientación sexual de la persona encuestada, según tipo de relación.

@@ -19,13 +19,13 @@ out_path <- "outputs/figures/17_salario-industrias_formal-ecuador.png"
 plot_df <- readRDS(input_path)
 total_empleo <- sum(plot_df$empleo_feb_2026, na.rm = TRUE)
 
-top5_df <- plot_df %>%
-  arrange(desc(salario_feb_2026)) %>%
+top5_df <- plot_df |>
+  arrange(desc(salario_feb_2026)) |>
   slice_head(n = 5)
 
 share_top5 <- 100 * sum(top5_df$empleo_feb_2026, na.rm = TRUE) / sum(plot_df$empleo_feb_2026, na.rm = TRUE)
 
-plot_df <- top5_df %>%
+plot_df <- top5_df |>
   transmute(
     industria = stringr::str_wrap(industria, width = 38),
     salario = salario_feb_2026,
@@ -33,11 +33,11 @@ plot_df <- top5_df %>%
     pct_empleo = 100 * empleo_feb_2026 / total_empleo
   )
 
-industry_order <- plot_df %>%
-  arrange(salario) %>%
+industry_order <- plot_df |>
+  arrange(salario) |>
   pull(industria)
 
-plot_df <- plot_df %>%
+plot_df <- plot_df |>
   mutate(industria = factor(industria, levels = industry_order))
 
 label_usd <- function(x) {
@@ -52,7 +52,7 @@ label_pct <- function(x) {
   )
 }
 
-plot_df <- plot_df %>%
+plot_df <- plot_df |>
   mutate(
     label_barra = paste0("$", label_usd(salario), " (", label_pct(pct_empleo), "%)")
   )
