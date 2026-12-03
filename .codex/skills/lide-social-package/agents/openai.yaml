@@ -1,0 +1,13 @@
+interface:
+  display_name: "Paquete de redes de LIDE y El Quantificador"
+  short_description: "Prepara textos, artes y validaciones para publicar en redes"
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+  default_prompt: "Usa $lide-social-package para preparar el paquete de un post de El Quantificador."
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

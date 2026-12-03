@@ -12,7 +12,7 @@ El paquete **LIDE Social** es la fuente de verdad para el copy, los enlaces, los
 
 El agente no debe reescribir, resumir ni inventar copy. Debe usar el enlace oficial de la campaña o de la página publicada, no un formulario interno, salvo instrucción expresa. Si falta una versión preparada, una imagen, un video o un enlace exacto, debe detenerse y pedir instrucciones.
 
-Para Instagram, seguir también `platform-spec.md`: máximo cinco hashtags y ningún URL visible en el caption. Cuando exista una página oficial, el caption debe dirigir al enlace de la bio.
+Para Instagram, seguir también `references/platform-spec.md` de `lide-social-package`: máximo cinco hashtags y ningún URL visible en el caption. Cuando exista una página oficial, el caption debe dirigir al enlace de la bio.
 
 ## Reglas de seguridad y autorización
 
