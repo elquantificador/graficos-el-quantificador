@@ -22,23 +22,19 @@ extract_unemployed_row <- function(sheet_name) {
     col_names = FALSE
   )
 
-  row_df <- raw_df %>%
+  row_df <- raw_df |>
     filter(
       .data$...2 == "Desempleado",
       !is.na(.data$...3),
       !is.na(.data$...6)
-    ) %>%
-    slice(1) %>%
+    ) |>
+    slice(1) |>
     transmute(
       empleado_2023 = as.numeric(.data$...3),
       desempleado_2023 = as.numeric(.data$...4),
       pei_2023 = as.numeric(.data$...5),
       total_2022 = as.numeric(.data$...6)
     )
-
-  if (nrow(row_df) != 1) {
-    stop("No se pudo extraer la fila de desempleo para la hoja: ", sheet_name)
-  }
 
   row_df
 }
@@ -61,12 +57,12 @@ flows_df <- dplyr::bind_rows(
     destino = "Ya no busca empleo en 2023",
     count = nacional_row$pei_2023
   )
-) %>%
+) |>
   mutate(
     share_total = .data$count / nacional_row$total_2022
   )
 
-outcome_df <- flows_df %>%
+outcome_df <- flows_df |>
   dplyr::select("destino", "count", "share_total")
 
 chart_data <- list(

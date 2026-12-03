@@ -35,14 +35,14 @@ extract_reess_series <- function(sheet_name, total_label, value_prefix) {
   col2_name <- names(raw_df)[2]
   col3_name <- names(raw_df)[3]
 
-  data_end_row <- raw_df %>%
-    mutate(row_id = row_number()) %>%
-    filter(.data[[col2_name]] == total_label) %>%
-    pull(row_id) %>%
+  data_end_row <- raw_df |>
+    mutate(row_id = row_number()) |>
+    filter(.data[[col2_name]] == total_label) |>
+    pull(row_id) |>
     first() - 1
 
-  month_names <- raw_df[header_row, -c(1:3)] %>%
-    unlist(use.names = FALSE) %>%
+  month_names <- raw_df[header_row, -c(1:3)] |>
+    unlist(use.names = FALSE) |>
     as.character()
 
   feb_2025_idx <- match("feb.-25", month_names)
@@ -52,19 +52,19 @@ extract_reess_series <- function(sheet_name, total_label, value_prefix) {
   colnames(series_values) <- month_names
 
   bind_cols(
-    raw_df[data_start_row:data_end_row, ] %>%
+    raw_df[data_start_row:data_end_row, ] |>
       transmute(
         codigo = as.character(.data[[col2_name]]),
         industria = as.character(.data[[col3_name]])
       ),
     series_values
-  ) %>%
+  ) |>
     transmute(
       codigo = codigo,
       industria = stringr::str_remove(industria, "\\.$"),
       !!paste0(value_prefix, "_feb_2025") := as.numeric(series_values[[feb_2025_idx]]),
       !!paste0(value_prefix, "_feb_2026") := as.numeric(series_values[[feb_2026_idx]])
-    ) %>%
+    ) |>
     filter(
       !is.na(industria),
       !codigo %in% excluded_codes
@@ -83,7 +83,7 @@ employment_df <- extract_reess_series(
   value_prefix = "empleo"
 )
 
-output_df <- salary_df %>%
+output_df <- salary_df |>
   left_join(employment_df, by = c("codigo", "industria"))
 
 dir.create("data/processed", showWarnings = FALSE, recursive = TRUE)

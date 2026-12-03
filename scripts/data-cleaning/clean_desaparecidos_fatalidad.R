@@ -11,17 +11,17 @@ out_path <- "data/processed/desaparecidos_fatalidad.rds"
 
 raw <- readxl::read_excel(input_path, sheet = "1")
 
-annual <- raw %>%
-  mutate(anio = lubridate::year(fecha_desaparicion)) %>%
-  filter(anio >= 2017, anio <= 2025, !is.na(situacion_actual)) %>%
-  count(anio, situacion_actual, name = "casos") %>%
-  group_by(anio) %>%
+annual <- raw |>
+  mutate(anio = lubridate::year(fecha_desaparicion)) |>
+  filter(anio >= 2017, anio <= 2025, !is.na(situacion_actual)) |>
+  count(anio, situacion_actual, name = "casos") |>
+  group_by(anio) |>
   mutate(
     total_denuncias = sum(casos),
     porcentaje = casos / total_denuncias
-  ) %>%
-  ungroup() %>%
-  filter(situacion_actual %in% c("DESAPARECIDO", "FALLECIDO")) %>%
+  ) |>
+  ungroup() |>
+  filter(situacion_actual %in% c("DESAPARECIDO", "FALLECIDO")) |>
   arrange(anio, situacion_actual)
 
 metadata <- list(

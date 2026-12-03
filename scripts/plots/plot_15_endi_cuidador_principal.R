@@ -14,7 +14,7 @@ source("scripts/packages.R")
 ensure_packages(c("dplyr", "scales", "ragg", "stringr"))
 
 out_path <- "outputs/figures/15_cuidador-principal_infancia-ecuador.png"
-plot_df <- readRDS("data/processed/endi_r2_cuidador_principal.rds") %>%
+plot_df <- readRDS("data/processed/endi_r2_cuidador_principal.rds") |>
   mutate(
     cuidador_label = case_when(
       cuidador_principal == "Padre o abuelos" ~ "Padre o abuelos",
@@ -46,10 +46,12 @@ portrait_path <- out_path
 
 build_chart <- function() {
   spec <- house_spec("portrait")
-  # Portrait conserva los saltos manuales de título/subtítulo y el caption a 92;
-    title_txt    <- "La infancia ecuatoriana crece bajo el\ncuidado, cariño y dedicación de sus madres"
-    subtitle_txt <- "Proporción de niños y niñas menores de 5 años, por cuidador\nprincipal, ENDI Ronda 2 2023-2024"
-    caption_txt  <- stringr::str_wrap(caption_raw, width = 92)
+  # La envoltura de la casa deja "madres" sola en la tercera línea, y dos
+  # líneas no caben en el ancho; se usan tres líneas más parejas.
+
+  title_txt    <- "La infancia ecuatoriana crece bajo\nel cuidado, cariño y dedicación\nde sus madres"
+  subtitle_txt <- wrap_subtitle_house(subtitle_raw)
+  caption_txt  <- wrap_caption_house(caption_raw)
 
   ggplot(
     plot_df,
@@ -78,11 +80,11 @@ build_chart <- function() {
     ) +
     theme_classic() +
     theme(
-      axis.text.y = element_text(colour = "black", size = 8),
-      axis.text.x = element_text(colour = "black", size = 7),
       plot.title = element_text(colour = "black", size = 12.5, face = "bold", hjust = 0),
       plot.subtitle = element_text(colour = "black", size = 9, lineheight = 1.1, hjust = 0),
-      plot.caption = element_text(colour = "black", size = 5.8, lineheight = 1.1, hjust = 0, margin = margin(t = 5)),
+      plot.caption = element_text(colour = "black", size = 6.5, lineheight = 1.1, hjust = 0, margin = margin(t = 4)),
+      axis.text.y = element_text(colour = "black", size = 8),
+      axis.text.x = element_text(colour = "black", size = 7),
       axis.line.y = element_line(colour = "black"),
       axis.ticks.y = element_blank(),
       axis.line.x = element_line(colour = "black"),
@@ -97,7 +99,7 @@ dir.create("outputs/figures", showWarnings = FALSE)
 
   spec <- house_spec("portrait")
   p_final <- house_apply_logo(build_chart(), "portrait",
-                              x = 0.895, y = 0.13, width = 0.09, height = 0.09)
+                              x = 0.88, y = 0.21, width = 0.09, height = 0.09)
   dest <- portrait_path
   ggsave(
     filename = dest,

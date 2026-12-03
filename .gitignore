@@ -37,3 +37,17 @@ data/raw/jobs_scrape/*.csv
 
 # Local GTA VI survey and geographic inputs
 /data/raw/gta_vi/
+
+# Microdatos grandes: se descargan de la fuente oficial (ver data/sources/README.md)
+data/raw/enemdu/*.sav
+data/raw/enemdu/evolucion/
+data/raw/uso_tiempo/*.sav.csv
+data/raw/actividad_fisica_joan/
+data/raw/lgbti/*.xlsx
+data/raw/wvs/*.dta
+data/raw/inec_geoestadistico_2022/shapefile/parroquias/
+data/raw/inec_geoestadistico_2022/shapefile/cantones/
+data/raw/enemdu/*.zip
+data/raw/ensanut/
+data/raw/ipc_inec_2026_06/*.zip
+data/raw/ipc_inec_2026_08/

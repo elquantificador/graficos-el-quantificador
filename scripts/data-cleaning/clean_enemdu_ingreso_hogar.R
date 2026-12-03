@@ -24,14 +24,14 @@ html_path <- "outputs/tables/enemdu_ingreso_hogar_2026_03_summary.html"
 
 income_columns <- c("p63", "p66", "p68b", "p69", "p70b", "p71b", "p72b", "p73b", "p74b", "p76", "p78")
 
-enemdu_ingreso_hogar <- read_sav(input_path) %>%
+enemdu_ingreso_hogar <- read_sav(input_path) |>
   mutate(
     across(all_of(income_columns), ~ as.numeric(zap_labels(.x))),
     ingreso_no_informado = if_any(all_of(income_columns), ~ !is.na(.x) & .x %in% c(-1, 999999)),
     ingreso_observado = if_any(all_of(income_columns), ~ !is.na(.x) & !.x %in% c(-1, 999999)),
     across(all_of(income_columns), ~ na_if(na_if(.x, 999999), -1))
-  ) %>%
-  group_by(id_hogar) %>%
+  ) |>
+  group_by(id_hogar) |>
   summarise(
     area = first(area),
     fexp = first(fexp),
@@ -39,8 +39,8 @@ enemdu_ingreso_hogar <- read_sav(input_path) %>%
     ingreso_observado = any(ingreso_observado),
     across(all_of(income_columns), ~ if (all(is.na(.x))) NA_real_ else sum(.x, na.rm = TRUE)),
     .groups = "drop"
-  ) %>%
-  filter(!ingreso_no_informado, ingreso_observado) %>%
+  ) |>
+  filter(!ingreso_no_informado, ingreso_observado) |>
   mutate(
     ingreso_laboral_primaria = rowSums(pick(p63, p66, p68b), na.rm = TRUE),
     ingreso_laboral_secundaria = rowSums(pick(p69, p70b), na.rm = TRUE),
@@ -50,10 +50,10 @@ enemdu_ingreso_hogar <- read_sav(input_path) %>%
     bdh = p76,
     bono_discapacidad = p78,
     ingreso_total_hogar = rowSums(pick(ingreso_laboral_total, ingreso_capital_inversiones, transferencias_prestaciones), na.rm = TRUE)
-  ) %>%
+  ) |>
   select(-all_of(income_columns), -ingreso_no_informado, -ingreso_observado)
 
-summary_total <- enemdu_ingreso_hogar %>%
+summary_total <- enemdu_ingreso_hogar |>
   summarise(
     Promedio = weighted.mean(ingreso_total_hogar, w = fexp, na.rm = TRUE),
     `Cuartil 1` = Hmisc::wtd.quantile(ingreso_total_hogar, weights = fexp, probs = 0.25, na.rm = TRUE)[[1]],
@@ -63,23 +63,23 @@ summary_total <- enemdu_ingreso_hogar %>%
     `Quintil 2 (p40)` = Hmisc::wtd.quantile(ingreso_total_hogar, weights = fexp, probs = 0.40, na.rm = TRUE)[[1]],
     `Quintil 3 (p60)` = Hmisc::wtd.quantile(ingreso_total_hogar, weights = fexp, probs = 0.60, na.rm = TRUE)[[1]],
     `Quintil 4 (p80)` = Hmisc::wtd.quantile(ingreso_total_hogar, weights = fexp, probs = 0.80, na.rm = TRUE)[[1]]
-  ) %>%
+  ) |>
   pivot_longer(
     cols = everything(),
     names_to = "estadistico",
     values_to = "valor"
-  ) %>%
+  ) |>
   mutate(area = "Total")
 
-summary_area <- enemdu_ingreso_hogar %>%
+summary_area <- enemdu_ingreso_hogar |>
   mutate(
     area = case_when(
       area == 1 ~ "Urbana",
       area == 2 ~ "Rural",
       TRUE ~ NA_character_
     )
-  ) %>%
-  group_by(area) %>%
+  ) |>
+  group_by(area) |>
   summarise(
     Promedio = weighted.mean(ingreso_total_hogar, w = fexp, na.rm = TRUE),
     `Cuartil 1` = Hmisc::wtd.quantile(ingreso_total_hogar, weights = fexp, probs = 0.25, na.rm = TRUE)[[1]],
@@ -90,14 +90,14 @@ summary_area <- enemdu_ingreso_hogar %>%
     `Quintil 3 (p60)` = Hmisc::wtd.quantile(ingreso_total_hogar, weights = fexp, probs = 0.60, na.rm = TRUE)[[1]],
     `Quintil 4 (p80)` = Hmisc::wtd.quantile(ingreso_total_hogar, weights = fexp, probs = 0.80, na.rm = TRUE)[[1]],
     .groups = "drop"
-  ) %>%
+  ) |>
   pivot_longer(
     cols = -area,
     names_to = "estadistico",
     values_to = "valor"
   )
 
-summary_table <- bind_rows(summary_total, summary_area) %>%
+summary_table <- bind_rows(summary_total, summary_area) |>
   pivot_wider(
     names_from = area,
     values_from = valor
@@ -145,22 +145,22 @@ freezePane(wb, "summary", firstRow = TRUE)
 
 saveWorkbook(wb, xlsx_path, overwrite = TRUE)
 
-summary_table %>%
-  gt() %>%
-  fmt_currency(columns = c(Total, Urbana, Rural), currency = "USD", decimals = 2) %>%
+summary_table |>
+  gt() |>
+  fmt_currency(columns = c(Total, Urbana, Rural), currency = "USD", decimals = 2) |>
   cols_label(
     estadistico = "Métrica",
     Total = "Total",
     Urbana = "Urbana",
     Rural = "Rural"
-  ) %>%
+  ) |>
   tab_header(
     title = "ENEMDU marzo 2026",
     subtitle = "Resumen ponderado del ingreso total de los hogares a nivel nacional y por área"
-  ) %>%
+  ) |>
   tab_source_note(
     source_note = "Fuente: ENEMDU, microdatos marzo 2026. Cálculos ponderados. Por: Daniel Sánchez."
-  ) %>%
+  ) |>
   gtsave(html_path)
 
 print(summary_table)

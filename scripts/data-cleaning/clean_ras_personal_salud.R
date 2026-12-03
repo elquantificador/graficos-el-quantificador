@@ -7,21 +7,21 @@
 # Guarda:   data/processed/ras_personal_salud_nacional.rds
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
-#   "C:/Program Files/R/R-4.5.2/bin/Rscript.exe" scripts/data-cleaning/clean_ras_personal_salud.R
+#   Rscript scripts/data-cleaning/clean_ras_personal_salud.R
 # ============================================================
 
-library(dplyr)
-library(tidyr)
+source("scripts/packages.R")
+ensure_packages(c("dplyr", "tidyr"))
 
 in_path <- "data/raw/ras/msp_serie_nac.rds"
 out_path <- "data/processed/ras_personal_salud_nacional.rds"
 
-ras_personal_salud <- readRDS(in_path) %>%
+ras_personal_salud <- readRDS(in_path) |>
   pivot_longer(
     cols = c(tmedicos, tenf, tobst, ttaps),
     names_to = "ocupacion",
     values_to = "total"
-  ) %>%
+  ) |>
   mutate(
     total = na_if(total, 0),
     ocupacion = factor(
@@ -29,7 +29,7 @@ ras_personal_salud <- readRDS(in_path) %>%
       levels = c("tmedicos", "tenf", "tobst", "ttaps"),
       labels = c("Medicos", "Enfermeros", "Obstetrices", "TAPS")
     )
-  ) %>%
+  ) |>
   arrange(ocupacion, anio)
 
 dir.create("data/processed", showWarnings = FALSE, recursive = TRUE)

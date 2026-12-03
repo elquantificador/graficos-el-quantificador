@@ -31,8 +31,8 @@ plot_df <- svyby(
   na.rm = TRUE,
   vartype = "se",
   keep.names = FALSE
-) %>%
-  as.data.frame() %>%
+) |>
+  as.data.frame() |>
   transmute(
     sexo = factor(sexo, levels = c("Hombre", "Mujer")),
     media = t_horas_cocina,

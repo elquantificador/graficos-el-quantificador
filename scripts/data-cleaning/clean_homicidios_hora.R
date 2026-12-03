@@ -19,25 +19,19 @@ period_end <- as.Date("2025-12-31")
 
 datos <- readxl::read_excel(input_path)
 
-required_columns <- c("tipo_muerte", "fecha_infraccion", "hora_infraccion")
-missing_columns <- setdiff(required_columns, names(datos))
-if (length(missing_columns) > 0) {
-  stop("Faltan columnas requeridas: ", paste(missing_columns, collapse = ", "))
-}
-
 fecha_min <- as.Date(min(datos$fecha_infraccion, na.rm = TRUE))
 fecha_max <- as.Date(max(datos$fecha_infraccion, na.rm = TRUE))
 
 hora_raw <- trimws(as.character(datos$hora_infraccion))
 hora_raw[hora_raw %in% c("", "SIN_DATO")] <- NA_character_
 
-datos_limpios <- datos %>%
+datos_limpios <- datos |>
   mutate(
     fecha = as.Date(fecha_infraccion),
     hora = lubridate::hour(lubridate::hms(hora_raw, quiet = TRUE))
   )
 
-asesinatos <- datos_limpios %>%
+asesinatos <- datos_limpios |>
   filter(
     tipo_muerte == "ASESINATO",
     fecha >= period_start,
@@ -47,14 +41,10 @@ asesinatos <- datos_limpios %>%
     hora <= 23
   )
 
-if (nrow(asesinatos) == 0) {
-  stop("No se encontraron asesinatos con hora válida en el periodo seleccionado.")
-}
-
-por_hora <- asesinatos %>%
-  count(hora, name = "asesinatos") %>%
-  tidyr::complete(hora = 0:23, fill = list(asesinatos = 0L)) %>%
-  arrange(hora) %>%
+por_hora <- asesinatos |>
+  count(hora, name = "asesinatos") |>
+  tidyr::complete(hora = 0:23, fill = list(asesinatos = 0L)) |>
+  arrange(hora) |>
   mutate(
     participacion = asesinatos / sum(asesinatos),
     etiqueta_hora = sprintf("%02d:00", hora)

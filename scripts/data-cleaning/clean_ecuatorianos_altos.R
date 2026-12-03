@@ -20,7 +20,7 @@ on.exit(unlink(tmp_dir, recursive = TRUE), add = TRUE)
 utils::unzip(zip_path, files = dta_name, exdir = tmp_dir)
 df_raw <- read_dta(file.path(tmp_dir, dta_name))
 
-df_clean <- df_raw %>%
+df_clean <- df_raw |>
   mutate(
     sexo = as_factor(sexo),
     sexo = recode(sexo, hombre = "Hombre", mujer = "Mujer"),
@@ -32,13 +32,13 @@ df_clean <- df_raw %>%
     estatura = rowMeans(cbind(f1_s7_6_1, f1_s7_6_2, f1_s7_6_3), na.rm = TRUE),
     estatura = if_else(is.nan(estatura), NA_real_, estatura),
     linc = log(f1_s3_18)
-  ) %>%
+  ) |>
   filter(
     etnia == "Mestizo",
     between(edadanios, 40, 50),
     is.finite(estatura),
     is.finite(linc)
-  ) %>%
+  ) |>
   select(sexo, estatura, linc, edadanios, etnia, fexp, upm, estrato)
 
 dir.create("data/processed", showWarnings = FALSE)

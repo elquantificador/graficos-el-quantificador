@@ -45,13 +45,13 @@ pop_df <- readxl::read_xlsx(
   sheet = "1. Poblaciones",
   range = "A2:D2000",
   col_names = c("encuesta", "periodo", "indicador", "total")
-) %>%
-  filter(indicador == "Empleo Adecuado/Pleno") %>%
+) |>
+  filter(indicador == "Empleo Adecuado/Pleno") |>
   transmute(
     periodo,
     fecha = as.Date(vapply(periodo, parse_enemdu_period, as.Date(NA))),
     total_nivel = as.numeric(total)
-  ) %>%
+  ) |>
   filter(fecha >= as.Date("2024-01-01"), fecha <= as.Date("2026-03-01"))
 
 # ---- 2. Participación por grupo de edad -----------------------------------
@@ -76,7 +76,7 @@ shares_df <- tibble::tibble(
     as.numeric(unlist(char_df[9, 3:ncol(char_df)]))[keep] +
     as.numeric(unlist(char_df[10, 3:ncol(char_df)]))[keep],
   `45-64` = as.numeric(unlist(char_df[11, 3:ncol(char_df)]))[keep]
-) %>%
+) |>
   tidyr::pivot_longer(
     cols = -c(periodo, fecha),
     names_to = "grupo_edad",
@@ -85,13 +85,13 @@ shares_df <- tibble::tibble(
 
 # ---- 3. Calcular nivel y variación interanual -----------------------------
 
-plot_df <- shares_df %>%
-  left_join(pop_df, by = c("periodo", "fecha")) %>%
-  mutate(nivel = share * total_nivel) %>%
-  group_by(grupo_edad) %>%
-  arrange(fecha, .by_group = TRUE) %>%
-  mutate(yoy_pct = 100 * (nivel / lag(nivel, 12) - 1)) %>%
-  ungroup() %>%
+plot_df <- shares_df |>
+  left_join(pop_df, by = c("periodo", "fecha")) |>
+  mutate(nivel = share * total_nivel) |>
+  group_by(grupo_edad) |>
+  arrange(fecha, .by_group = TRUE) |>
+  mutate(yoy_pct = 100 * (nivel / lag(nivel, 12) - 1)) |>
+  ungroup() |>
   filter(fecha >= as.Date("2025-01-01"), fecha <= as.Date("2026-03-01"))
 
 # ---- 4. Guardar -----------------------------------------------------------

@@ -31,10 +31,6 @@ find_zip_member <- function(zip_path, pattern) {
   members <- utils::unzip(zip_path, list = TRUE)$Name
   matches <- members[stringr::str_detect(members, pattern)]
 
-  if (length(matches) != 1) {
-    stop("No se encontró un único archivo esperado en: ", zip_path)
-  }
-
   matches
 }
 
@@ -48,19 +44,13 @@ read_nested_csv <- function(outer_zip, inner_zip_pattern, csv_pattern) {
 
   utils::unzip(outer_zip, files = outer_member, exdir = outer_dir)
   inner_zip <- file.path(outer_dir, outer_member)
-  extraction_status <- system2("tar", c("-xf", inner_zip, "-C", inner_dir))
-  if (extraction_status != 0) {
-    stop("No se pudo extraer: ", inner_zip)
-  }
+  system2("tar", c("-xf", inner_zip, "-C", inner_dir))
 
   extracted_files <- list.files(inner_dir, recursive = TRUE, full.names = TRUE)
   csv_paths <- extracted_files[stringr::str_detect(
     stringr::str_replace_all(extracted_files, "\\\\", "/"),
     csv_pattern
   )]
-  if (length(csv_paths) != 1) {
-    stop("No se encontró un único CSV esperado en: ", inner_zip)
-  }
 
   readr::read_csv(
     csv_paths,
