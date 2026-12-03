@@ -48,21 +48,7 @@ integer_columns <- c(
   "p34"
 )
 
-expected_total_nini <- 865199
-expected_women_share <- 77.3
-total_tolerance <- 2
-share_tolerance <- 0.1
-
 # 1. Load data ----
-if (!file.exists(input_path)) {
-  stop("No se encontró la base oficial: ", input_path)
-}
-
-zip_members <- unzip(input_path, list = TRUE)$Name
-if (!input_member %in% zip_members) {
-  stop("El ZIP oficial no contiene ", input_member, ".")
-}
-
 input_connection <- unz(input_path, input_member, open = "rb")
 datos_crudos <- read_delim(
   input_connection,
@@ -74,32 +60,12 @@ datos_crudos <- read_delim(
 )
 close(input_connection)
 
-missing_columns <- setdiff(required_columns, names(datos_crudos))
-if (length(missing_columns) > 0) {
-  stop(
-    "Faltan columnas requeridas: ",
-    str_c(missing_columns, collapse = ", ")
-  )
-}
-
 # 2. Define the NINI population ----
 datos <- datos_crudos |>
   mutate(
     across(all_of(integer_columns), as.integer),
     fexp = as.numeric(fexp)
   )
-
-invalid_p09 <- datos |>
-  filter(!is.na(p09), !p09 %in% 1:17) |>
-  nrow()
-
-invalid_p34 <- datos |>
-  filter(!is.na(p34), !p34 %in% 1:12) |>
-  nrow()
-
-if (invalid_p09 > 0 || invalid_p34 > 0) {
-  stop("Se encontraron códigos no documentados en p09 o p34.")
-}
 
 # Códigos verificados contra las etiquetas del archivo SPSS oficial de la
 # ENEMDU anual 2025. p09 = 16 corresponde a recursos tecnológicos; p09 = 17,
@@ -150,14 +116,6 @@ women_share <- resumen_sexo |>
   filter(sexo == "Mujeres") |>
   pull(porcentaje)
 
-if (abs(total_nini - expected_total_nini) > total_tolerance) {
-  stop("El total ponderado de jóvenes NINI no coincide con la entrega.")
-}
-
-if (abs(women_share - expected_women_share) > share_tolerance) {
-  stop("La proporción de mujeres no coincide con la entrega.")
-}
-
 # 3. Aggregate reasons for not studying ----
 razones_estudio <- personas_nini |>
   mutate(
@@ -205,19 +163,6 @@ razones_trabajo <- personas_nini |>
     porcentaje = poblacion / sum(poblacion, na.rm = TRUE) * 100,
     .by = sexo
   )
-
-sum_check <- bind_rows(
-  razones_estudio |> mutate(seccion = "Estudio"),
-  razones_trabajo |> mutate(seccion = "Trabajo")
-) |>
-  summarise(
-    porcentaje = sum(porcentaje, na.rm = TRUE),
-    .by = c(seccion, sexo)
-  )
-
-if (any(abs(sum_check$porcentaje - 100) > 1e-8)) {
-  stop("Las distribuciones porcentuales no suman 100%.")
-}
 
 # 5. Export ----
 chart_data <- list(

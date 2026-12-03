@@ -23,7 +23,7 @@ if (!file.exists(in_path)) {
 processed <- readRDS(in_path)
 df <- processed$data
 
-peak <- df %>%
+peak <- df |>
   slice_max(order_by = asesinatos, n = 1, with_ties = FALSE)
 
 period_label <- paste0(
@@ -40,7 +40,7 @@ caption_raw <- paste0(
   "; se excluyen las horas sin dato. El pico corresponde a ", peak_label, "."
 )
 
-df <- df %>%
+df <- df |>
   mutate(
     hora_factor = factor(hora, levels = 0:23),
     color_barra = if_else(hora == peak$hora, "#D96C2C", "#146C94")

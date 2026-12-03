@@ -80,7 +80,7 @@ make_flow_polygon <- function(x0, x1, from_range, to_range, fill, flow_id, alpha
 }
 
 chart_data <- readRDS(input_path)
-flows_df <- chart_data$flows %>%
+flows_df <- chart_data$flows |>
   mutate(
     destino = factor(
       .data$destino,
@@ -90,11 +90,11 @@ flows_df <- chart_data$flows %>%
         "Ya no busca empleo en 2023"
       )
     )
-  ) %>%
+  ) |>
   arrange(.data$destino)
 
 root_count <- chart_data$root$count[[1]]
-outcome_df <- chart_data$outcomes %>%
+outcome_df <- chart_data$outcomes |>
   arrange(match(.data$destino, c(
     "Obtuvo empleo en 2023",
     "Continuó desempleado en 2023",
@@ -146,7 +146,7 @@ node_rects <- dplyr::bind_rows(
 
 root_label <- paste0("Desempleados\n", fmt_n(root_count), " | 100%")
 
-outcome_labels <- outcome_df %>%
+outcome_labels <- outcome_df |>
   transmute(
     label = .data$destino,
     label_text = dplyr::case_when(
@@ -165,7 +165,7 @@ outcome_labels <- outcome_df %>%
     )
   )
 
-outcome_stage <- outcome_stage %>%
+outcome_stage <- outcome_stage |>
   left_join(outcome_labels, by = "label")
 
 caption_raw <- "Fuente: INEC, Matrices de Transición Laboral de la ENEMDU, trimestre IV 2022 y trimestre IV 2023. Elaboración: Angel Alava para el Quantificador. Nota: El ancho de los flujos representa la cantidad de personas que transitaron entre estados laborales. Ya no busca empleo se refiere a personas que en 2023 no trabajaron, no buscaron empleo y pasaron a estar fuera de la fuerza laboral. El gráfico muestra la transición de quienes estaban desempleados en 2022."

@@ -11,17 +11,16 @@
 #   Rscript scripts/data-cleaning/clean_endi_anemia_quintil.R
 # ============================================================
 
-library(haven)
-library(dplyr)
-library(survey)
+source("scripts/packages.R")
+ensure_packages(c("haven", "dplyr", "survey"))
 
 path_rawdata_r2 <- "data/raw/endi_r2"
 out_path_quintil <- "data/processed/endi_r2_prev_anemia_quintil.rds"
 out_path_overall <- "data/processed/endi_r2_prev_anemia_overall.rds"
 
-endi_r2_personas <- readRDS(file.path(path_rawdata_r2, "BDD_ENDI_R2_f1_personas.rds")) %>%
+endi_r2_personas <- readRDS(file.path(path_rawdata_r2, "BDD_ENDI_R2_f1_personas.rds")) |>
   mutate(
-    quintil = as_factor(quintil),
+    quintil = haven::as_factor(quintil),
     quintil = factor(
       quintil,
       levels = c("Quintil 1", "Quintil 2", "Quintil 3", "Quintil 4", "Quintil 5"),
@@ -31,10 +30,10 @@ endi_r2_personas <- readRDS(file.path(path_rawdata_r2, "BDD_ENDI_R2_f1_personas.
 
 options(survey.lonely.psu = "adjust")
 
-endi_r2_personas_overall <- endi_r2_personas %>%
+endi_r2_personas_overall <- endi_r2_personas |>
   filter(!is.na(ane6_23_new))
 
-endi_r2_personas_valid <- endi_r2_personas %>%
+endi_r2_personas_valid <- endi_r2_personas |>
   filter(!is.na(ane6_23_new), !is.na(quintil))
 
 endi_r2_design_overall <- svydesign(
@@ -60,16 +59,16 @@ prev_anemia_quintil <- svyby(
   svymean,
   na.rm = TRUE,
   vartype = c("ci")
-) %>%
-  as.data.frame() %>%
+) |>
+  as.data.frame() |>
   transmute(
     quintil = quintil,
     prev_anemia = ane6_23_new,
     prev_anemia_low = ci_l,
     prev_anemia_upp = ci_u
-  ) %>%
+  ) |>
   left_join(
-    endi_r2_personas_valid %>%
+    endi_r2_personas_valid |>
       count(quintil, name = "n"),
     by = "quintil"
   )

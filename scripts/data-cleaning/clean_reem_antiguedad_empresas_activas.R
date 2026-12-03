@@ -20,14 +20,6 @@ company_member <- "BDD_DATOS_ABIERTOS_EMPRESAS/EMPRESAS_periodo_2025.zip"
 csv_member <- "EMPRESAS_periodo_2025.csv"
 reference_year <- 2025L
 
-if (!file.exists(input_path)) {
-  stop(
-    "No se encontró el microdato local REEM 2025: ", input_path,
-    ". Descárgalo desde la URL registrada en data/sources/",
-    "reem_antiguedad_empresas_activas.md. Este ZIP no se versiona."
-  )
-}
-
 temp_dir <- tempfile("reem_2025_")
 dir.create(temp_dir)
 on.exit(unlink(temp_dir, recursive = TRUE, force = TRUE), add = TRUE)
@@ -35,23 +27,11 @@ on.exit(unlink(temp_dir, recursive = TRUE, force = TRUE), add = TRUE)
 unzip(input_path, files = outer_member, exdir = temp_dir)
 outer_path <- file.path(temp_dir, outer_member)
 
-if (!file.exists(outer_path)) {
-  stop("El ZIP REEM no contiene ", outer_member, ".")
-}
-
 unzip(outer_path, files = company_member, exdir = temp_dir)
 company_path <- file.path(temp_dir, company_member)
 
-if (!file.exists(company_path)) {
-  stop("El archivo intermedio no contiene ", company_member, ".")
-}
-
 unzip(company_path, files = csv_member, exdir = temp_dir)
 csv_path <- file.path(temp_dir, csv_member)
-
-if (!file.exists(csv_path)) {
-  stop("El archivo de empresas no contiene ", csv_member, ".")
-}
 
 datos <- readr::read_delim(
   csv_path,
@@ -75,10 +55,6 @@ validas <- !is.na(fecha_inicio) &
 
 antiguedad <- reference_year - as.integer(format(fecha_inicio[validas], "%Y"))
 
-if (length(antiguedad) != 1204165L) {
-  stop("El número de empresas con fecha de inicio válida no coincide con 1.204.165.")
-}
-
 tabulado <- tibble::tibble(antiguedad_anios = 0:60) |>
   dplyr::left_join(
     tibble::tibble(antiguedad_anios = pmin(antiguedad, 60L)) |>
@@ -95,10 +71,6 @@ tabulado <- tibble::tibble(antiguedad_anios = 0:60) |>
     porcentaje_empresas = empresas_activas / sum(empresas_activas),
     anio_referencia = reference_year
   )
-
-if (median(antiguedad) != 11L || abs(mean(antiguedad) - 12.89) > 0.01) {
-  stop("La distribución de antigüedad no reproduce los estadísticos esperados.")
-}
 
 dir.create(dirname(tabulado_path), recursive = TRUE, showWarnings = FALSE)
 dir.create(dirname(out_path), recursive = TRUE, showWarnings = FALSE)

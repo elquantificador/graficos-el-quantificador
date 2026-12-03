@@ -62,10 +62,6 @@ portrait_path <- "outputs/figures/08_ingles_funcion-laboral-ecuador.png"
 
 build_chart <- function() {
   spec <- house_spec("portrait")
-  # Portrait conserva sus anchos históricos (título 42, caption 92) para no
-  title_w   <- 42
-  # lienzo a ese tamaño (más caracteres que el ancho de la casa a 6,5 pt).
-  caption_w <- 92
 
   ggplot(df, aes(x = fct_reorder(job_function, score), y = score_plot,
                  fill = proficiency_band)) +
@@ -96,9 +92,9 @@ build_chart <- function() {
     labs(
       x        = "",
       y        = "Puntaje EF EPI (0–800)",
-      title    = stringr::str_wrap(title_raw, width = title_w),
+      title    = wrap_title_house(title_raw),
       subtitle = "Puntaje EF EPI 2025 por función laboral",
-      caption  = stringr::str_wrap(caption_raw, width = caption_w),
+      caption  = wrap_caption_house(caption_raw),
       fill     = "Nivel EF EPI"
     ) +
     coord_flip(clip = "off") +
@@ -116,8 +112,6 @@ build_chart <- function() {
       legend.box.margin    = margin(0, 0, 0, 0),
       axis.text.y      = element_text(hjust = 1),
       axis.title.x     = element_text(hjust = 0),
-      plot.title       = element_text(size = 12.5, face = "bold", colour = "grey20", hjust = 0),
-      plot.caption     = element_text(size = 5.6, lineheight = 1.08, colour = "grey30", hjust = 0),
       plot.margin      = margin(14, 52, 10, 16)
     )
 }
@@ -126,7 +120,7 @@ dir.create("outputs/figures", showWarnings = FALSE)
 
   spec <- house_spec("portrait")
   p_final <- house_apply_logo(build_chart(), "portrait",
-                              x = 0.88, y = 0.19, width = 0.09, height = 0.09)
+                              x = 0.88, y = 0.12, width = 0.09, height = 0.09)
   out_path <- portrait_path
   ggsave(out_path, p_final,
          width = spec$width, height = spec$height, units = "in",

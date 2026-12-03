@@ -31,7 +31,7 @@ q <- svyby(
   na.rm = TRUE, ci = FALSE, se = FALSE, keep.var = FALSE
 )
 
-boxstats <- as.data.frame(q) %>%
+boxstats <- as.data.frame(q) |>
   transmute(
     escolaridad = escolaridad,
     ymin   = `1`,   # p10
@@ -49,7 +49,7 @@ caption_raw <- "Fuente: ENEMDU - INEC, enero 2026. Cálculos por el autor. Caja 
 build_chart <- function() {
   spec <- house_spec("portrait")
     title_txt   <- "Solo los trabajadores con posgrados\ntienden a ganar más de USD 1,000 al mes"
-    caption_txt <- "Fuente: ENEMDU - INEC, enero 2026. Cálculos por el autor. Caja = p25–p75, línea = mediana, bigotes = p10–p90.\nSe implementan percentiles ponderados por pesos muestrales."
+    caption_txt <- wrap_caption_house(caption_raw)
 
   ggplot(boxstats, aes(x = escolaridad)) +
     geom_boxplot(

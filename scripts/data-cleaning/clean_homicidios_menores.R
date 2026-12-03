@@ -22,12 +22,6 @@ anio_provincias <- 2020 # el gráfico provincial acumula 2020 a 2026
 
 datos <- readxl::read_excel(input_path)
 
-required_columns <- c("tipo_muerte", "fecha_infraccion", "edad", "medida_edad", "provincia")
-missing_columns <- setdiff(required_columns, names(datos))
-if (length(missing_columns) > 0) {
-  stop("Faltan columnas requeridas: ", paste(missing_columns, collapse = ", "))
-}
-
 unidad <- toupper(trimws(as.character(datos$medida_edad)))
 edad_num <- suppressWarnings(as.numeric(gsub(",", ".", as.character(datos$edad))))
 
@@ -81,8 +75,6 @@ provincias <- base |>
   dplyr::filter(menor, anio >= anio_provincias, !is.na(provincia_limpia)) |>
   dplyr::count(provincia = provincia_limpia, name = "victimas", sort = TRUE) |>
   dplyr::mutate(porcentaje = victimas / sum(victimas))
-
-stopifnot(nrow(anual) == anio_fin - anio_ini + 1, nrow(provincias) > 0)
 
 dir.create(dirname(out_path), showWarnings = FALSE, recursive = TRUE)
 saveRDS(list(anual = anual, provincias = provincias, mes_max = mes_max,

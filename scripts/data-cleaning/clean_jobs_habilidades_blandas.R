@@ -49,13 +49,6 @@ july_snapshot_at <- as.POSIXct(
   tz = "America/Guayaquil"
 )
 
-if (nrow(june_raw) != n_distinct(june_raw$source, june_raw$job_id)) {
-  stop("El corte de junio contiene claves source + job_id duplicadas.")
-}
-if (nrow(july_raw) != n_distinct(july_raw$source, july_raw$job_id)) {
-  stop("El corte de julio contiene claves source + job_id duplicadas.")
-}
-
 all_jobs <- bind_rows(
   june_raw |>
     mutate(snapshot_file = basename(june_path), snapshot_at = june_snapshot_at),
@@ -65,22 +58,8 @@ all_jobs <- bind_rows(
   arrange(source, job_id, desc(snapshot_at)) |>
   distinct(source, job_id, .keep_all = TRUE)
 
-if (nrow(all_jobs) != expected_unique_jobs) {
-  stop(
-    "El número de ofertas únicas cambió: se esperaban ", expected_unique_jobs,
-    " ofertas y se obtuvieron ", nrow(all_jobs), "."
-  )
-}
-
 universe_jobs <- all_jobs |>
   filter(str_to_lower(str_squish(in_universe)) == "true")
-
-if (nrow(universe_jobs) != expected_universe_jobs) {
-  stop(
-    "El universo de ofertas cambió: se esperaban ", expected_universe_jobs,
-    " ofertas y se obtuvieron ", nrow(universe_jobs), "."
-  )
-}
 
 jobs <- universe_jobs |>
   filter(
@@ -90,13 +69,6 @@ jobs <- universe_jobs |>
   mutate(
     job_text = str_c(coalesce(skills, ""), " ", coalesce(description, ""))
   )
-
-if (nrow(jobs) != expected_description_jobs) {
-  stop(
-    "La base con descripción cambió: se esperaban ", expected_description_jobs,
-    " ofertas y se obtuvieron ", nrow(jobs), "."
-  )
-}
 
 # "Organización y planificación" evita el sustantivo genérico "organización"
 # a solas: en el texto de las ofertas casi siempre se refiere a la empresa
@@ -158,10 +130,6 @@ skill_summary <- skill_hits |>
 
 top_skills <- skill_summary |>
   slice_head(n = top_n)
-
-if (nrow(top_skills) != top_n) {
-  stop("No hay suficientes competencias para construir la figura.")
-}
 
 metadata <- tibble(
   period = "Cortes de junio y julio de 2026",

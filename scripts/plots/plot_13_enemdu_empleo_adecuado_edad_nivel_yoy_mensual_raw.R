@@ -13,26 +13,19 @@ ensure_packages(c("dplyr", "ggplot2", "scales", "ragg", "stringr"))
 
 out_path <- "outputs/figures/13_empleo-adecuado_edad_yoy_mar-2026.png"
 
-plot_df <- readRDS("data/processed/enemdu_empleo_adecuado_edad_yoy.rds") %>%
+plot_df <- readRDS("data/processed/enemdu_empleo_adecuado_edad_yoy.rds") |>
   filter(fecha >= as.Date("2025-03-01"))
 
-plot_df <- plot_df %>%
+plot_df <- plot_df |>
   mutate(grupo_edad = ifelse(grupo_edad == "Todas las edades", "Total", grupo_edad))
 
-headline_yoy <- plot_df %>%
-  filter(grupo_edad == "Total", fecha == max(fecha)) %>%
-  pull(yoy_pct) %>%
+headline_yoy <- plot_df |>
+  filter(grupo_edad == "Total", fecha == max(fecha)) |>
+  pull(yoy_pct) |>
   round(1)
 
 title_raw <- "Se desploma el empleo adecuado en marzo 2026, impactando a los más jóvenes"
 subtitle_raw <- "Variación interanual del nivel de empleo adecuado por grupo de edad, marzo de 2025 a marzo de 2026"
-caption_portrait <- paste0(
-  "Fuente: INEC, Encuesta Nacional de Empleo, Desempleo y Subempleo, tabulados marzo\n",
-  "2026. Cálculos de Daniel Sánchez para El Quantificador de Laboratorio LIDE.\n",
-  "Nota: En marzo de 2026, el empleo adecuado cayó ", abs(headline_yoy), "% respecto a marzo de 2025.\n",
-  "El empleo adecuado comprende a las personas ocupadas que trabajan al menos la jornada\n",
-  "laboral legal y perciben ingresos laborales iguales o superiores al salario mínimo."
-)
 caption_raw <- paste0(
   "Fuente: INEC, Encuesta Nacional de Empleo, Desempleo y Subempleo, tabulados marzo 2026. ",
   "Cálculos de Daniel Sánchez para El Quantificador de Laboratorio LIDE. ",
@@ -54,10 +47,10 @@ meses_es <- c(
 )
 
 last_fecha <- max(plot_df$fecha)
-label_df <- plot_df %>%
-  filter(fecha == last_fecha) %>%
-  arrange(yoy_pct) %>%
-  mutate(rank = row_number()) %>%
+label_df <- plot_df |>
+  filter(fecha == last_fecha) |>
+  arrange(yoy_pct) |>
+  mutate(rank = row_number()) |>
   mutate(
     label   = grupo_edad,
     x_label = fecha + 16,
@@ -71,9 +64,11 @@ label_df <- plot_df %>%
 
 build_chart <- function() {
   spec <- house_spec("portrait")
-  title_txt    <- stringr::str_wrap(title_raw, width = 44)
-  subtitle_txt <- stringr::str_wrap(subtitle_raw, width = 67)
-  caption_txt  <- caption_portrait
+  # La envoltura de la casa deja "jóvenes" sola en la tercera línea.
+
+  title_txt    <- "Se desploma el empleo adecuado en marzo\n2026, impactando a los más jóvenes"
+  subtitle_txt <- wrap_subtitle_house(subtitle_raw)
+  caption_txt  <- wrap_caption_house(caption_raw)
 
   ggplot(
     plot_df,
@@ -121,12 +116,12 @@ build_chart <- function() {
   ) +
   theme_quantificador() +
   theme(
-    axis.text = element_text(colour = "black", size = 8),
-    axis.text.x = element_text(angle = 40, hjust = 1),
-    axis.title.y = element_text(size = 7, margin = margin(r = 6), hjust = 0.5, colour = "black"),
     plot.title = element_text(colour = "black", size = 12.5, face = "bold", hjust = 0),
     plot.subtitle = element_text(colour = "black", size = 9, lineheight = 1.1, hjust = 0),
     plot.caption = element_text(colour = "black", size = 6.5, lineheight = 1.1, hjust = 0, margin = margin(t = 10)),
+    axis.text = element_text(colour = "black", size = 8),
+    axis.text.x = element_text(angle = 40, hjust = 1),
+    axis.title.y = element_text(size = 7, margin = margin(r = 6), hjust = 0.5, colour = "black"),
     legend.position = "none",
     plot.margin = margin(6, 30, 6, 16),
     plot.title.position = "plot",

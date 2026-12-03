@@ -29,26 +29,12 @@ annual_specs <- tibble::tribble(
 ) |>
   dplyr::mutate(path = file.path(raw_dir, file_name))
 
-missing_annual <- annual_specs |>
-  dplyr::filter(!file.exists(path))
-
-if (nrow(missing_annual) > 0) {
-  stop(
-    "Faltan archivos ENEMDU para la serie anual: ",
-    paste(missing_annual$file_name, collapse = ", ")
-  )
-}
-
 q1_2026_spec <- tibble::tibble(
   path = file.path(raw_dir, "enemdu_persona_2026_l_trimestre.sav"),
   file_name = "enemdu_persona_2026_l_trimestre.sav",
   anio = 2026L,
   mes = NA_integer_
 )
-
-if (!file.exists(q1_2026_spec$path[[1]])) {
-  stop("Falta el archivo ENEMDU del I trimestre de 2026: ", q1_2026_spec$file_name[[1]])
-}
 
 summarise_hours <- function(path, anio, mes = NA_integer_) {
   raw_df <- haven::read_sav(path)

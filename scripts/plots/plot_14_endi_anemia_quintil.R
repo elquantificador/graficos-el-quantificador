@@ -14,7 +14,7 @@ source("scripts/packages.R")
 ensure_packages(c("dplyr", "scales", "ragg", "stringr"))
 
 out_path <- "outputs/figures/14_anemia-infantil_quintil-ecuador.png"
-plot_df <- readRDS("data/processed/endi_r2_prev_anemia_quintil.rds") %>%
+plot_df <- readRDS("data/processed/endi_r2_prev_anemia_quintil.rds") |>
   mutate(
     quintil_label = case_when(
       quintil == "Quintil 1" ~ "Quintil 1\n(más pobre)",
@@ -37,10 +37,6 @@ caption_raw <- paste(
 
 build_chart <- function() {
   spec <- house_spec("portrait")
-  # (caption a 5,5 pt con su propio ancho).
-  title_w    <- 44
-  subtitle_w <- 56
-  caption_w  <- 105
 
   ggplot(plot_df, aes(x = factor(quintil_label, levels = quintil_label), y = prev_anemia)) +
     geom_col(fill = "#EF9F4E", width = 0.56) +
@@ -55,21 +51,23 @@ build_chart <- function() {
       breaks = seq(0, 0.45, 0.10),
       expand = expansion(mult = c(0, 0.02))
     ) +
+    # La envoltura de la casa deja "Ecuador" sola en la tercera línea.
+
     labs(
-      title = stringr::str_wrap(title_raw, width = title_w),
-      subtitle = stringr::str_wrap(subtitle_raw, width = subtitle_w),
+      title = "La prevalencia de anemia es alta incluso\nen los hogares más ricos del Ecuador",
+      subtitle = wrap_subtitle_house(subtitle_raw),
       x = NULL,
       y = "Prevalencia de anemia (%)",
-      caption = stringr::str_wrap(caption_raw, width = caption_w)
+      caption = wrap_caption_house(caption_raw)
     ) +
     theme_classic() +
     theme(
+      plot.title = element_text(colour = "black", size = 12.5, face = "bold", hjust = 0),
+      plot.subtitle = element_text(colour = "black", size = 9, lineheight = 1.1, hjust = 0),
+      plot.caption = element_text(colour = "black", size = 6.5, lineheight = 1.1, hjust = 0, margin = margin(t = 4)),
       axis.text.y = element_text(colour = "black", size = 8),
       axis.text.x = element_text(colour = "black", size = 7, margin = margin(t = 12)),
       axis.title.y = element_text(size = 7, margin = margin(r = 6), hjust = 0.5, colour = "black"),
-      plot.title = element_text(colour = "black", size = 12.5, face = "bold", hjust = 0),
-      plot.subtitle = element_text(colour = "black", size = 9, lineheight = 1.1, hjust = 0),
-      plot.caption = element_text(colour = "black", size = 5.5, lineheight = 1.1, hjust = 0, margin = margin(t = 2)),
       axis.ticks.x = element_blank(),
       axis.line = element_line(colour = "black"),
       plot.margin = margin(6, 30, 6, 16),

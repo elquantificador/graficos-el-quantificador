@@ -6,7 +6,7 @@
 # Guarda:   outputs/figures/18_personal-salud-publica-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
-#   "C:/Program Files/R/R-4.5.2/bin/Rscript.exe" scripts/plots/plot_18_ras_personal_salud.R
+#   Rscript scripts/plots/plot_18_ras_personal_salud.R
 # ============================================================
 
 source("scripts/utils.R")
@@ -19,12 +19,12 @@ out_path <- "outputs/figures/18_personal-salud-publica-ecuador.png"
 plot_df <- readRDS(in_path)
 max_personal <- max(plot_df$total, na.rm = TRUE)
 
-label_df <- plot_df %>%
-  filter(!is.na(total)) %>%
-  group_by(ocupacion) %>%
-  filter(anio == max(anio, na.rm = TRUE)) %>%
-  slice_tail(n = 1) %>%
-  ungroup() %>%
+label_df <- plot_df |>
+  filter(!is.na(total)) |>
+  group_by(ocupacion) |>
+  filter(anio == max(anio, na.rm = TRUE)) |>
+  slice_tail(n = 1) |>
+  ungroup() |>
   mutate(
     label = case_when(
       ocupacion == "Medicos" ~ "Médicos",
@@ -62,8 +62,8 @@ caption_raw <- paste0(
 
 build_chart <- function() {
   spec <- house_spec("portrait")
-    title_txt   <- "El mayor crecimiento de personal de salud\nfue después de la reforma de salud de 2011"
-    caption_txt <- stringr::str_wrap(caption_raw, width = 82)
+  title_txt   <- wrap_title_house(title_raw)
+  caption_txt <- wrap_caption_house(caption_raw)
 
   ggplot(plot_df, aes(x = anio, y = total, color = ocupacion)) +
   geom_vline(
@@ -132,8 +132,6 @@ build_chart <- function() {
   coord_cartesian(clip = "off") +
   theme_quantificador() +
   theme(
-    plot.subtitle = element_text(size = 8.7, lineheight = 1.05, hjust = 0),
-    plot.caption = element_text(size = 5.6, lineheight = 1.06, hjust = 0, margin = margin(t = 7)),
     axis.title.y = element_text(
       colour = "grey20",
       size = 8,
@@ -141,9 +139,8 @@ build_chart <- function() {
       vjust = 0.5,
       margin = margin(r = 10, b = 8)
     ),
-    plot.margin = margin(10, 44, 4, 12),
+    plot.margin = margin(10, 60, 4, 12),
     legend.position = "none",
-    plot.title = element_text(face = "bold", hjust = 0, size = 11.1, lineheight = 1.02)
   )
 }
 
