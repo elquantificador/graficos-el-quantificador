@@ -1,20 +1,20 @@
 # ============================================================
-# plot_61_b_inec_censo_quito.R
+# plot_60_b_inec_censo_quito.R
 # Población del cantón Quito en los censos nacionales, 1950 a 2022.
 # Especial Fiestas de Quito.
 # Requiere: data/processed/inec_censo_quito.rds
-# Guarda:   outputs/figures/61_b_poblacion-quito-censos-ecuador.png
+# Guarda:   outputs/figures/60_b_poblacion-quito-censos-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_inec_censo_quito.R
-#   Rscript scripts/plots/plot_61_b_inec_censo_quito.R
+#   Rscript scripts/plots/plot_60_b_inec_censo_quito.R
 # ============================================================
 
 source("scripts/utils.R")
 source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "scales", "ragg"))
 
-out_path <- "outputs/figures/61_b_poblacion-quito-censos-ecuador.png"
+out_path <- "outputs/figures/60_b_poblacion-quito-censos-ecuador.png"
 color_quito <- "#1F4E8C"
 
 poblacion <- readRDS("data/processed/inec_censo_quito.rds") |>

@@ -1,6 +1,6 @@
 # Especial Fiestas de Quito, diciembre de 2026
 
-Insumos del carrusel 61: `61_a` (inflación anual de Quito, Guayaquil y Cuenca) y `61_b` (población del cantón Quito por censo).
+Insumos del carrusel 60: `60_a` (inflación anual de Quito, Guayaquil y Cuenca) y `60_b` (población del cantón Quito por censo).
 
 ## `ipc_inec_2026_10/empalmadas_2005_2026_06/indice_*.csv`
 
@@ -12,7 +12,7 @@ Insumos del carrusel 61: `61_a` (inflación anual de Quito, Guayaquil y Cuenca) 
 - Fuente: INEC, IPC de octubre de 2026, archivo `Tabulados_y_series_historicas_CSV.zip`, carpeta `DECON_02_IPC_ind_var_CCIF_dom_2026_10`, cuadro `1.Índice.csv` de cada ciudad. <https://www.ecuadorencifras.gob.ec/documentos/web-inec/Inflacion/2026/octubre/Tabulados_y_series_historicas_CSV.zip>
 - Base julio 2025 a junio 2026 = 100, julio a octubre de 2026. Se copiaron los archivos sin cambios y se renombraron por ciudad.
 
-## Cálculo de la inflación anual (61_a)
+## Cálculo de la inflación anual (60_a)
 
 - Ambas series están en la misma base, así que se ponen una después de la otra sin factor de empalme adicional.
 - Inflación anual = índice general del mes / índice general del mismo mes del año anterior − 1.

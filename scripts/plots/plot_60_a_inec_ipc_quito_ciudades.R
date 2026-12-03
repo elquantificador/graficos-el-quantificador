@@ -1,20 +1,20 @@
 # ============================================================
-# plot_61_a_inec_ipc_quito_ciudades.R
+# plot_60_a_inec_ipc_quito_ciudades.R
 # Inflación anual del IPC en Quito, Guayaquil y Cuenca, enero 2006 a
 # octubre 2026. Especial Fiestas de Quito.
 # Requiere: data/processed/inec_ipc_quito_ciudades.rds
-# Guarda:   outputs/figures/61_a_inflacion-quito-guayaquil-cuenca-ecuador.png
+# Guarda:   outputs/figures/60_a_inflacion-quito-guayaquil-cuenca-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_inec_ipc_quito_ciudades.R
-#   Rscript scripts/plots/plot_61_a_inec_ipc_quito_ciudades.R
+#   Rscript scripts/plots/plot_60_a_inec_ipc_quito_ciudades.R
 # ============================================================
 
 source("scripts/utils.R")
 source("scripts/packages.R")
 ensure_packages(c("dplyr", "tibble", "ggplot2", "scales", "ragg"))
 
-out_path <- "outputs/figures/61_a_inflacion-quito-guayaquil-cuenca-ecuador.png"
+out_path <- "outputs/figures/60_a_inflacion-quito-guayaquil-cuenca-ecuador.png"
 
 colores <- c(Quito = "#1F4E8C", Guayaquil = "#E39B3B", Cuenca = "#7FA77F")
 

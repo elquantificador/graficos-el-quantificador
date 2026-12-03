@@ -97,8 +97,8 @@ En preparacion (borradores sin numero hasta su publicacion):
 - `60_c_presion-basico-sector-ecuador.png` (variación del valor agregado por trabajador, 2017-2025, frente a la parte de los formales que gana hasta el básico, ENEMDU de enero a mayo de 2026, por sector; Gráfico 5 del artículo sobre el salario básico de $500; carrusel 60).
 - `59_deficit-actuarial-iess-ecuador.png` (déficit actuarial a 40 años del Seguro de Invalidez, Vejez y Muerte del IESS en los escenarios sin reforma, frente al PIB de 2025; valuación actuarial con corte a diciembre de 2024)
 
-- `61_a_inflacion-quito-guayaquil-cuenca-ecuador.png` (inflación anual del IPC en Quito, Guayaquil y Cuenca, enero de 2006 a octubre de 2026, series empalmadas y base julio 2025 a junio 2026 del INEC; especial Fiestas de Quito; carrusel 61)
-- `61_b_poblacion-quito-censos-ecuador.png` (población del cantón Quito en los censos nacionales de 1950 a 2022, INEC; especial Fiestas de Quito; carrusel 61)
+- `60_a_inflacion-quito-guayaquil-cuenca-ecuador.png` (inflación anual del IPC en Quito, Guayaquil y Cuenca, enero de 2006 a octubre de 2026, series empalmadas y base julio 2025 a junio 2026 del INEC; especial Fiestas de Quito; carrusel 60)
+- `60_b_poblacion-quito-censos-ecuador.png` (población del cantón Quito en los censos nacionales de 1950 a 2022, INEC; especial Fiestas de Quito; carrusel 60)
 - `62_importaciones-colombia-ecuador.png` (fila 47 del pipeline; importaciones y exportaciones mensuales FOB con Colombia, enero de 2024 a septiembre de 2026, en dólares nominales, con el período de la tasa de seguridad sombreado)
 
 ## Notas sobre los datos
