@@ -1,22 +1,22 @@
 # ============================================================
-# plot_60_c_enemdu_presion_basico_sector.R
+# plot_62_c_enemdu_presion_basico_sector.R
 # Por sector: variación del valor agregado por trabajador (2017-2025) frente a
 # la parte de los trabajadores formales que gana hasta el salario básico
 # (enero a mayo de 2026).
 # Requiere: data/processed/presion_basico_sector.rds
-# Guarda:   outputs/figures/60_c_presion-basico-sector-ecuador.png
+# Guarda:   outputs/figures/62_c_presion-basico-sector-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_bce_vab_por_trabajador_sector.R
 #   Rscript scripts/data-cleaning/clean_enemdu_presion_basico_sector.R
-#   Rscript scripts/plots/plot_60_c_enemdu_presion_basico_sector.R
+#   Rscript scripts/plots/plot_62_c_enemdu_presion_basico_sector.R
 # ============================================================
 
 source("scripts/utils.R")
 source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "purrr", "stringr", "tibble", "ragg"))
 
-out_path <- "outputs/figures/60_c_presion-basico-sector-ecuador.png"
+out_path <- "outputs/figures/62_c_presion-basico-sector-ecuador.png"
 azul <- "#2D7DB3"
 gris <- "grey45"
 
