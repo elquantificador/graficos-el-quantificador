@@ -1,12 +1,12 @@
 # ============================================================
-# plot_61_iess_deficit_actuarial.R
+# plot_59_iess_deficit_actuarial.R
 # Déficit actuarial del Seguro IVM del IESS por escenario frente
 # al PIB de 2025, escenarios sin reforma, barras verticales.
 # Requiere: data/processed/iess_deficit_actuarial.rds
-# Guarda:   outputs/figures/61_deficit-actuarial-iess-ecuador.png
+# Guarda:   outputs/figures/59_deficit-actuarial-iess-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
-#   Rscript scripts/plots/plot_61_iess_deficit_actuarial.R
+#   Rscript scripts/plots/plot_59_iess_deficit_actuarial.R
 # ============================================================
 
 source("scripts/utils.R")
@@ -14,7 +14,7 @@ source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "ragg", "scales"))
 
 data_path <- "data/processed/iess_deficit_actuarial.rds"
-out_path <- "outputs/figures/61_deficit-actuarial-iess-ecuador.png"
+out_path <- "outputs/figures/59_deficit-actuarial-iess-ecuador.png"
 
 if (!file.exists(data_path)) {
   message("No existe ", data_path, ". Ejecutando limpieza previa...")
