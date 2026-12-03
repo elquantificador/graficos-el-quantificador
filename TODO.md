@@ -10,7 +10,7 @@
 
 - Registra aqui los graficos en estado `draft` mientras esten en preparacion y
   actualiza su estado cuando pasen la revision editorial y la validacion tecnica.
-- `59` (comercio con Colombia) esta en estado `draft`, programado para el
+- `62` (comercio con Colombia) esta en estado `draft`, programado para el
   8 de diciembre de 2026; agregar el enlace de LinkedIn y pasarlo a `published`.
 - `53_a` y `53_b` (ENDI R3) estan en estado `draft`; agregar la fecha y el
   enlace de LinkedIn cuando se publiquen y actualizar su estado.
