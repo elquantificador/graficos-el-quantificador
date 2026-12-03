@@ -46,6 +46,7 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 | Fiscalia muertes de mujeres | `fiscalia/muertes_fem_fiscalia_2026.csv` | Usado en `clean_femicidios.R` | `femicidios.md` |
 | Exportaciones BCE | `exportaciones/05. Export. por Producto Principal y Pais.xlsx` | Usado en `clean_exportaciones_eeuu.R` | `exportaciones_eeuu.md` |
 | EF EPI Ecuador 2025 | `ef_epi/ef_epi_ecuador_extracted.xlsx` | Usado en `clean_ef_epi_job.R` | `ef_epi_job.md` |
+| IESS estudio actuarial IVM, déficit por escenario y PIB 2025 | `iess/estudio_actuarial_ivm_2024.csv` | Usado en `clean_iess_deficit_actuarial.R` | IESS, Valuación actuarial del Seguro IVM con corte al 31 de diciembre de 2024, tabla 1.2 (aprobada el 13 de octubre de 2026); PIB 2025 del BCE |
 | WVS religion | `wvs/wvs_importance_of_religion_in_life.xls` | Usado en `clean_wvs_religion_importance.R` | `wvs_religion_importance.md` |
 | WVS Ecuador actitudes hacia la homosexualidad | `wvs/WVSEcuador.dta` | Usado en `clean_wvs_homosexualidad_vecinos.R` y `clean_wvs_homosexualidad_padres.R` | `wvs_homosexualidad.md` |
 | ENIGHUR tabulados de ingresos, gastos y promedios | `enighur/cuadro_2_1_1_ingresos.rds`, `cuadro_2_1_3_gastos.rds`, `cuadro_2_2_1_promedios.rds`, `mapeo_categorias_gasto.rds` | Usado en `clean_enighur_ingreso_gasto.R` | `enighur_ingreso_gasto.md` |
