@@ -1,20 +1,20 @@
 # ============================================================
-# plot_60_b_bce_vab_por_trabajador_sector.R
+# plot_62_b_bce_vab_por_trabajador_sector.R
 # Variación del valor agregado por trabajador, por sector, frente a la del
 # salario básico unificado, 2017-2025.
 # Requiere: data/processed/vab_por_trabajador_sector.rds
-# Guarda:   outputs/figures/60_b_vab-por-trabajador-sector-ecuador.png
+# Guarda:   outputs/figures/62_b_vab-por-trabajador-sector-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_bce_vab_por_trabajador_sector.R
-#   Rscript scripts/plots/plot_60_b_bce_vab_por_trabajador_sector.R
+#   Rscript scripts/plots/plot_62_b_bce_vab_por_trabajador_sector.R
 # ============================================================
 
 source("scripts/utils.R")
 source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "stringr", "ragg"))
 
-out_path <- "outputs/figures/60_b_vab-por-trabajador-sector-ecuador.png"
+out_path <- "outputs/figures/62_b_vab-por-trabajador-sector-ecuador.png"
 azul <- "#2D7DB3"
 gris <- "grey45"
 
