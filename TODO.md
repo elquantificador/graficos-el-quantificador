@@ -13,7 +13,7 @@
 - `61` (comercio con Colombia) esta en estado `draft`, programado para el
   8 de diciembre de 2026; agregar el enlace de LinkedIn y pasarlo a `published`.
 - `62_a`, `62_b` y `62_c` (carrusel del salario basico de $500) estan en
-  estado `draft`, programados para el 10 de diciembre de 2026 en un solo post;
+  estado `draft`, programados para el 17 de diciembre de 2026 en un solo post;
   agregar el enlace de LinkedIn y pasarlos a `published`.
 - `53_a` y `53_b` (ENDI R3) estan en estado `draft`; agregar la fecha y el
   enlace de LinkedIn cuando se publiquen y actualizar su estado.
