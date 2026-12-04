@@ -1,0 +1,2 @@
+# El validador del catálogo exige LF; sin esto Git para Windows lo baja con CRLF.
+outputs/chart_catalog/*.csv text eol=lf
