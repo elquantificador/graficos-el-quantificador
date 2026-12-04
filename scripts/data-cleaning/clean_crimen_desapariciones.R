@@ -13,33 +13,33 @@ out_path <- "data/processed/crimen_desapariciones.rds"
 
 death_types <- c("ASESINATO", "HOMICIDIO", "FEMICIDIO", "SICARIATO")
 
-deaths <- readxl::read_excel(death_path) %>%
-  mutate(anio = lubridate::year(fecha_infraccion)) %>%
-  filter(anio >= 2017, anio <= 2025, tipo_muerte %in% death_types) %>%
+deaths <- readxl::read_excel(death_path) |>
+  mutate(anio = lubridate::year(fecha_infraccion)) |>
+  filter(anio >= 2017, anio <= 2025, tipo_muerte %in% death_types) |>
   count(anio, name = "muertes_intencionales")
 
-missing <- readxl::read_excel(missing_path) %>%
-  mutate(anio = lubridate::year(fecha_desaparicion)) %>%
-  filter(anio >= 2017, anio <= 2025) %>%
+missing <- readxl::read_excel(missing_path) |>
+  mutate(anio = lubridate::year(fecha_desaparicion)) |>
+  filter(anio >= 2017, anio <= 2025) |>
   count(anio, name = "desapariciones")
 
 budget_raw <- readxl::read_excel(budget_path)
 budget_year_col <- names(budget_raw)[1]
 
-budget <- budget_raw %>%
+budget <- budget_raw |>
   filter(
     grepl("052", Entidad, fixed = TRUE),
     .data[[budget_year_col]] >= 2017,
     .data[[budget_year_col]] <= 2025
-  ) %>%
+  ) |>
   transmute(
     anio = as.integer(.data[[budget_year_col]]),
     presupuesto_policial = as.numeric(pre_liquidado)
   )
 
-annual <- deaths %>%
-  full_join(missing, by = "anio") %>%
-  full_join(budget, by = "anio") %>%
+annual <- deaths |>
+  full_join(missing, by = "anio") |>
+  full_join(budget, by = "anio") |>
   arrange(anio)
 
 metadata <- list(

@@ -22,7 +22,7 @@ cases <- tidyr::pivot_longer(
   cols = muertes_intencionales,
   names_to = "serie",
   values_to = "casos"
-) %>%
+) |>
   mutate(
     serie = dplyr::recode(
       serie,
@@ -30,7 +30,7 @@ cases <- tidyr::pivot_longer(
     )
   )
 
-budget <- annual %>%
+budget <- annual |>
   mutate(
     serie = "Gasto",
     casos = presupuesto_policial * scale_factor

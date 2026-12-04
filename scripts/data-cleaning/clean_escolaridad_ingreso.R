@@ -13,7 +13,7 @@ ensure_packages(c("dplyr", "haven"))
 
 df_raw <- read_sav("data/raw/enemdu/enemdu_persona_2026_01.sav")
 
-df_clean <- df_raw %>%
+df_clean <- df_raw |>
   mutate(
     p03   = as.numeric(p03),
     p10a  = as.numeric(p10a),
@@ -32,7 +32,7 @@ df_clean <- df_raw %>%
       escolaridad,
       levels = c("Menos de\nsecundaria", "Secundaria", "Tecnología", "Universidad", "Posgrado")
     )
-  ) %>%
+  ) |>
   filter(p03 >= 15, !is.na(escolaridad), !is.na(ingrl), ingrl >= 0)
 
 dir.create("data/processed", showWarnings = FALSE)

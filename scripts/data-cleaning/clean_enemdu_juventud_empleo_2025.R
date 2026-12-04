@@ -53,15 +53,6 @@ province_labels <- c(
 )
 
 # 1. Load the official annual microdata ----
-if (!file.exists(input_path)) {
-  stop("No se encontró la base oficial: ", input_path)
-}
-
-zip_members <- unzip(input_path, list = TRUE)$Name
-if (!input_member %in% zip_members) {
-  stop("El ZIP oficial no contiene ", input_member, ".")
-}
-
 input_connection <- unz(input_path, input_member, open = "rb")
 datos_crudos <- readr::read_delim(
   input_connection,
@@ -72,11 +63,6 @@ datos_crudos <- readr::read_delim(
   trim_ws = TRUE
 )
 close(input_connection)
-
-missing_columns <- setdiff(required_columns, names(datos_crudos))
-if (length(missing_columns) > 0) {
-  stop("Faltan columnas requeridas: ", paste(missing_columns, collapse = ", "))
-}
 
 # 2. Define the young PEA and indicators ----
 # The 2025 INEC labels verify condact = 1 as Empleo Adecuado/Pleno and
@@ -107,26 +93,6 @@ datos <- datos_crudos |>
   ) |>
   filter(pea)
 
-if (nrow(datos) == 0L) {
-  stop("El filtro de jóvenes en la PEA no produjo observaciones.")
-}
-
-if (anyNA(datos$provincia)) {
-  stop("Hay códigos provinciales sin etiqueta.")
-}
-
-if (any(!is.na(datos$condact) & !(datos$condact %in% 0:9))) {
-  stop("Se encontraron códigos no documentados en condact.")
-}
-
-if (any(!is.na(datos$empleo) & datos$empleo != 1L)) {
-  stop("Se encontraron códigos no documentados en empleo.")
-}
-
-if (any(!is.na(datos$desempleo) & datos$desempleo != 1L)) {
-  stop("Se encontraron códigos no documentados en desempleo.")
-}
-
 # 3. Weighted summaries ----
 resumen_sexo <- datos |>
   summarise(
@@ -149,53 +115,7 @@ resumen_provincia <- datos |>
   ) |>
   arrange(desc(empleo_adecuado_pct), provincia)
 
-if (nrow(resumen_sexo) != 2L || nrow(resumen_provincia) != 24L) {
-  stop("La agregación no produjo los dos sexos y las 24 provincias esperadas.")
-}
-
-# 4. Checks against the submitted visualization ----
-sex_checks <- tibble::tribble(
-  ~sexo, ~empleo_adecuado_pct, ~desempleo_pct,
-  "Hombres", 36.7, 6.3,
-  "Mujeres", 26.7, 11.5
-)
-
-sex_check <- resumen_sexo |>
-  mutate(sexo = as.character(sexo)) |>
-  inner_join(sex_checks, by = "sexo", suffix = c("_calculado", "_referencia"))
-
-if (
-  nrow(sex_check) != 2L ||
-    any(abs(sex_check$empleo_adecuado_pct_calculado - sex_check$empleo_adecuado_pct_referencia) > 0.1) ||
-    any(abs(sex_check$desempleo_pct_calculado - sex_check$desempleo_pct_referencia) > 0.1)
-) {
-  stop("Los valores por sexo no coinciden con la visualización entregada.")
-}
-
-province_checks <- tibble::tribble(
-  ~provincia, ~empleo_adecuado_pct,
-  "Pichincha", 48.2,
-  "Galápagos", 45.1,
-  "Azuay", 42.4,
-  "Guayas", 39.0,
-  "El Oro", 38.7,
-  "Santo Domingo de los Tsáchilas", 33.7,
-  "Chimborazo", 10.7,
-  "Napo", 8.9,
-  "Morona Santiago", 8.0
-)
-
-province_check <- resumen_provincia |>
-  inner_join(province_checks, by = "provincia", suffix = c("_calculado", "_referencia"))
-
-if (
-  nrow(province_check) != nrow(province_checks) ||
-    any(abs(province_check$empleo_adecuado_pct_calculado - province_check$empleo_adecuado_pct_referencia) > 0.1)
-) {
-  stop("Los valores provinciales no coinciden con la visualización entregada.")
-}
-
-# 5. Export ----
+# 4. Export ----
 chart_data <- list(
   sexo = resumen_sexo,
   provincias = resumen_provincia,

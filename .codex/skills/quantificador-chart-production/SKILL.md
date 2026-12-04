@@ -221,7 +221,7 @@ Ejecuta, desde la raíz, los comandos que correspondan:
 ```powershell
 Rscript scripts/data-cleaning/clean_fuente_tema.R
 Rscript scripts/plots/plot_fuente_tema.R
-python scripts/validate_chart_catalog.py
+python scripts/validate_chart_catalog.py --base-ref origin/main
 git diff --check
 git status --short
 ```

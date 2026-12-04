@@ -3,44 +3,17 @@
 # Archived map version for WVS religion importance.
 # ============================================================
 
-get_script_path <- function() {
-  frame_files <- vapply(
-    sys.frames(),
-    function(frame) {
-      if (!is.null(frame$ofile)) frame$ofile else NA_character_
-    },
-    character(1)
-  )
-  frame_files <- frame_files[!is.na(frame_files)]
-
-  if (length(frame_files) > 0) {
-    return(normalizePath(frame_files[length(frame_files)], winslash = "/", mustWork = FALSE))
-  }
-
-  cmd_args <- commandArgs(trailingOnly = FALSE)
-  file_arg <- grep("^--file=", cmd_args, value = TRUE)
-
-  if (length(file_arg) > 0) {
-    return(normalizePath(sub("^--file=", "", file_arg[1]), winslash = "/", mustWork = FALSE))
-  }
-
-  normalizePath(getwd(), winslash = "/", mustWork = FALSE)
-}
-
-script_path <- get_script_path()
-project_root <- normalizePath(file.path(dirname(script_path), "..", "..", ".."), winslash = "/", mustWork = FALSE)
-
-source(file.path(project_root, "scripts", "utils.R"))
-source(file.path(project_root, "scripts", "packages.R"))
+source("scripts/utils.R")
+source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "scales", "maps", "ragg", "stringr"))
 
-data_path <- file.path(project_root, "data", "processed", "wvs_religion_importance.rds")
-out_path <- file.path(project_root, "figures", "wvs_religion_importance_map.png")
-draft_out_path <- file.path(project_root, "figures", "wvs_religion_importance_map_draft.png")
+data_path <- "data/processed/wvs_religion_importance.rds"
+out_path <- "figures/wvs_religion_importance_map.png"
+draft_out_path <- "figures/wvs_religion_importance_map_draft.png"
 
 if (!file.exists(data_path)) {
   message("No existe ", data_path, ". Ejecutando limpieza previa...")
-  source(file.path(project_root, "scripts", "data-cleaning", "clean_wvs_religion_importance.R"))
+  source("scripts/data-cleaning/clean_wvs_religion_importance.R")
 }
 
 if (!file.exists(data_path)) {
@@ -182,7 +155,7 @@ p_base <- ggplot(map_df) +
 dir.create(dirname(out_path), recursive = TRUE, showWarnings = FALSE)
 p_final <- add_logo(
   p_base,
-  logo_path = file.path(project_root, "quantificador.png"),
+  logo_path = "quantificador.png",
   x = 0.87,
   y = 0.14,
   width = 0.08,

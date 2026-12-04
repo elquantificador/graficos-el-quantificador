@@ -9,9 +9,8 @@
 #   Rscript scripts/data-cleaning/clean_endi_juguetes.R
 # ============================================================
 
-library(dplyr)
-library(survey)
-library(tibble)
+source("scripts/packages.R")
+ensure_packages(c("dplyr", "survey", "tibble"))
 
 path_rawdata_r2 <- "data/raw/endi_r2"
 out_path <- "data/processed/endi_r2_juguetes.rds"
@@ -28,7 +27,7 @@ toy_labels <- c(
 
 toy_vars <- names(toy_labels)
 
-endi_r2_desarrollo <- readRDS(file.path(path_rawdata_r2, "BDD_ENDI_R2_f3_desarrollo_inf.rds")) %>%
+endi_r2_desarrollo <- readRDS(file.path(path_rawdata_r2, "BDD_ENDI_R2_f3_desarrollo_inf.rds")) |>
   mutate(
     across(
       all_of(toy_vars),
@@ -61,11 +60,11 @@ plot_df <- tibble(
   share_low = toy_ci[, 1],
   share_upp = toy_ci[, 2],
   n = vapply(toy_vars, function(v) sum(!is.na(endi_r2_desarrollo[[v]])), integer(1))
-) %>%
+) |>
   mutate(
     toy_type = factor(toy_type, levels = toy_type[order(share)]),
     highlight = variable == "f3_s1_100_c"
-  ) %>%
+  ) |>
   arrange(share)
 
 dir.create("data/processed", showWarnings = FALSE, recursive = TRUE)

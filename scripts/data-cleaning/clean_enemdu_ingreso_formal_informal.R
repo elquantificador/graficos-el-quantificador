@@ -17,7 +17,7 @@ input_path <- "data/raw/enemdu/enemdu_persona_2026_03.sav"
 xlsx_path <- "outputs/tables/enemdu_ingreso_formal_informal_2026_03_summary.xlsx"
 html_path <- "outputs/tables/enemdu_ingreso_formal_informal_2026_03_summary.html"
 
-enemdu_persona <- read_sav(input_path) %>%
+enemdu_persona <- read_sav(input_path) |>
   mutate(
     across(
       c(p63, p66, p68b, p69, p71b, p72b, p73b, p74b, p76, p78),
@@ -62,15 +62,15 @@ enemdu_persona <- read_sav(input_path) %>%
       transferencias_prestaciones
   )
 
-n_hogares <- enemdu_persona %>%
-  summarise(n_hogares = n_distinct(id_hogar)) %>%
+n_hogares <- enemdu_persona |>
+  summarise(n_hogares = n_distinct(id_hogar)) |>
   pull(n_hogares)
 
-enemdu_trabajadores <- enemdu_persona %>%
-  filter(empleo == 1, !is.na(formal)) %>%
+enemdu_trabajadores <- enemdu_persona |>
+  filter(empleo == 1, !is.na(formal)) |>
   mutate(formalidad = if_else(formal == 1, "Formal", "Informal"))
 
-summary_total <- enemdu_trabajadores %>%
+summary_total <- enemdu_trabajadores |>
   summarise(
     `Número de hogares` = n_hogares,
     `Promedio` = weighted.mean(ingreso_total_persona, w = fexp, na.rm = TRUE),
@@ -81,16 +81,16 @@ summary_total <- enemdu_trabajadores %>%
     `Quintil 2 (p40)` = Hmisc::wtd.quantile(ingreso_total_persona, weights = fexp, probs = 0.40, na.rm = TRUE)[[1]],
     `Quintil 3 (p60)` = Hmisc::wtd.quantile(ingreso_total_persona, weights = fexp, probs = 0.60, na.rm = TRUE)[[1]],
     `Quintil 4 (p80)` = Hmisc::wtd.quantile(ingreso_total_persona, weights = fexp, probs = 0.80, na.rm = TRUE)[[1]]
-  ) %>%
+  ) |>
   pivot_longer(
     cols = everything(),
     names_to = "metrica",
     values_to = "valor"
-  ) %>%
+  ) |>
   mutate(grupo = "Total")
 
-summary_formalidad <- enemdu_trabajadores %>%
-  group_by(formalidad) %>%
+summary_formalidad <- enemdu_trabajadores |>
+  group_by(formalidad) |>
   summarise(
     `Número de hogares` = n_hogares,
     `Promedio` = weighted.mean(ingreso_total_persona, w = fexp, na.rm = TRUE),
@@ -102,15 +102,15 @@ summary_formalidad <- enemdu_trabajadores %>%
     `Quintil 3 (p60)` = Hmisc::wtd.quantile(ingreso_total_persona, weights = fexp, probs = 0.60, na.rm = TRUE)[[1]],
     `Quintil 4 (p80)` = Hmisc::wtd.quantile(ingreso_total_persona, weights = fexp, probs = 0.80, na.rm = TRUE)[[1]],
     .groups = "drop"
-  ) %>%
+  ) |>
   pivot_longer(
     cols = -formalidad,
     names_to = "metrica",
     values_to = "valor"
-  ) %>%
+  ) |>
   rename(grupo = formalidad)
 
-summary_table <- bind_rows(summary_total, summary_formalidad) %>%
+summary_table <- bind_rows(summary_total, summary_formalidad) |>
   pivot_wider(
     names_from = grupo,
     values_from = valor
@@ -165,23 +165,23 @@ freezePane(wb, "summary", firstRow = TRUE)
 
 saveWorkbook(wb, xlsx_path, overwrite = TRUE)
 
-summary_table %>%
-  gt() %>%
-  fmt_number(columns = c(Total, Formal, Informal), rows = metrica == "Número de hogares", decimals = 0) %>%
-  fmt_currency(columns = c(Total, Formal, Informal), rows = metrica != "Número de hogares", currency = "USD", decimals = 2) %>%
+summary_table |>
+  gt() |>
+  fmt_number(columns = c(Total, Formal, Informal), rows = metrica == "Número de hogares", decimals = 0) |>
+  fmt_currency(columns = c(Total, Formal, Informal), rows = metrica != "Número de hogares", currency = "USD", decimals = 2) |>
   cols_label(
     metrica = "Métrica",
     Total = "Total",
     Formal = "Formal",
     Informal = "Informal"
-  ) %>%
+  ) |>
   tab_header(
     title = "ENEMDU marzo 2026",
     subtitle = "Resumen ponderado del ingreso individual de trabajadores formales e informales"
-  ) %>%
+  ) |>
   tab_source_note(
     source_note = "Fuente: ENEMDU, microdatos marzo 2026. Cálculos ponderados. Por: Daniel Sánchez."
-  ) %>%
+  ) |>
   gtsave(html_path)
 
 print(summary_table)

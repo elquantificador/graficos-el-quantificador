@@ -20,11 +20,6 @@ purple_women2 <- "#52307c"
 
 portrait_path <- "outputs/figures/05_femicidios_contexto-delictivo-ecuador.png"
 
-caption_grafo1 <- paste0(
-  "Fuente: Fiscalía General del Estado. Femicidios corresponden al delito de femicidio según el art. 141 del Código Orgánico",
-  "\n",
-  str_wrap("Integral Penal. Las cifras de otras muertes incluyen asesinatos, homicidios intencionales, sicariatos, robos, ejecuciones extrajudiciales, entre otros. Elaboración por los autores.", 121)
-)
 title_raw <- "El gobierno ecuatoriano no conoce con exactitud cuantas mujeres mueren por femicidio cada año"
 subtitle_raw <- "Los femicidios en Ecuador han caído en los últimos años, pero las mujeres siguen muriendo en contexto delictivo"
 caption_raw <- paste(
@@ -35,9 +30,9 @@ caption_raw <- paste(
 
 build_chart <- function() {
   spec <- house_spec("portrait")
-    title_txt    <- "El gobierno ecuatoriano no conoce con exactitud\ncuantas mujeres mueren por femicidio cada año"
-    subtitle_txt <- "Los femicidios en Ecuador han caído en los últimos años, pero las mujeres\nsiguen muriendo en contexto delictivo"
-    caption_txt  <- caption_grafo1
+  title_txt    <- wrap_title_house(title_raw)
+  subtitle_txt <- wrap_subtitle_house(subtitle_raw)
+  caption_txt  <- wrap_caption_house(caption_raw)
 
   ggplot(muertes_fem, aes(x = as.character(año), y = cantidad, fill = tipo)) +
     geom_col(width = 0.7, position = "stack", color = "black") +

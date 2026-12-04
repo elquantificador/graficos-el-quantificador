@@ -21,8 +21,6 @@ portrait_path <- "outputs/figures/01_altura-ingresos_ensanut-2018.png"
 
 build_chart <- function() {
   spec <- house_spec("portrait")
-  subtitle_w <- 58
-  caption_w  <- 64
 
   ggplot(df, aes(x = estatura, y = linc, color = sexo, linetype = sexo)) +
     geom_point(alpha = 0.25, size = 0.9, show.legend = FALSE) +
@@ -32,9 +30,9 @@ build_chart <- function() {
     labs(
       x = "Estatura (cm)",
       y = "Ingresos laborales (en logaritmo)",
-      title = "¿Los ecuatorianos más altos ganan más?",
-      subtitle = str_wrap(subtitle_txt, width = subtitle_w),
-      caption = str_wrap(caption_txt, width = caption_w),
+      title = wrap_title_house("¿Los ecuatorianos más altos ganan más?"),
+      subtitle = wrap_subtitle_house(subtitle_txt),
+      caption = wrap_caption_house(caption_txt),
       color = "Sexo",
       linetype = "Sexo"
     ) +

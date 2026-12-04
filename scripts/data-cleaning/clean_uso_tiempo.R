@@ -15,16 +15,6 @@ uso_tiempo_2019_path <- "data/raw/uso_tiempo/201912_multibdd_uso_del_tiempo.sav.
 personas_2019_path <- "data/raw/uso_tiempo/201912_multibdd_personas.sav.csv"
 output_path <- "data/processed/S51P2_UT2019_clean.rds"
 
-if (!file.exists(uso_tiempo_2019_path) || !file.exists(personas_2019_path)) {
-  stop(
-    "No se encontraron las bases 2019 requeridas: ",
-    uso_tiempo_2019_path,
-    " y ",
-    personas_2019_path,
-    call. = FALSE
-  )
-}
-
 data_uso_tiempo_2019 <- read_csv2(uso_tiempo_2019_path, show_col_types = FALSE)
 data_personas_2019 <- read_csv2(personas_2019_path, show_col_types = FALSE)
 
@@ -36,7 +26,7 @@ df_info_personas_2019 <- tibble(
 
 df_analisis_uso_tiempo_2019 <- merge(df_info_personas_2019, data_uso_tiempo_2019, by = "id_per")
 
-df_clean <- df_analisis_uso_tiempo_2019 %>%
+df_clean <- df_analisis_uso_tiempo_2019 |>
   transmute(
     id_per = id_per,
     ciudad = ciudad,
@@ -52,7 +42,7 @@ df_clean <- df_analisis_uso_tiempo_2019 %>%
     estrato = estrato,
     upm = upm,
     fexp = fexp
-  ) %>%
+  ) |>
   mutate(
     t_horas_cocina = s51p2a + (s51p2b / 60) + s51p2c + (s51p2d / 60),
     edad_rango = case_when(

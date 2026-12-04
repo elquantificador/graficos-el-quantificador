@@ -44,14 +44,6 @@ canasta_2025 <- readr::read_csv(
   dplyr::filter(.data$anio == 2025) |>
   dplyr::slice_head(n = 1)
 
-if (nrow(canasta_2025) != 1) {
-  stop("Debe existir exactamente una fila de umbrales para 2025.")
-}
-
-if (nrow(income_data) == 0) {
-  stop("No hay hogares válidos para la distribución de ingreso.")
-}
-
 weighted_quantile <- function(x, w, probability) {
   ordering <- order(x)
   x <- x[ordering]

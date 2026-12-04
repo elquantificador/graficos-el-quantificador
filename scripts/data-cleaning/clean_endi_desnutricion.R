@@ -6,10 +6,8 @@
 # Guarda:   data/processed/endi_r2_prev_dcronica_etnia.rds
 # ============================================================
 
-library(haven)
-library(tidyverse)
-library(survey)
-library(srvyr)
+source("scripts/packages.R")
+ensure_packages(c("haven", "dplyr", "survey", "srvyr"))
 
 # Ruta
 path_rawdata_r2 <- "data/raw/endi_r2"
@@ -18,10 +16,10 @@ path_rawdata_r2 <- "data/raw/endi_r2"
 endi_r2_personas <- readRDS(file.path(path_rawdata_r2, "BDD_ENDI_R2_f1_personas.rds"))
 
 # Crear variables demográficas ==========
-endi_r2_personas <- endi_r2_personas %>%
+endi_r2_personas <- endi_r2_personas |>
   mutate(
-    sexo = as_factor(f1_s1_2),
-    etnia = as_factor(etnia)
+    sexo = haven::as_factor(f1_s1_2),
+    etnia = haven::as_factor(etnia)
   )
 
 # Crear diseño de encuesta ==========
@@ -34,8 +32,8 @@ endi_r2_svy <- as_survey_design(
 )
 
 # Prevalencia de desnutrición ==========
-r2_prev_dcronica_etnia <- endi_r2_svy %>%
-  group_by(etnia) %>%
+r2_prev_dcronica_etnia <- endi_r2_svy |>
+  group_by(etnia) |>
   summarize(
     prev_dcronica = survey_mean(dcronica_2, vartype = c("ci"), na.rm = TRUE)
   )

@@ -19,14 +19,14 @@ wtd_q <- function(x, w, p) {
   as.numeric(Hmisc::wtd.quantile(x, weights = w, probs = p, na.rm = TRUE)[[1]])
 }
 
-enemdu_df <- haven::read_sav(input_path) %>%
+enemdu_df <- haven::read_sav(input_path) |>
   mutate(
     secemp = as.numeric(haven::zap_labels(secemp)),
     p03 = as.numeric(haven::zap_labels(p03)),
     empleo = as.numeric(haven::zap_labels(empleo)),
     ingrl = as.numeric(haven::zap_labels(ingrl)),
     fexp = as.numeric(fexp)
-  ) %>%
+  ) |>
   filter(
     empleo == 1,
     p03 >= 15,
@@ -36,7 +36,7 @@ enemdu_df <- haven::read_sav(input_path) %>%
     ingrl > 0,
     !is.na(fexp),
     fexp > 0
-  ) %>%
+  ) |>
   mutate(
     sector = factor(
       if_else(secemp == 1, "Formal", "Informal"),
@@ -46,15 +46,15 @@ enemdu_df <- haven::read_sav(input_path) %>%
 
 overall_p90 <- wtd_q(enemdu_df$ingrl, enemdu_df$fexp, 0.90)
 
-counts_df <- enemdu_df %>%
-  group_by(sector) %>%
+counts_df <- enemdu_df |>
+  group_by(sector) |>
   summarise(
     personas_ponderadas = sum(fexp, na.rm = TRUE),
     .groups = "drop"
   )
 
-summary_df <- enemdu_df %>%
-  group_by(sector) %>%
+summary_df <- enemdu_df |>
+  group_by(sector) |>
   summarise(
     p10 = wtd_q(ingrl, fexp, 0.10),
     p25 = wtd_q(ingrl, fexp, 0.25),
@@ -63,7 +63,7 @@ summary_df <- enemdu_df %>%
     p90 = wtd_q(ingrl, fexp, 0.90),
     promedio = weighted.mean(ingrl, fexp, na.rm = TRUE),
     .groups = "drop"
-  ) %>%
+  ) |>
   left_join(counts_df, by = "sector")
 
 chart_data <- list(

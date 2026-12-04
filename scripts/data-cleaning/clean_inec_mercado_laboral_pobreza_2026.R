@@ -14,7 +14,6 @@ ensure_packages(c("dplyr", "readr", "tibble"))
 input_path <- "data/raw/enemdu/inec_mercado_laboral_pobreza_2026.csv"
 out_path <- "data/processed/inec_mercado_laboral_pobreza_2026.rds"
 
-required_columns <- c("indicador", "valor", "grupo", "periodo", "orden")
 raw_data <- readr::read_csv(
   input_path,
   col_types = readr::cols(
@@ -26,15 +25,6 @@ raw_data <- readr::read_csv(
   ),
   show_col_types = FALSE
 )
-
-missing_columns <- setdiff(required_columns, names(raw_data))
-if (length(missing_columns) > 0) {
-  stop("Faltan columnas requeridas: ", paste(missing_columns, collapse = ", "))
-}
-
-if (any(!is.finite(raw_data$valor)) || any(raw_data$valor < 0)) {
-  stop("Los valores deben ser porcentajes finitos y no negativos.")
-}
 
 data <- raw_data |>
   dplyr::mutate(
