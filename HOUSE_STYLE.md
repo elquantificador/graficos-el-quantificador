@@ -52,6 +52,33 @@ For Codex or any other agent:
 - Secondary text: `grey30`
 - Axis line: `grey60`
 
+### Data palette
+
+New charts use the palette shared with the website's interactive charts. The
+values live in `scripts/utils.R` (`HOUSE_*`) and in `THEME` of
+`static/js/observable/observable-viz.js` in the `quantificador` repository,
+whose `documentation/design-system.md` explains each rule in detail.
+
+| Use | Constant | Values |
+|---|---|---|
+| One series | `HOUSE_PRIMARY` | `#146C94` |
+| Several unordered series, in this order | `HOUSE_CATEGORICAL` | `#146C94`, `#D95F02`, `#7570B3`, `#1B9E77`, `#A8363D`, `#B8860B`, `#E7298A`, `#A6761D` |
+| Context (other countries, the rest, no data) | `HOUSE_CONTEXT` | `#C5CDD5` |
+| Ordered classes and maps, light to dark | `HOUSE_SEQUENTIAL` | `#E3EEF5`, `#B5D3E3`, `#7FB0CC`, `#3F86AD`, `#146C94`, `#0B4A66` |
+| Scales with a center | `HOUSE_DIVERGING` | `#A8363D`, `#D99A9E`, `#EFEFEF`, `#8FB8CF`, `#146C94` |
+| Fixed meaning | `HOUSE_FIXED_COLORS` | Hombre `#146C94`, Mujer `#D95F02`, Ecuador `#146C94` |
+
+- A single series uses `HOUSE_PRIMARY`. Do not give each bar its own color.
+- Ordered categories (quintiles, education levels, ranges) use
+  `HOUSE_SEQUENTIAL`, not the categorical palette. Lines and bars skip its
+  lightest step.
+- Before and after of the same indicator: `#7FB0CC` before, `#146C94` after.
+- More than 8 series: group the smallest as «Otros» in `HOUSE_CONTEXT`.
+- Only the user may authorize other colors, for example when the article text
+  names a color.
+- Charts published before this palette keep their colors. Do not re-render an
+  old chart only to change its colors.
+
 ## Line Breaking
 
 Wrap to a fixed visual width anchored on the title width.

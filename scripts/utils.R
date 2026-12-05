@@ -14,6 +14,18 @@ HOUSE_SUBTITLE_SIZE_PT <- 9
 HOUSE_CAPTION_SIZE_PT <- 6.5
 HOUSE_TITLE_WRAP_WIDTH <- 38
 
+# Paleta común con el sitio (THEME en observable-viz.js del repo
+# quantificador). La guía de uso está en HOUSE_STYLE.md, sección Colors.
+HOUSE_PRIMARY <- "#146C94"
+HOUSE_CATEGORICAL <- c(
+  "#146C94", "#D95F02", "#7570B3", "#1B9E77",
+  "#A8363D", "#B8860B", "#E7298A", "#A6761D"
+)
+HOUSE_CONTEXT <- "#C5CDD5"
+HOUSE_SEQUENTIAL <- c("#E3EEF5", "#B5D3E3", "#7FB0CC", "#3F86AD", "#146C94", "#0B4A66")
+HOUSE_DIVERGING <- c("#A8363D", "#D99A9E", "#EFEFEF", "#8FB8CF", "#146C94")
+HOUSE_FIXED_COLORS <- c(Hombre = "#146C94", Mujer = "#D95F02", Ecuador = "#146C94")
+
 house_wrap_width <- function(text_size_pt,
                              reference_width = HOUSE_TITLE_WRAP_WIDTH,
                              reference_size_pt = HOUSE_TITLE_SIZE_PT) {
