@@ -1,6 +1,6 @@
 ---
 name: lide-social-package
-description: Preparar el paquete de redes sociales de El Quantificador y LIDE a partir de gráficos, análisis, artículos o convocatorias de cursos. Redacta un texto distinto para LinkedIn, X, Instagram, Facebook, Threads y Bluesky, hace los artes y carruseles, valida X (280 caracteres ponderados) e Instagram (sin enlaces, máximo 5 hashtags) y deja todo en una carpeta lista para publicar. No publica: eso lo hace lide-social-media.
+description: "Preparar el paquete de redes sociales de El Quantificador y LIDE a partir de gráficos, análisis, artículos o convocatorias de cursos. Redacta un texto distinto para LinkedIn, X, Instagram, Facebook, Threads y Bluesky, hace los artes y carruseles, valida X (280 caracteres ponderados) e Instagram (sin enlaces, máximo 5 hashtags) y deja todo en una carpeta lista para publicar. No publica: eso lo hace lide-social-media."
 ---
 
 # Paquete de redes de El Quantificador y LIDE
