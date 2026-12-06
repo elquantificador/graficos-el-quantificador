@@ -100,6 +100,8 @@ En preparacion (borradores sin numero hasta su publicacion):
 - `60_a_inflacion-quito-guayaquil-cuenca-ecuador.png` (inflación anual del IPC en Quito, Guayaquil y Cuenca, enero de 2006 a octubre de 2026, series empalmadas y base julio 2025 a junio 2026 del INEC; especial Fiestas de Quito; carrusel 60)
 - `60_b_poblacion-quito-censos-ecuador.png` (población del cantón Quito en los censos nacionales de 1950 a 2022, INEC; especial Fiestas de Quito; carrusel 60)
 - `61_importaciones-colombia-ecuador.png` (fila 47 del pipeline; importaciones y exportaciones mensuales FOB con Colombia, enero de 2024 a septiembre de 2026, en dólares nominales, con el período de la tasa de seguridad sombreado)
+- `63_a_importaciones-colombia-productos-ecuador.png` (importaciones desde Colombia de 10 productos de consumo, febrero a mayo de 2025 y de 2026, por subpartida NANDINA, BCE; sigue al gráfico 61; borrador, número provisional)
+- `63_b_precios-productos-colombia-ecuador.png` (variación del precio de esos 10 productos en el IPC del INEC, febrero a mayo de 2026 frente a 2025, con el IPC general; borrador, número provisional)
 
 ## Notas sobre los datos
 
