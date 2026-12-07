@@ -3,10 +3,13 @@
 # Author: Daniel Sánchez Pazmiño
 # Purpose: Compare imports from Colombia by NANDINA subheading in
 #          February-May and June-September of 2025 and 2026, and the
-#          year-over-year change in the matching IPC product indices.
-#          The comparison is descriptive, not causal.
+#          year-over-year change in the matching IPC product indices,
+#          and imports of the same products from every other origin in
+#          February-May. The comparison is descriptive, not causal.
 # Inputs:  data/raw/importaciones_colombia_productos/
 #            bce_importaciones_colombia_subpartida_2025_2026.csv
+#          data/raw/importaciones_colombia_productos/
+#            bce_importaciones_paises_subpartida_feb_may_2025_2026.csv
 #          data/raw/ipc_inec_2026_06/indices/
 #            ipc_ind_nac_reg_ciud_06_2026/1. NACIONAL.csv
 # Outputs: data/processed/bce_importaciones_colombia_productos.rds
@@ -23,6 +26,10 @@ ensure_packages(c("dplyr", "readr", "stringr", "tibble", "tidyr"))
 imports_path <- paste0(
   "data/raw/importaciones_colombia_productos/",
   "bce_importaciones_colombia_subpartida_2025_2026.csv"
+)
+paises_path <- paste0(
+  "data/raw/importaciones_colombia_productos/",
+  "bce_importaciones_paises_subpartida_feb_may_2025_2026.csv"
 )
 ipc_path <- paste0(
   "data/raw/ipc_inec_2026_06/indices/",
@@ -62,6 +69,13 @@ imports_raw <- read_delim(
   delim = ";",
   col_types = cols(.default = col_double(), codigo_subpartida = col_character(),
                    subpartida = col_character())
+)
+
+paises_raw <- read_delim(
+  paises_path,
+  delim = ";",
+  col_types = cols(.default = col_double(), codigo_subpartida = col_character(),
+                   pais_iso3 = col_character())
 )
 
 # The INEC file has three title rows before the header
@@ -131,6 +145,23 @@ importaciones_productos <- productos |>
     cambio_despues = fob_despues_2026 / fob_despues_2025 - 1
   )
 
+# The same products by origin: Colombia against every other country.
+# The country file only lists origins with imports in either year.
+
+origenes <- productos |>
+  left_join(
+    paises_raw,
+    by = join_by(codigo_subpartida),
+    relationship = "one-to-many"
+  ) |>
+  mutate(origen = if_else(pais_iso3 == "COL", "Colombia", "Otros países")) |>
+  summarise(
+    fob_2025 = sum(fob_feb_may_2025, na.rm = FALSE) / 1000,
+    fob_2026 = sum(fob_feb_may_2026, na.rm = FALSE) / 1000,
+    .by = c(producto, origen)
+  ) |>
+  mutate(cambio_millones = fob_2026 - fob_2025)
+
 # Year-over-year price change: average index of February-May 2026
 # against the same months of 2025 (base 2014 = 100)
 
@@ -160,6 +191,8 @@ saveRDS(
   list(
     productos = productos_precios,
     ipc_general = ipc_general,
+    origenes = origenes,
+    paises = paises_raw,
     totales = totales,
     subpartidas = imports
   ),

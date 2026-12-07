@@ -1,13 +1,15 @@
 # ============================================================
-# plot_63_b_inec_ipc_productos_colombia.R
-# Variación del precio de los 10 productos de consumo del gráfico 63_a,
-# febrero a mayo de 2026 frente al mismo período de 2025, y del IPC general.
-# Requiere: data/processed/bce_importaciones_colombia_productos.rds
-# Guarda:   outputs/figures/63_b_precios-productos-colombia-ecuador.png
+# plot_61_c_inec_ipc_productos_colombia.R
+# Author: Daniel Sánchez Pazmiño
+# Purpose: Variación del precio en el IPC de los 10 productos de consumo del
+#          gráfico 61_b, febrero a mayo de 2026 frente al mismo período de
+#          2025, y del IPC general.
+# Inputs:  data/processed/bce_importaciones_colombia_productos.rds
+# Outputs: outputs/figures/61_c_precios-productos-colombia-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_bce_importaciones_colombia_productos.R
-#   Rscript scripts/plots/plot_63_b_inec_ipc_productos_colombia.R
+#   Rscript scripts/plots/plot_61_c_inec_ipc_productos_colombia.R
 # ============================================================
 
 # 0. Setup ----
@@ -17,7 +19,7 @@ source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "stringr", "ragg"))
 
 input_path <- "data/processed/bce_importaciones_colombia_productos.rds"
-out_path <- "outputs/figures/63_b_precios-productos-colombia-ecuador.png"
+out_path <- "outputs/figures/61_c_precios-productos-colombia-ecuador.png"
 
 # 1. Read inputs ----
 
@@ -26,7 +28,7 @@ ipc_general <- datos$ipc_general * 100
 
 # 2. Prepare data ----
 
-# Same order as chart 63_a. In blue, the products whose price grew less
+# Same order as chart 61_b. In blue, the products whose price grew less
 # than the general index; in grey, those that grew more.
 
 barras <- datos$productos |>
@@ -34,7 +36,9 @@ barras <- datos$productos |>
     producto = factor(producto, levels = rev(producto)),
     cambio = cambio_precio * 100,
     bajo_general = cambio < ipc_general,
-    etiqueta = str_replace(sprintf("%+.1f%%", cambio), "\\.", ","),
+    etiqueta = sprintf("%+.1f%%", cambio) |>
+      str_replace("\\.", ",") |>
+      str_replace("^-", "−"),
     x_etiqueta = if_else(cambio >= 0, cambio + 0.4, cambio - 0.4),
     ajuste = if_else(cambio >= 0, 0, 1)
   )
@@ -56,8 +60,8 @@ subtitle_raw <- paste(
 caption_raw <- paste(
   "Fuente: INEC, índice de precios al consumidor (IPC) nacional, base 2014 = 100,",
   "índices por producto hasta junio de 2026.",
-  "Elaboración: Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE.",
-  "Nota: son los productos del gráfico de importaciones desde Colombia. El IPC mide",
+  "Elaboración: Angel Alava González y Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE.",
+  "Nota: son los 10 productos del gráfico anterior. El IPC mide",
   "el precio de cada producto sin importar su origen. La comparación es descriptiva:",
   "no permite atribuir estos cambios de precio a la tasa de seguridad."
 )
@@ -99,7 +103,7 @@ p_base <- ggplot(barras, aes(x = cambio, y = producto, fill = bajo_general)) +
   ) +
   scale_x_continuous(
     breaks = c(-8, -4, 0, 4),
-    labels = \(x) paste0(x, "%"),
+    labels = \(x) str_replace(paste0(x, "%"), "^-", "−"),
     limits = c(-11.5, 7)
   ) +
   scale_y_discrete(expand = expansion(add = c(0.6, 1.4))) +
