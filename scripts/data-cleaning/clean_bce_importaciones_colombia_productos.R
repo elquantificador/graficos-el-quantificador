@@ -158,6 +158,8 @@ origenes <- productos |>
   summarise(
     fob_2025 = sum(fob_feb_may_2025, na.rm = FALSE) / 1000,
     fob_2026 = sum(fob_feb_may_2026, na.rm = FALSE) / 1000,
+    tm_2025 = sum(tm_feb_may_2025, na.rm = FALSE),
+    tm_2026 = sum(tm_feb_may_2026, na.rm = FALSE),
     .by = c(producto, origen)
   ) |>
   mutate(cambio_millones = fob_2026 - fob_2025)
@@ -171,6 +173,23 @@ precios <- ipc |>
   pivot_wider(names_from = anio, values_from = indice_promedio,
               names_prefix = "indice_") |>
   mutate(cambio_precio = indice_2026 / indice_2025 - 1)
+
+# Price change from January to May of each year since 2016, to compare
+# the months of the fee with the usual movement of each product
+
+precios_historia <- ipc_raw |>
+  rename(codigo_ccif = `Cód. CCIF`) |>
+  filter(codigo_ccif %in% c("0", unique(productos$codigo_ccif))) |>
+  select(codigo_ccif, matches("^(ene|may)-(1[6-9]|2[0-6])$")) |>
+  pivot_longer(
+    cols = -codigo_ccif,
+    names_to = c("mes", "anio"),
+    names_sep = "-",
+    values_to = "indice"
+  ) |>
+  mutate(indice = as.numeric(indice), anio = 2000 + as.numeric(anio)) |>
+  pivot_wider(names_from = mes, values_from = indice) |>
+  mutate(cambio_ene_may = may / ene - 1)
 
 ipc_general <- precios |>
   filter(codigo_ccif == "0") |>
@@ -192,6 +211,7 @@ saveRDS(
     productos = productos_precios,
     ipc_general = ipc_general,
     origenes = origenes,
+    precios_historia = precios_historia,
     paises = paises_raw,
     totales = totales,
     subpartidas = imports

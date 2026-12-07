@@ -2,8 +2,8 @@
 # plot_61_c_inec_ipc_productos_colombia.R
 # Author: Daniel Sánchez Pazmiño
 # Purpose: Variación del precio en el IPC de los 10 productos de consumo del
-#          gráfico 61_b, febrero a mayo de 2026 frente al mismo período de
-#          2025, y del IPC general.
+#          gráfico 61_b entre enero y mayo de 2026, frente a la variación
+#          de los mismos meses en cada año de 2016 a 2025.
 # Inputs:  data/processed/bce_importaciones_colombia_productos.rds
 # Outputs: outputs/figures/61_c_precios-productos-colombia-ecuador.png
 # ============================================================
@@ -16,95 +16,133 @@
 
 source("scripts/utils.R")
 source("scripts/packages.R")
-ensure_packages(c("dplyr", "ggplot2", "stringr", "ragg"))
+ensure_packages(c("dplyr", "ggplot2", "stringr", "tibble", "ragg"))
 
 input_path <- "data/processed/bce_importaciones_colombia_productos.rds"
 out_path <- "outputs/figures/61_c_precios-productos-colombia-ecuador.png"
 
+etiqueta_general <- "IPC general"
+x_valor <- 22
+
 # 1. Read inputs ----
 
 datos <- readRDS(input_path)
-ipc_general <- datos$ipc_general * 100
 
 # 2. Prepare data ----
 
-# Same order as chart 61_b. In blue, the products whose price grew less
-# than the general index; in grey, those that grew more.
+# Same product order as chart 61_b (tonnes imported against 2025), with
+# the general index on top as the reference row
 
-barras <- datos$productos |>
+orden_61_b <- datos$origenes |>
+  summarise(
+    total = sum(tm_2026, na.rm = FALSE) / sum(tm_2025, na.rm = FALSE),
+    .by = producto
+  ) |>
+  arrange(total) |>
+  pull(producto)
+
+nombres <- datos$productos |>
+  select(codigo_ccif, producto) |>
+  add_row(codigo_ccif = "0", producto = etiqueta_general)
+
+precios <- datos$precios_historia |>
+  left_join(nombres, by = join_by(codigo_ccif), relationship = "many-to-one") |>
   mutate(
-    producto = factor(producto, levels = rev(producto)),
-    cambio = cambio_precio * 100,
-    bajo_general = cambio < ipc_general,
-    etiqueta = sprintf("%+.1f%%", cambio) |>
-      str_replace("\\.", ",") |>
-      str_replace("^-", "−"),
-    x_etiqueta = if_else(cambio >= 0, cambio + 0.4, cambio - 0.4),
-    ajuste = if_else(cambio >= 0, 0, 1)
+    producto = factor(producto, levels = c(orden_61_b, etiqueta_general)),
+    cambio = 100 * cambio_ene_may,
+    periodo = if_else(anio == 2026, "2026", "2016 a 2025")
   )
 
-etiqueta_general <- paste0(
-  "IPC general
-",
-  str_replace(sprintf("%+.1f%%", ipc_general), "\\.", ",")
+historia <- precios |>
+  filter(anio < 2026)
+
+rango <- historia |>
+  summarise(
+    minimo = min(cambio, na.rm = FALSE),
+    maximo = max(cambio, na.rm = FALSE),
+    .by = producto
+  )
+
+actual <- precios |>
+  filter(anio == 2026) |>
+  mutate(
+    etiqueta = sprintf("%+.1f%%", cambio) |>
+      str_replace("\\.", ",") |>
+      str_replace("^-", "−")
+  )
+
+leyenda <- tibble(
+  x = c(-9.9, 4),
+  label = c("2016 a 2025", "2026"),
+  colour = c("grey45", HOUSE_PRIMARY)
 )
 
 title_raw <- paste(
-  "Mientras regía la tasa, 8 de esos 10 productos bajaron de precio",
-  "en Ecuador"
+  "Ninguno de esos productos subió más que en los 10 años anteriores"
 )
 subtitle_raw <- paste(
-  "Variación del precio de 10 productos en el IPC, promedio de",
-  "febrero a mayo de 2026 frente al mismo período de 2025"
+  "Variación del precio en el IPC de enero a mayo de cada año. Cada punto",
+  "gris es un año de 2016 a 2025"
 )
 caption_raw <- paste(
   "Fuente: INEC, índice de precios al consumidor (IPC) nacional, base 2014 = 100,",
   "índices por producto hasta junio de 2026.",
-  "Elaboración: Angel Alava González y Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE.",
-  "Nota: son los 10 productos del gráfico anterior. El IPC mide",
-  "el precio de cada producto sin importar su origen. La comparación es descriptiva:",
-  "no permite atribuir estos cambios de precio a la tasa de seguridad."
+  "Elaboración: Angel Alava González y Daniel Sánchez Pazmiño para El",
+  "Quantificador de Laboratorio LIDE.",
+  "Nota: la tasa de seguridad rigió de febrero a mayo de 2026. Son los 10",
+  "productos del gráfico anterior, en el mismo orden. El IPC mide el precio",
+  "de cada producto sin importar su origen. La comparación es descriptiva."
 )
 
 # 3. Write output ----
 
-p_base <- ggplot(barras, aes(x = cambio, y = producto, fill = bajo_general)) +
-  geom_col(width = 0.7) +
-  geom_vline(xintercept = 0, colour = "grey60", linewidth = 0.3) +
-  geom_vline(
-    xintercept = ipc_general,
-    colour = "grey20",
-    linetype = "22",
-    linewidth = 0.4
+p_base <- ggplot(precios, aes(x = cambio, y = producto)) +
+  annotate(
+    "segment",
+    x = 0,
+    xend = 0,
+    y = 0.4,
+    yend = length(levels(precios$producto)) + 0.45,
+    colour = "grey60",
+    linewidth = 0.3
+  ) +
+  geom_segment(
+    data = rango,
+    aes(x = minimo, xend = maximo, yend = producto),
+    colour = HOUSE_CONTEXT,
+    linewidth = 2.2,
+    lineend = "round"
+  ) +
+  geom_point(data = historia, colour = "grey45", size = 0.9) +
+  geom_point(data = actual, colour = "white", fill = HOUSE_PRIMARY,
+             shape = 21, size = 2.8, stroke = 0.6) +
+  geom_text(
+    data = actual,
+    aes(x = x_valor, label = etiqueta),
+    hjust = 1,
+    size = 3,
+    fontface = "bold",
+    colour = HOUSE_PRIMARY
+  ) +
+  geom_point(
+    data = leyenda,
+    aes(x = x, colour = I(colour)),
+    y = length(levels(precios$producto)) + 0.9,
+    size = c(0.9, 2.8)
   ) +
   geom_text(
-    aes(x = x_etiqueta, label = etiqueta, colour = bajo_general,
-        hjust = ajuste),
+    data = leyenda,
+    aes(x = x + 0.9, label = label, colour = I(colour)),
+    y = length(levels(precios$producto)) + 0.9,
+    hjust = 0,
     size = 3,
     fontface = "bold"
   ) +
-  annotate(
-    "text",
-    x = ipc_general + 0.3,
-    y = nrow(barras) + 0.95,
-    label = etiqueta_general,
-    hjust = 0,
-    lineheight = 0.9,
-    size = 3,
-    colour = "grey20"
-  ) +
-  scale_fill_manual(
-    values = c("TRUE" = HOUSE_PRIMARY, "FALSE" = "grey45"),
-    guide = "none"
-  ) +
-  scale_colour_manual(
-    values = c("TRUE" = HOUSE_PRIMARY, "FALSE" = "grey20"),
-    guide = "none"
-  ) +
   scale_x_continuous(
-    breaks = c(-8, -4, 0, 4),
+    breaks = c(-10, -5, 0, 5, 10, 15),
     labels = \(x) str_replace(paste0(x, "%"), "^-", "−"),
-    limits = c(-11.5, 7)
+    limits = c(-10.5, x_valor),
+    expand = expansion(mult = 0)
   ) +
   scale_y_discrete(expand = expansion(add = c(0.6, 1.4))) +
   labs(
@@ -119,7 +157,9 @@ p_base <- ggplot(barras, aes(x = cambio, y = producto, fill = bajo_general)) +
   theme(
     axis.line.y = element_blank(),
     axis.ticks.y = element_blank(),
-    panel.grid.major.y = element_blank()
+    axis.text.y = element_text(
+      face = c(rep("plain", length(orden_61_b)), "bold")
+    )
   )
 
 p_final <- add_logo(p_base, y = 0.2)
