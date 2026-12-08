@@ -99,7 +99,10 @@ En preparacion (borradores sin numero hasta su publicacion):
 
 - `60_a_inflacion-quito-guayaquil-cuenca-ecuador.png` (inflación anual del IPC en Quito, Guayaquil y Cuenca, enero de 2006 a octubre de 2026, series empalmadas y base julio 2025 a junio 2026 del INEC; especial Fiestas de Quito; carrusel 60)
 - `60_b_poblacion-quito-censos-ecuador.png` (población del cantón Quito en los censos nacionales de 1950 a 2022, INEC; especial Fiestas de Quito; carrusel 60)
-- `61_importaciones-colombia-ecuador.png` (fila 47 del pipeline; importaciones y exportaciones mensuales FOB con Colombia, enero de 2024 a septiembre de 2026, en dólares nominales, con el período de la tasa de seguridad sombreado)
+- `61_importaciones-colombia-ecuador.png` (fila 47 del pipeline; importaciones y exportaciones mensuales FOB con Colombia, enero de 2024 a septiembre de 2026, en dólares nominales, con el período de la tasa de seguridad sombreado) Reemplazado el 7 de diciembre de 2026 por el carrusel 61 (61_a, 61_b y 61_c); fila archivada en el catálogo.
+- `61_a_comercio-colombia-ecuador.png` (exportaciones e importaciones mensuales FOB con Colombia, enero de 2025 a septiembre de 2026, con la tasa de seguridad sombreada y la caída de febrero a mayo frente a 2025; portada del carrusel 61, martes 8 de diciembre de 2026; Angel Alava González y Daniel Sánchez Pazmiño)
+- `61_b_proveedores-productos-colombia-ecuador.png` (cambio de las importaciones de 10 productos de consumo desde Colombia y desde los demás países, febrero a mayo de 2026 frente a 2025, por subpartida NANDINA y país de origen, BCE; carrusel 61, martes 8 de diciembre de 2026; Angel Alava González y Daniel Sánchez Pazmiño)
+- `61_c_precios-productos-colombia-ecuador.png` (variación del precio de esos 10 productos en el IPC del INEC, febrero a mayo de 2026 frente a 2025, con el IPC general; carrusel 61, martes 8 de diciembre de 2026; Angel Alava González y Daniel Sánchez Pazmiño)
 
 ## Notas sobre los datos
 
