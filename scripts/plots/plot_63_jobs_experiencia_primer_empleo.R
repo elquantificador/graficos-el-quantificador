@@ -1,8 +1,8 @@
 # ============================================================
 # plot_63_jobs_experiencia_primer_empleo.R
-# Grafica, por nivel del cargo, cuántas ofertas exigen experiencia y
-# cuántas aceptan postulantes sin ella: una escalera de puntos.
-# Requiere: outputs/tables/jobs_experiencia_resumen.csv
+# Grafica cuántos años de experiencia piden los avisos de puestos de
+# entrada que dan una cifra, con una llave sobre los que piden 2 o más.
+# Requiere: outputs/tables/jobs_experiencia_anios_entrada.csv
 # Guarda:   outputs/figures/63_experiencia-primer-empleo-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
@@ -11,62 +11,34 @@
 
 source("scripts/utils.R")
 source("scripts/packages.R")
-ensure_packages(c("dplyr", "ggplot2", "ragg", "readr", "scales", "tidyr"))
+ensure_packages(c("dplyr", "ggplot2", "ragg", "readr", "scales"))
 
-data_path <- "outputs/tables/jobs_experiencia_resumen.csv"
+data_path <- "outputs/tables/jobs_experiencia_anios_entrada.csv"
 out_path <- "outputs/figures/63_experiencia-primer-empleo-ecuador.png"
 spec <- house_spec("portrait")
 
-# Los niveles van de abajo hacia arriba, como los peldaños de una escalera.
-# El resumen lo genera code/analysis/03_headline_experiencia.R del repo
-# experiencia-exigida-ofertas; "Semi senior" incluye "Senior o semi senior".
-level_labels <- c(
-  "Pasantes y practicantes (por título)" = "Pasante o practicante",
-  "Junior (nivel del portal)" = "Junior",
-  "Semi senior" = "Semi senior",
-  "Senior" = "Senior",
-  "Jefatura o gerencia" = "Jefatura o gerencia"
-)
+# La tabla la genera code/analysis/03_headline_experiencia.R del repo
+# experiencia-exigida-ofertas: 747 avisos de entrada que piden una cifra.
+years_levels <- c("Menos de 1 año", "1 año", "2 años", "3 años o más")
 
-measure_colours <- c(
-  "Exige experiencia" = HOUSE_PRIMARY,
-  "Acepta sin experiencia" = HOUSE_CATEGORICAL[2]
-)
-
-summary_table <- readr::read_csv(data_path, show_col_types = FALSE)
-
-all_offers_share <- summary_table |>
-  filter(group == "Todas las ofertas") |>
-  pull(share_exigen)
-
-levels_data <- summary_table |>
-  filter(group %in% names(level_labels)) |>
+years_data <- readr::read_csv(data_path, show_col_types = FALSE) |>
   mutate(
-    level = factor(level_labels[group], levels = level_labels),
-    acepta_label = if_else(
-      share_acepta_sin < 0.01,
-      "<1%",
-      percent_intl(share_acepta_sin, accuracy = 1)
-    )
+    years_group = factor(years_group, levels = years_levels),
+    asks_two = years_group %in% c("2 años", "3 años o más")
   )
 
-# Una fila por nivel y medida, para dibujar los dos puntos de cada peldaño.
-points_data <- levels_data |>
-  select(
-    level,
-    `Exige experiencia` = share_exigen,
-    `Acepta sin experiencia` = share_acepta_sin
-  ) |>
-  pivot_longer(-level, names_to = "measure", values_to = "share") |>
-  mutate(measure = factor(measure, levels = names(measure_colours)))
+two_or_more_share <- years_data |>
+  filter(asks_two) |>
+  summarise(share = sum(share)) |>
+  pull(share)
 
 title_txt <- wrap_title_house(
-  "Un puesto junior pide experiencia casi tanto como uno senior"
+  "7 de cada 10 puestos de entrada piden experiencia"
 )
 subtitle_txt <- wrap_subtitle_house(
   paste(
-    "Porcentaje de ofertas que exigen experiencia y que aceptan postulantes",
-    "sin experiencia, por nivel del cargo, Ecuador, 10 de diciembre de 2026"
+    "Años de experiencia exigidos en los avisos de puestos de entrada que",
+    "dan una cifra, Ecuador, 10 de diciembre de 2026"
   )
 )
 caption_txt <- wrap_caption_house(
@@ -75,95 +47,67 @@ caption_txt <- wrap_caption_house(
     "7.256 ofertas de todas las ocupaciones; Computrabajo es una muestra de",
     "105 ocupaciones.",
     "Elaboración: Daniel Sánchez para El Quantificador de Laboratorio LIDE.",
-    "Nota: exige experiencia incluye las ofertas que piden años y las que la",
-    "piden sin decir cuántos; el resto de las ofertas no menciona la",
-    "experiencia. El nivel es el que declara el portal, salvo pasante o",
-    "practicante, que se identifica por el título y puede coincidir con",
-    "junior. Ofertas por nivel: pasante o practicante, 200; junior, 1.248;",
-    "semi senior, 2.101; senior, 698; jefatura o gerencia, 1.030."
+    "Nota: de 1.755 avisos de puestos de entrada (nivel junior o trainee del",
+    "portal, o pasante, practicante, junior, auxiliar o ayudante en el",
+    "título), 1.200 exigen experiencia; 747 dan una cifra, y se toma la",
+    "primera del texto. Menos de 1 año reúne los pedidos en meses."
   )
 )
 
-p_base <- ggplot(levels_data, aes(y = level)) +
-  geom_vline(
-    xintercept = all_offers_share,
-    linetype = "dashed",
-    colour = "grey60",
-    linewidth = 0.3
+p_base <- ggplot(years_data, aes(x = years_group, y = share, fill = asks_two)) +
+  geom_col(width = 0.72) +
+  geom_text(
+    aes(label = percent_intl(share, accuracy = 1)),
+    vjust = -0.5,
+    size = 3,
+    fontface = "bold",
+    colour = "grey20"
+  ) +
+
+  # La llave agrupa los avisos que piden 2 años o más a quien busca su
+  # primer empleo.
+  annotate(
+    "segment",
+    x = c(2.62, 2.62, 4.38),
+    xend = c(4.38, 2.62, 4.38),
+    y = c(0.31, 0.31, 0.31),
+    yend = c(0.31, 0.29, 0.29),
+    colour = HOUSE_CATEGORICAL[2],
+    linewidth = 0.5
   ) +
   annotate(
     "text",
-    x = all_offers_share,
-    y = 5.55,
+    x = 3.5,
+    y = 0.36,
     label = paste0(
-      "Todas las ofertas: ",
-      percent_intl(all_offers_share, accuracy = 1)
+      percent_intl(two_or_more_share, accuracy = 1),
+      " pide\n2 años o más"
     ),
-    hjust = 1.04,
-    size = 3,
-    colour = "grey30"
-  ) +
-
-  # La línea entre los dos puntos mide la distancia entre la puerta que se
-  # cierra (exige) y la que queda abierta (acepta sin experiencia).
-  geom_segment(
-    aes(x = share_acepta_sin, xend = share_exigen),
-    colour = HOUSE_CONTEXT,
-    linewidth = 1.6
-  ) +
-  geom_point(
-    data = points_data,
-    aes(x = share, colour = measure),
-    size = 3.4
-  ) +
-  # El fondo blanco evita que la línea de todas las ofertas cruce la cifra.
-  geom_label(
-    aes(x = share_exigen, label = percent_intl(share_exigen, accuracy = 1)),
-    hjust = -0.3,
-    fill = "white",
-    linewidth = 0,
-    label.padding = unit(0.08, "lines"),
-    size = 3,
-    fontface = "bold",
-    colour = HOUSE_PRIMARY
-  ) +
-  geom_text(
-    aes(x = share_acepta_sin, label = acepta_label),
-    hjust = 0,
-    nudge_x = 0.015,
-    vjust = -0.9,
+    lineheight = 0.95,
     size = 3,
     fontface = "bold",
     colour = HOUSE_CATEGORICAL[2]
   ) +
-  scale_colour_manual(values = measure_colours) +
-  scale_x_continuous(
-    limits = c(0, 1),
-    breaks = seq(0, 1, 0.25),
-    labels = label_percent_intl(accuracy = 1),
-    expand = expansion(mult = c(0.02, 0.04))
+  scale_fill_manual(
+    values = c("FALSE" = HOUSE_PRIMARY, "TRUE" = HOUSE_CATEGORICAL[2]),
+    guide = "none"
   ) +
-  scale_y_discrete(expand = expansion(add = c(0.6, 0.9))) +
+  scale_y_continuous(
+    labels = label_percent_intl(accuracy = 1),
+    limits = c(0, 0.58),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
   labs(
     title = title_txt,
     subtitle = subtitle_txt,
-    x = "Porcentaje de las ofertas de cada nivel",
-    y = NULL,
-    colour = NULL,
+    x = NULL,
+    y = "Porcentaje de los avisos que dan una cifra",
     caption = caption_txt
   ) +
   theme_quantificador() +
   theme(
     plot.title = element_text(lineheight = 1.05),
-    plot.subtitle = element_text(margin = margin(b = 8)),
-    axis.line.y = element_blank(),
-    axis.ticks.y = element_blank(),
-    panel.grid.major.y = element_line(colour = "grey92", linewidth = 0.3),
-    legend.position = "bottom",
-    legend.text = element_text(size = 6.5, colour = "grey20"),
-    legend.margin = margin(t = 2, b = 0),
-    legend.location = "plot",
-    legend.justification = "left"
+    plot.subtitle = element_text(margin = margin(b = 8))
   )
 
 p_final <- house_apply_logo(p_base, "portrait")
