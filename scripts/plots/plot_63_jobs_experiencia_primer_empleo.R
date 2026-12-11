@@ -16,6 +16,7 @@ ensure_packages(c("dplyr", "ggplot2", "ragg", "readr", "scales", "tidyr"))
 data_path <- "outputs/tables/jobs_experiencia_resumen.csv"
 out_path <- "outputs/figures/63_experiencia-primer-empleo-ecuador.png"
 spec <- house_spec("portrait")
+side_space <- 4 # unidades en blanco a cada lado de los cuadrados
 
 # El resumen lo genera code/analysis/03_headline_experiencia.R del repo
 # experiencia-exigida-ofertas; aquí solo se leen sus agregados.
@@ -117,8 +118,8 @@ p_base <- ggplot() +
   geom_tile(
     data = waffle_data,
     aes(x = x, y = y, fill = category),
-    width = 0.92,
-    height = 0.86
+    width = 0.9,
+    height = 0.9
   ) +
   geom_label(
     data = waffle_labels,
@@ -168,8 +169,14 @@ p_base <- ggplot() +
     values = category_colours,
     breaks = category_levels
   ) +
-  scale_x_continuous(expand = expansion(mult = 0.01)) +
-  scale_y_continuous(expand = expansion(mult = 0.02)) +
+  # Una unidad mide lo mismo en x y en y, así cada celda es un cuadrado. El
+  # margen a cada lado del bloque iguala el ancho del panel al lienzo de
+  # 4 x 5 pulgadas; sin él, ggplot centra todo el gráfico y corre el título.
+  coord_equal(
+    xlim = c(0.5 - side_space, 10.5 + side_space),
+    ylim = c(-3.4, 10.6),
+    expand = FALSE
+  ) +
   labs(
     title = title_txt,
     subtitle = subtitle_txt,
@@ -191,7 +198,8 @@ p_base <- ggplot() +
     legend.key.size = unit(0.28, "cm"),
     legend.key.spacing.x = unit(0.25, "cm"),
     legend.margin = margin(t = 4, b = 0),
-    plot.margin = margin(8, 34, 8, 16)
+    legend.location = "plot",
+    legend.justification = "left"
   )
 
 p_final <- house_apply_logo(p_base, "portrait", y = 0.28)
