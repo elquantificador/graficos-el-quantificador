@@ -14,9 +14,16 @@ publican (ver `DATA-NOTICE.md`); solo se publican los agregados de este archivo.
 `outputs/tables/jobs_experiencia_anios_entrada.csv`, una fila por tramo de
 años exigidos (menos de 1, 1, 2, 3 o más) entre los 747 avisos de puestos de
 entrada que dan una cifra; es la base del gráfico 63.
-Los dos los genera `code/analysis/03_headline_experiencia.R` del repo
-`experiencia-exigida-ofertas`, a partir del scraper `laboratoriolide/data-jobs-scrape`
-(modo de todas las ocupaciones).
+Los genera esta cadena de scripts, en orden:
+1. `scripts/data-cleaning/clean_jobs_ofertas.R` apila los cortes de
+   `data/raw/jobs_scrape/ofertas_2026-*.csv` y `ofertas_todas_2026-*.csv`, que
+   salen del scraper `laboratoriolide/data-jobs-scrape` (modo de todas las ocupaciones).
+2. `scripts/data-cleaning/clean_jobs_experiencia_menciones.R` lee los años de
+   experiencia en el texto de cada oferta.
+3. `scripts/data-cleaning/clean_jobs_experiencia_resumen.R` escribe las dos tablas.
+Los cortes y los `.rds` de `data/processed/` no se versionan porque traen el
+texto de las ofertas. Los scripts vienen del repo local `experiencia-exigida-ofertas`,
+que se retiró el 12 de diciembre de 2026.
 
 ## Clasificación de cada oferta
 | Categoría | Criterio |

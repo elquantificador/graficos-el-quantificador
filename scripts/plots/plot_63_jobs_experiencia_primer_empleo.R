@@ -17,8 +17,8 @@ data_path <- "outputs/tables/jobs_experiencia_anios_entrada.csv"
 out_path <- "outputs/figures/63_experiencia-primer-empleo-ecuador.png"
 spec <- house_spec("portrait")
 
-# La tabla la genera code/analysis/03_headline_experiencia.R del repo
-# experiencia-exigida-ofertas: 747 avisos de entrada que piden una cifra.
+# La tabla la genera scripts/data-cleaning/clean_jobs_experiencia_resumen.R:
+# 747 avisos de entrada que piden una cifra.
 years_levels <- c("Menos de 1 año", "1 año", "2 años", "3 años o más")
 
 years_data <- readr::read_csv(data_path, show_col_types = FALSE) |>
