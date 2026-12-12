@@ -46,7 +46,7 @@ caption_txt <- wrap_caption_house(
     "Fuente: Multitrabajos, Computrabajo y Mipleo, mediante web scraping de",
     "7.256 ofertas de todas las ocupaciones; Computrabajo es una muestra de",
     "105 ocupaciones.",
-    "Elaboración: Daniel Sánchez para El Quantificador de Laboratorio LIDE.",
+    "Elaboración: Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE.",
     "Nota: de 1.755 ofertas de primer empleo (nivel junior o trainee del",
     "portal, o pasante, practicante, junior, auxiliar o ayudante en el",
     "título), 1.200 exigen experiencia; 747 dan una cifra, y se toma la",
