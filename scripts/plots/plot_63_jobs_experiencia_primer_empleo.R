@@ -33,11 +33,11 @@ two_or_more_share <- years_data |>
   pull(share)
 
 title_txt <- wrap_title_house(
-  "7 de cada 10 puestos de entrada piden experiencia"
+  "Para tu primer empleo, 7 de cada 10 ofertas te piden experiencia previa"
 )
 subtitle_txt <- wrap_subtitle_house(
   paste(
-    "Años de experiencia exigidos en los avisos de puestos de entrada que",
+    "Años exigidos en las ofertas junior, de pasante o de auxiliar que",
     "dan una cifra, Ecuador, 10 de diciembre de 2026"
   )
 )
@@ -47,7 +47,7 @@ caption_txt <- wrap_caption_house(
     "7.256 ofertas de todas las ocupaciones; Computrabajo es una muestra de",
     "105 ocupaciones.",
     "Elaboración: Daniel Sánchez para El Quantificador de Laboratorio LIDE.",
-    "Nota: de 1.755 avisos de puestos de entrada (nivel junior o trainee del",
+    "Nota: de 1.755 ofertas de primer empleo (nivel junior o trainee del",
     "portal, o pasante, practicante, junior, auxiliar o ayudante en el",
     "título), 1.200 exigen experiencia; 747 dan una cifra, y se toma la",
     "primera del texto. Menos de 1 año reúne los pedidos en meses."
@@ -101,7 +101,7 @@ p_base <- ggplot(years_data, aes(x = years_group, y = share, fill = asks_two)) +
     title = title_txt,
     subtitle = subtitle_txt,
     x = NULL,
-    y = "Porcentaje de los avisos que dan una cifra",
+    y = "Porcentaje de las ofertas que dan una cifra",
     caption = caption_txt
   ) +
   theme_quantificador() +
