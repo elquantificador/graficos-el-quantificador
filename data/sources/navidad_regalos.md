@@ -2,7 +2,7 @@
 
 Tres fuentes alimentan el carrusel de Navidad del 25 de diciembre de 2026.
 
-## 64_a: importaciones de juguetes por mes (SENAE)
+## 64_b: importaciones de juguetes por mes (SENAE)
 
 - **Fuente:** Servicio Nacional de Aduana del Ecuador (SENAE), datos abiertos de
   declaraciones aduaneras de importación, régimen general:
@@ -25,7 +25,7 @@ Tres fuentes alimentan el carrusel de Navidad del 25 de diciembre de 2026.
   se usan las declaraciones del SENAE. El régimen simplificado (courier 4x4) no
   se incluye: su país de origen suele ser el de envío, no el de fabricación.
 
-## 64_b: precio de los juguetes (INEC)
+## 64_c: precio de los juguetes (INEC)
 
 - **Fuente:** INEC, Índice de Precios al Consumidor, series empalmadas de enero
   de 2005 a junio de 2026, base julio 2025 a junio 2026 = 100.
@@ -37,7 +37,7 @@ Tres fuentes alimentan el carrusel de Navidad del 25 de diciembre de 2026.
   0921 con consolas y videojuegos; su índice pasa de 98,7 en junio a 88,0 en
   julio, así que no se une con la serie empalmada.
 
-## 64_c: ventas del comercio (SRI)
+## 64_a: ventas del comercio (SRI), portada
 
 - **Fuente:** Servicio de Rentas Internas (SRI), conjuntos «Ventas_Compras» de
   2019 a 2025 en <https://www.datosabiertos.gob.ec/organization/sri>.
