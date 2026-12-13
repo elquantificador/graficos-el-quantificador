@@ -95,7 +95,9 @@ p_base <- ggplot(barras, aes(x = mes, y = millones, fill = origen)) +
   ) +
   theme_quantificador()
 
-p_final <- add_logo(p_base)
+# El logo se apoya en el eje horizontal, en el margen derecho, lejos de los datos.
+
+p_final <- add_logo(p_base, y = 0.187)
 
 dir.create("outputs/figures", showWarnings = FALSE, recursive = TRUE)
 ggsave(out_path, plot = p_final, width = 4, height = 5, dpi = 300, device = ragg::agg_png)
