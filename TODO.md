@@ -11,7 +11,7 @@
 - Registra aqui los graficos en estado `draft` mientras esten en preparacion y
   actualiza su estado cuando pasen la revision editorial y la validacion tecnica.
 - `62_a`, `62_b` y `62_c` (carrusel del salario basico de $500) estan en
-  estado `draft`, programados para el martes 15 de diciembre de 2026 en un solo post;
+  estado `draft`, programados para el miercoles 16 de diciembre de 2026 en un solo post;
   agregar el enlace de LinkedIn y pasarlos a `published`.
 - `63` (experiencia exigida en el primer empleo) esta en estado `draft`,
   programado para el viernes 18 de diciembre de 2026; agregar el enlace de
