@@ -133,6 +133,12 @@ Rules:
 - Default y-position in the helper: `y = 0.28`, aligned with the x-axis zone
 - Only `y` may vary by chart, and only when the user decides
 
+## Minimum context
+
+- The title may be the insight. The subtitle must say what is measured, where (Ecuador, unless the chart compares countries) and when.
+- The `Fuente:` line writes the full name of each survey or registry on first mention, with the acronym in parentheses, and names the reference period. Write `INEC (Ecuador)` when the title does not name the country.
+- Never leave a bare acronym (ENEMDU, ENIGHUR, ENSANUT, ENDI) as the only identification of a source.
+
 ## Editorial consistency
 
 - Catalog titles, subtitles and descriptions should match the rendered chart and the publication copy.
