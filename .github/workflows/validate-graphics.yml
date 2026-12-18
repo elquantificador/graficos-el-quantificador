@@ -2,6 +2,8 @@ name: Validate graphics pipeline
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "outputs/chart_catalog/**"
       - "outputs/figures/**"
@@ -13,6 +15,10 @@ on:
       - "outputs/figures/**"
       - "scripts/**"
       - ".github/workflows/validate-graphics.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   catalog:
