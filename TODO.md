@@ -13,6 +13,9 @@
 - `62_a`, `62_b` y `62_c` (carrusel del salario basico de $500) estan en
   estado `draft`, programados para el miercoles 16 de diciembre de 2026 en un solo post;
   agregar el enlace de LinkedIn y pasarlos a `published`.
+- `63` (experiencia exigida en el primer empleo) esta en estado `draft`,
+  programado para el viernes 18 de diciembre de 2026; agregar el enlace de
+  LinkedIn y pasarlo a `published`.
 - Los borradores no llevan numero. Al publicarse reciben un identificador libre
   del catalogo.
 
