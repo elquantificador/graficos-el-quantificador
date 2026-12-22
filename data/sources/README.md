@@ -35,6 +35,7 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 
 | Tema | Ruta en `data/raw/` | Estado | Fuente |
 |---|---|---|---|
+| ENEMDU tabulados de mercado laboral, noviembre 2026 | `enemdu/202611_Tabulados_Mercado_Laboral_EXCEL.xlsx` | Usado en `clean_enemdu_empleo_adecuado_mensual.R` | `enemdu_empleo_adecuado_mensual.md` |
 | ENEMDU mensual enero 2026 | `enemdu/enemdu_persona_2026_01.sav` | Usado en `clean_escolaridad_ingreso.R` | `escolaridad_ingreso.md` |
 | ENEMDU horas promedio por sector 2018-2026 | `enemdu/ENEMDU_PERSONAS_2018_12_hom.sav`, `enemdu/enemdu_persona_201912.sav`, `enemdu/enemdu_persona_2020_12.sav`, `enemdu/enemdu_persona_2021_12.sav`, `enemdu/enemdu_persona_2022_12.sav`, `enemdu/enemdu_persona_2023_12.sav`, `enemdu/enemdu_persona_2024_12.sav`, `enemdu/enemdu_persona_2025_12.sav`, `enemdu/enemdu_persona_2026_l_trimestre.sav` | Usado en `clean_enemdu_horas_sector_lineas.R` | `enemdu_horas_sector_lineas.md` |
 | Serie histórica anterior de horas por sector 2007-2026 | `enemdu/enemdu_horas_sector_2007_2026.csv` | Insumo histórico de `clean_enemdu_horas_sector.R` | `enemdu_horas_sector_lineas.md` |

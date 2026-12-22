@@ -1,20 +1,20 @@
 # ============================================================
-# plot_64_a_sri_ventas_diciembre.R
+# plot_65_a_sri_ventas_diciembre.R
 # Ventas mensuales del sector comercio declaradas al SRI, enero 2019 a
 # diciembre 2025, con diciembre resaltado. Portada del carrusel de Navidad.
 # Requiere: data/processed/sri_ventas_comercio.rds
-# Guarda:   outputs/figures/64_a_ventas-comercio-diciembre-ecuador.png
+# Guarda:   outputs/figures/65_a_ventas-comercio-diciembre-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_sri_ventas_comercio.R
-#   Rscript scripts/plots/plot_64_a_sri_ventas_diciembre.R
+#   Rscript scripts/plots/plot_65_a_sri_ventas_diciembre.R
 # ============================================================
 
 source("scripts/utils.R")
 source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "ragg"))
 
-out_path <- "outputs/figures/64_a_ventas-comercio-diciembre-ecuador.png"
+out_path <- "outputs/figures/65_a_ventas-comercio-diciembre-ecuador.png"
 
 ventas <- readRDS("data/processed/sri_ventas_comercio.rds")$mensual |>
   dplyr::mutate(miles_millones = ventas / 1e9)

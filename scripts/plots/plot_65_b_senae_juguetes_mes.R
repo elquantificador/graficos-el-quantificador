@@ -1,20 +1,20 @@
 # ============================================================
-# plot_64_b_senae_juguetes_mes.R
+# plot_65_b_senae_juguetes_mes.R
 # Importaciones de juguetes por mes de llegada en 2025, desde China y desde
 # otros países. Carrusel de Navidad.
 # Requiere: data/processed/senae_juguetes.rds
-# Guarda:   outputs/figures/64_b_juguetes-importados-mes-ecuador.png
+# Guarda:   outputs/figures/65_b_juguetes-importados-mes-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_senae_juguetes.R
-#   Rscript scripts/plots/plot_64_b_senae_juguetes_mes.R
+#   Rscript scripts/plots/plot_65_b_senae_juguetes_mes.R
 # ============================================================
 
 source("scripts/utils.R")
 source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "ragg"))
 
-out_path <- "outputs/figures/64_b_juguetes-importados-mes-ecuador.png"
+out_path <- "outputs/figures/65_b_juguetes-importados-mes-ecuador.png"
 
 juguetes <- readRDS("data/processed/senae_juguetes.rds")
 colores <- c("China" = HOUSE_PRIMARY, "Otros países" = HOUSE_CONTEXT)

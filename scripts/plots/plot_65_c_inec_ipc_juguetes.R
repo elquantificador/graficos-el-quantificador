@@ -1,20 +1,20 @@
 # ============================================================
-# plot_64_c_inec_ipc_juguetes.R
+# plot_65_c_inec_ipc_juguetes.R
 # Precio de los juegos y juguetes frente a los precios en general, diciembre
 # 2014 a junio 2026 (índice, diciembre 2014 = 100). Carrusel de Navidad.
 # Requiere: data/processed/inec_ipc_juguetes.rds
-# Guarda:   outputs/figures/64_c_precio-juguetes-ecuador.png
+# Guarda:   outputs/figures/65_c_precio-juguetes-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_inec_ipc_juguetes.R
-#   Rscript scripts/plots/plot_64_c_inec_ipc_juguetes.R
+#   Rscript scripts/plots/plot_65_c_inec_ipc_juguetes.R
 # ============================================================
 
 source("scripts/utils.R")
 source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "ragg"))
 
-out_path <- "outputs/figures/64_c_precio-juguetes-ecuador.png"
+out_path <- "outputs/figures/65_c_precio-juguetes-ecuador.png"
 
 ipc <- readRDS("data/processed/inec_ipc_juguetes.rds")$ipc_juguetes
 colores <- c("Juegos y juguetes" = HOUSE_CATEGORICAL[1], "IPC general" = HOUSE_CATEGORICAL[2])
