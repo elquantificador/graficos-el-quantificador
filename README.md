@@ -98,10 +98,8 @@ En preparacion (borradores sin numero hasta su publicacion):
 - `65_a_ventas-comercio-diciembre-ecuador.png` (ventas mensuales del sector comercio declaradas al SRI, 2019 a 2025, con el porcentaje de cada diciembre sobre el promedio mensual de su año; portada del carrusel 65 de Navidad, viernes 25 de diciembre de 2026)
 - `65_b_juguetes-importados-mes-ecuador.png` (importaciones de juguetes, subpartida 9503, por mes de llegada en 2025, desde China y desde otros países, en millones de dólares FOB; SENAE, régimen general; carrusel 65 de Navidad)
 - `65_c_precio-juguetes-ecuador.png` (IPC nacional de juegos y juguetes frente al IPC general, diciembre 2014 = 100, hasta junio de 2026; series empalmadas del INEC; carrusel 65 de Navidad)
-- `66_a_aire-cuenca-anio-nuevo-ecuador.png` (partículas finas PM2.5 por hora en Cuenca, noche de Año Nuevo de 2025 frente a una noche normal; Universidad del Azuay, IERSE; portada del carrusel 66 de año viejo, jueves 31 de diciembre de 2026)
-- `66_b_aire-quito-guayaquil-anio-nuevo-ecuador.png` (PM2.5 por hora en Quito en Año Nuevo de 2025, REMMAQ, y promedio del 1 de enero en Guayaquil, 2019 a 2021, ESPOL; carrusel 66 de año viejo)
-- `66_c_precio-monigotes-ciudades-ecuador.png` (precio más bajo y más alto de un monigote en siete ciudades, publicado por la prensa en diciembre de 2025; carrusel 66 de año viejo)
-- `66_d_precio-monigotes-altura-ecuador.png` (precio de un monigote según su altura, publicado por la prensa en diciembre de 2025; carrusel 66 de año viejo)
+- `66_a_precio-anio-viejo-ecuador.png` (precio de un monigote según su altura, diciembre de 2025, con figuras a escala; portada del carrusel 66 de año viejo, jueves 31 de diciembre de 2026)
+- `66_b_contaminacion-anio-viejo-ecuador.png` (partículas finas PM2.5 por hora en Cuenca y Quito, noche de Año Nuevo de 2025 frente a una noche normal; IERSE y REMMAQ; carrusel 66 de año viejo)
 - `59_deficit-actuarial-iess-ecuador.png` (déficit actuarial a 40 años del Seguro de Invalidez, Vejez y Muerte del IESS en los escenarios sin reforma, frente al PIB de 2025; valuación actuarial con corte a diciembre de 2024)
 
 - `60_a_inflacion-quito-guayaquil-cuenca-ecuador.png` (inflación anual del IPC en Quito, Guayaquil y Cuenca, enero de 2006 a octubre de 2026, series empalmadas y base julio 2025 a junio 2026 del INEC; especial Fiestas de Quito; carrusel 60)

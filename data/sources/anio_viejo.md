@@ -9,7 +9,15 @@ Todas las cifras de aire son partículas finas (PM2.5) en microgramos por metro
 cúbico. No compares el nivel de una ciudad con el de otra: cada una mide con
 otro equipo y otra limpieza.
 
-## 66_a: Cuenca (Universidad del Azuay)
+## 66_b: cálculo
+
+Cada hora de la noche de Año Nuevo se divide para la misma hora de una noche
+normal de esa ciudad. En Cuenca el máximo es 6,4 veces a las 0 h, y en Quito,
+4,4 veces a la 1 h y a las 2 h. El pico junta la quema de años viejos y la
+pirotecnia: [Atmosphere 16(5), 495](https://mdpi.com/2073-4433/16/5/495) las
+mide juntas en Quito y no las separa.
+
+## 66_b: Cuenca (Universidad del Azuay)
 
 - **Fuente:** Universidad del Azuay, Instituto de Estudios de Régimen Seccional
   del Ecuador (IERSE), estación de calidad del aire:
@@ -41,7 +49,10 @@ otro equipo y otra limpieza.
   [Atmosphere 16(5), 495](https://mdpi.com/2073-4433/16/5/495), así que el pico
   real pudo ser mayor.
 
-## 66_b: Guayaquil (ESPOL)
+## Guayaquil (ESPOL), sin gráfico
+
+La limpieza conserva estos datos, pero el carrusel no los usa porque terminan
+en 2021.
 
 - **Fuente:** Moran-Zuloaga et al. (2023), Escuela Superior Politécnica del
   Litoral, <https://doi.org/10.17617/3.UA3GQG>, licencia CC0. Consulta del 25 de
@@ -54,16 +65,15 @@ otro equipo y otra limpieza.
 - **Límites:** es un solo sensor óptico (Dylos DC1100 PRO). No hay valores por
   hora y la serie termina en 2021.
 
-## 66_c y 66_d: precios de monigotes (prensa)
+## 66_a: precios de monigotes (prensa)
 
 - **Archivo:** `data/raw/anio_viejo/precios_monigotes_prensa_2025.csv`. Cada fila
   es un precio o un rango publicado, con su medio, su fecha y su enlace. Las
   notas son de diciembre de 2025 y del 1 de enero de 2026.
 - **Filtro:** no entran caretas, máscaras ni cabezas de disfraz. Quedan 80
-  precios y rangos de 29 notas: 40 son de Guayaquil y 17 de Quito.
-- **66_c:** el precio más bajo y el más alto de cada ciudad. Cuenca no entra,
-  porque solo se publicó el precio de un monigote de 5 metros ($250). En Loja
-  solo se publicó el más bajo.
-- **66_d:** los 13 precios cuya nota da la altura: 11 son de Guayaquil, 1 de
-  Quito y 1 de Cuenca.
+  precios y rangos de 29 notas, y 13 de ellos dan la altura.
+- **Gráfico:** seis alturas con 10 precios: 8 de Guayaquil, 1 de Quito y 1 de
+  Cuenca, publicados en El Universo, Primicias y El Mercurio. Cada figura mide
+  el punto medio de su rango. Quedan fuera 1,40 m, más de 2 m y 2,50 m para que
+  las figuras quepan.
 - **Límites:** son precios que dan vendedores y medios, no una muestra.

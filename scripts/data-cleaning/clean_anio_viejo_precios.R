@@ -31,7 +31,7 @@ monigotes <- precios |>
     )
   )
 
-# Por ciudad (66_c). El rango va del menor al mayor precio publicado. Cuenca
+# Por ciudad. El rango va del menor al mayor precio publicado. Cuenca
 # solo tiene el precio de un gigante de 5 metros, así que no entra: no muestra
 # cuánto cuesta el más barato. En Loja la nota solo dice "desde $5". En
 # Guayaquil, Quito y Machala las notas dicen "más de" en el precio más alto.
@@ -56,7 +56,7 @@ ciudades <- monigotes |>
     )
   )
 
-# Por altura (66_d). La altura es la que da cada nota. El precio "desde $50"
+# Por altura (66_a). La altura es la que da cada nota. El precio "desde $50"
 # para más de 1,50 m no entra, porque no tiene tope ni una altura precisa.
 
 alturas <- c(
