@@ -105,6 +105,7 @@ En preparacion (borradores sin numero hasta su publicacion):
 - `61_c_precios-productos-colombia-ecuador.png` (variación del precio de esos 10 productos en el IPC del INEC, febrero a mayo de 2026 frente a 2025, con el IPC general; carrusel 61, martes 8 de diciembre de 2026; Angel Alava González y Daniel Sánchez Pazmiño)
 - `64_empleo-adecuado-noviembre-ecuador.png` (tasa nacional de empleo adecuado de cada mes, 2026 frente a 2021-2025, tabulados de mercado laboral de noviembre de 2026 de la ENEMDU; Gráfico 1 del artículo sobre el regreso de las cifras del INEC; publicada solo en el sitio el 21 de diciembre de 2026)
 - `draft_piramide-poblacion-ecuador.png` (pirámide de población por sexo y edad, 2022 y proyección a 2050, estimaciones y proyecciones del INEC, revisión 2024; acompaña el artículo de The Gerontologist sobre envejecimiento en Ecuador; borrador sin fecha ni número; Daniel Sánchez Pazmiño)
+- `draft_evolucion-pobreza-ecuador.png` (pobreza por ingresos nacional de cada diciembre, 2007 a 2025, y de junio de 2026, con su intervalo de confianza, tabulados de pobreza de junio de 2026 de la ENEMDU; fila 59 del pipeline; borrador sin fecha ni número; Daniel Sánchez Pazmiño)
 
 ## Notas sobre los datos
 
