@@ -100,6 +100,9 @@ En preparacion (borradores sin numero hasta su publicacion):
 - `65_c_precio-juguetes-ecuador.png` (IPC nacional de juegos y juguetes frente al IPC general, diciembre 2014 = 100, hasta junio de 2026; series empalmadas del INEC; carrusel 65 de Navidad)
 - `66_a_precio-anio-viejo-ecuador.png` (precio de un monigote según su altura, diciembre de 2025, con figuras a escala; portada del carrusel 66 de año viejo, jueves 31 de diciembre de 2026)
 - `66_b_contaminacion-anio-viejo-ecuador.png` (partículas finas PM2.5 por hora en Cuenca y Quito, noche de Año Nuevo de 2025 frente a una noche normal; IERSE y REMMAQ; carrusel 66 de año viejo)
+- `67_a_efecto-base-pib-ecuador.png` (crecimiento del PIB con y sin el efecto base del petróleo, 2024 a 2026, BCE; portada del carrusel 67, viernes 25 de diciembre de 2026)
+- `67_b_sectores-crecimiento-empleo-ecuador.png` (peso de cada sector en el crecimiento del PIB y en el empleo adecuado, tercer trimestre de 2026, BCE y ENEMDU; carrusel 67)
+- `67_c_exportaciones-consumo-ecuador.png` (crecimiento de exportaciones, inversión y consumo, tercer trimestre de 2026, BCE; carrusel 67)
 - `59_deficit-actuarial-iess-ecuador.png` (déficit actuarial a 40 años del Seguro de Invalidez, Vejez y Muerte del IESS en los escenarios sin reforma, frente al PIB de 2025; valuación actuarial con corte a diciembre de 2024)
 
 - `60_a_inflacion-quito-guayaquil-cuenca-ecuador.png` (inflación anual del IPC en Quito, Guayaquil y Cuenca, enero de 2006 a octubre de 2026, series empalmadas y base julio 2025 a junio 2026 del INEC; especial Fiestas de Quito; carrusel 60)
