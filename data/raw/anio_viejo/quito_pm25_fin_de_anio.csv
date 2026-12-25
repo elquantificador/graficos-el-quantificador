@@ -1,0 +1,865 @@
+noche,hora,estacion,pm25
+2018-12-31,18,Belisario,14.2
+2018-12-31,18,Carapungo,22.1
+2018-12-31,18,Centro,14.6
+2018-12-31,18,Cotocollao,10.8
+2018-12-31,18,El Camal,13.5
+2018-12-31,18,Guamaní,22.1
+2018-12-31,18,Los Chillos,8.9
+2018-12-31,18,San Antonio,19.8
+2018-12-31,18,Tumbaco,30.7
+2018-12-31,19,Belisario,7.0
+2018-12-31,19,Carapungo,8.8
+2018-12-31,19,Centro,7.9
+2018-12-31,19,Cotocollao,6.8
+2018-12-31,19,El Camal,6.7
+2018-12-31,19,Guamaní,18.4
+2018-12-31,19,Los Chillos,11.4
+2018-12-31,19,San Antonio,27.8
+2018-12-31,19,Tumbaco,
+2018-12-31,20,Belisario,10.2
+2018-12-31,20,Carapungo,16.8
+2018-12-31,20,Centro,8.5
+2018-12-31,20,Cotocollao,10.9
+2018-12-31,20,El Camal,2.9
+2018-12-31,20,Guamaní,27.6
+2018-12-31,20,Los Chillos,6.9
+2018-12-31,20,San Antonio,23.8
+2018-12-31,20,Tumbaco,16.6
+2018-12-31,21,Belisario,8.2
+2018-12-31,21,Carapungo,17.5
+2018-12-31,21,Centro,12.1
+2018-12-31,21,Cotocollao,17.7
+2018-12-31,21,El Camal,2.9
+2018-12-31,21,Guamaní,33.3
+2018-12-31,21,Los Chillos,18.7
+2018-12-31,21,San Antonio,17.2
+2018-12-31,21,Tumbaco,15.7
+2018-12-31,22,Belisario,14.3
+2018-12-31,22,Carapungo,31.1
+2018-12-31,22,Centro,6.9
+2018-12-31,22,Cotocollao,11.0
+2018-12-31,22,El Camal,9.1
+2018-12-31,22,Guamaní,63.4
+2018-12-31,22,Los Chillos,20.0
+2018-12-31,22,San Antonio,12.0
+2018-12-31,22,Tumbaco,27.0
+2018-12-31,23,Belisario,13.5
+2018-12-31,23,Carapungo,21.3
+2018-12-31,23,Centro,15.3
+2018-12-31,23,Cotocollao,15.8
+2018-12-31,23,El Camal,3.9
+2018-12-31,23,Guamaní,41.2
+2018-12-31,23,Los Chillos,11.9
+2018-12-31,23,San Antonio,21.0
+2018-12-31,23,Tumbaco,44.1
+2018-12-31,0,Belisario,54.0
+2018-12-31,0,Carapungo,
+2018-12-31,0,Centro,
+2018-12-31,0,Cotocollao,
+2018-12-31,0,El Camal,
+2018-12-31,0,Guamaní,
+2018-12-31,0,Los Chillos,46.2
+2018-12-31,0,San Antonio,
+2018-12-31,0,Tumbaco,
+2018-12-31,1,Belisario,
+2018-12-31,1,Carapungo,
+2018-12-31,1,Centro,
+2018-12-31,1,Cotocollao,
+2018-12-31,1,El Camal,
+2018-12-31,1,Guamaní,
+2018-12-31,1,Los Chillos,47.4
+2018-12-31,1,San Antonio,
+2018-12-31,1,Tumbaco,
+2018-12-31,2,Belisario,31.3
+2018-12-31,2,Carapungo,
+2018-12-31,2,Centro,
+2018-12-31,2,Cotocollao,26.0
+2018-12-31,2,El Camal,34.6
+2018-12-31,2,Guamaní,45.5
+2018-12-31,2,Los Chillos,18.1
+2018-12-31,2,San Antonio,
+2018-12-31,2,Tumbaco,
+2018-12-31,3,Belisario,13.9
+2018-12-31,3,Carapungo,56.4
+2018-12-31,3,Centro,24.5
+2018-12-31,3,Cotocollao,10.4
+2018-12-31,3,El Camal,20.6
+2018-12-31,3,Guamaní,23.4
+2018-12-31,3,Los Chillos,32.5
+2018-12-31,3,San Antonio,65.5
+2018-12-31,3,Tumbaco,52.5
+2018-12-31,4,Belisario,10.1
+2018-12-31,4,Carapungo,20.7
+2018-12-31,4,Centro,10.3
+2018-12-31,4,Cotocollao,8.7
+2018-12-31,4,El Camal,11.1
+2018-12-31,4,Guamaní,13.8
+2018-12-31,4,Los Chillos,17.5
+2018-12-31,4,San Antonio,51.1
+2018-12-31,4,Tumbaco,39.1
+2018-12-31,5,Belisario,7.3
+2018-12-31,5,Carapungo,14.2
+2018-12-31,5,Centro,12.5
+2018-12-31,5,Cotocollao,7.1
+2018-12-31,5,El Camal,2.4
+2018-12-31,5,Guamaní,9.1
+2018-12-31,5,Los Chillos,16.5
+2018-12-31,5,San Antonio,26.3
+2018-12-31,5,Tumbaco,26.2
+2019-12-31,18,Belisario,12.9
+2019-12-31,18,Carapungo,23.1
+2019-12-31,18,Centro,7.0
+2019-12-31,18,Cotocollao,10.5
+2019-12-31,18,El Camal,7.6
+2019-12-31,18,Guamaní,55.1
+2019-12-31,18,Los Chillos,
+2019-12-31,18,San Antonio,13.5
+2019-12-31,18,Tumbaco,9.9
+2019-12-31,19,Belisario,9.3
+2019-12-31,19,Carapungo,22.1
+2019-12-31,19,Centro,4.1
+2019-12-31,19,Cotocollao,11.5
+2019-12-31,19,El Camal,21.1
+2019-12-31,19,Guamaní,68.8
+2019-12-31,19,Los Chillos,
+2019-12-31,19,San Antonio,21.2
+2019-12-31,19,Tumbaco,22.9
+2019-12-31,20,Belisario,19.3
+2019-12-31,20,Carapungo,3.5
+2019-12-31,20,Centro,4.9
+2019-12-31,20,Cotocollao,15.2
+2019-12-31,20,El Camal,17.8
+2019-12-31,20,Guamaní,33.0
+2019-12-31,20,Los Chillos,
+2019-12-31,20,San Antonio,4.8
+2019-12-31,20,Tumbaco,6.8
+2019-12-31,21,Belisario,5.8
+2019-12-31,21,Carapungo,9.7
+2019-12-31,21,Centro,9.2
+2019-12-31,21,Cotocollao,16.6
+2019-12-31,21,El Camal,26.6
+2019-12-31,21,Guamaní,21.0
+2019-12-31,21,Los Chillos,
+2019-12-31,21,San Antonio,11.3
+2019-12-31,21,Tumbaco,17.2
+2019-12-31,22,Belisario,6.2
+2019-12-31,22,Carapungo,9.1
+2019-12-31,22,Centro,10.3
+2019-12-31,22,Cotocollao,21.1
+2019-12-31,22,El Camal,15.0
+2019-12-31,22,Guamaní,23.3
+2019-12-31,22,Los Chillos,
+2019-12-31,22,San Antonio,0.0
+2019-12-31,22,Tumbaco,41.4
+2019-12-31,23,Belisario,13.5
+2019-12-31,23,Carapungo,17.7
+2019-12-31,23,Centro,11.6
+2019-12-31,23,Cotocollao,17.9
+2019-12-31,23,El Camal,20.4
+2019-12-31,23,Guamaní,14.2
+2019-12-31,23,Los Chillos,
+2019-12-31,23,San Antonio,10.9
+2019-12-31,23,Tumbaco,20.6
+2019-12-31,0,Belisario,45.2
+2019-12-31,0,Carapungo,
+2019-12-31,0,Centro,40.0
+2019-12-31,0,Cotocollao,
+2019-12-31,0,El Camal,
+2019-12-31,0,Guamaní,
+2019-12-31,0,Los Chillos,
+2019-12-31,0,San Antonio,
+2019-12-31,0,Tumbaco,
+2019-12-31,1,Belisario,36.6
+2019-12-31,1,Carapungo,
+2019-12-31,1,Centro,
+2019-12-31,1,Cotocollao,
+2019-12-31,1,El Camal,
+2019-12-31,1,Guamaní,
+2019-12-31,1,Los Chillos,
+2019-12-31,1,San Antonio,
+2019-12-31,1,Tumbaco,
+2019-12-31,2,Belisario,14.1
+2019-12-31,2,Carapungo,69.1
+2019-12-31,2,Centro,70.7
+2019-12-31,2,Cotocollao,57.0
+2019-12-31,2,El Camal,101.6
+2019-12-31,2,Guamaní,
+2019-12-31,2,Los Chillos,
+2019-12-31,2,San Antonio,15.2
+2019-12-31,2,Tumbaco,57.3
+2019-12-31,3,Belisario,18.5
+2019-12-31,3,Carapungo,5.0
+2019-12-31,3,Centro,37.3
+2019-12-31,3,Cotocollao,15.2
+2019-12-31,3,El Camal,
+2019-12-31,3,Guamaní,16.4
+2019-12-31,3,Los Chillos,
+2019-12-31,3,San Antonio,0.0
+2019-12-31,3,Tumbaco,35.6
+2019-12-31,4,Belisario,14.0
+2019-12-31,4,Carapungo,0.0
+2019-12-31,4,Centro,15.5
+2019-12-31,4,Cotocollao,7.9
+2019-12-31,4,El Camal,15.5
+2019-12-31,4,Guamaní,7.9
+2019-12-31,4,Los Chillos,
+2019-12-31,4,San Antonio,0.2
+2019-12-31,4,Tumbaco,11.7
+2019-12-31,5,Belisario,5.6
+2019-12-31,5,Carapungo,7.9
+2019-12-31,5,Centro,3.1
+2019-12-31,5,Cotocollao,3.5
+2019-12-31,5,El Camal,3.9
+2019-12-31,5,Guamaní,0.0
+2019-12-31,5,Los Chillos,
+2019-12-31,5,San Antonio,2.6
+2019-12-31,5,Tumbaco,2.6
+2020-12-31,18,Belisario,13.2
+2020-12-31,18,Carapungo,11.8
+2020-12-31,18,Centro,17.6
+2020-12-31,18,Cotocollao,10.1
+2020-12-31,18,El Camal,3.4
+2020-12-31,18,Guamaní,33.2
+2020-12-31,18,Los Chillos,
+2020-12-31,18,San Antonio,
+2020-12-31,18,Tumbaco,38.8
+2020-12-31,19,Belisario,31.2
+2020-12-31,19,Carapungo,11.2
+2020-12-31,19,Centro,29.2
+2020-12-31,19,Cotocollao,16.2
+2020-12-31,19,El Camal,22.6
+2020-12-31,19,Guamaní,47.5
+2020-12-31,19,Los Chillos,
+2020-12-31,19,San Antonio,
+2020-12-31,19,Tumbaco,8.6
+2020-12-31,20,Belisario,12.7
+2020-12-31,20,Carapungo,22.9
+2020-12-31,20,Centro,33.3
+2020-12-31,20,Cotocollao,19.6
+2020-12-31,20,El Camal,67.6
+2020-12-31,20,Guamaní,65.8
+2020-12-31,20,Los Chillos,
+2020-12-31,20,San Antonio,
+2020-12-31,20,Tumbaco,9.9
+2020-12-31,21,Belisario,24.3
+2020-12-31,21,Carapungo,16.0
+2020-12-31,21,Centro,32.8
+2020-12-31,21,Cotocollao,18.9
+2020-12-31,21,El Camal,79.1
+2020-12-31,21,Guamaní,69.0
+2020-12-31,21,Los Chillos,
+2020-12-31,21,San Antonio,
+2020-12-31,21,Tumbaco,23.0
+2020-12-31,22,Belisario,18.1
+2020-12-31,22,Carapungo,32.0
+2020-12-31,22,Centro,27.3
+2020-12-31,22,Cotocollao,25.1
+2020-12-31,22,El Camal,74.6
+2020-12-31,22,Guamaní,55.4
+2020-12-31,22,Los Chillos,
+2020-12-31,22,San Antonio,
+2020-12-31,22,Tumbaco,38.7
+2020-12-31,23,Belisario,33.9
+2020-12-31,23,Carapungo,37.7
+2020-12-31,23,Centro,47.5
+2020-12-31,23,Cotocollao,50.4
+2020-12-31,23,El Camal,30.2
+2020-12-31,23,Guamaní,
+2020-12-31,23,Los Chillos,
+2020-12-31,23,San Antonio,
+2020-12-31,23,Tumbaco,27.9
+2020-12-31,0,Belisario,
+2020-12-31,0,Carapungo,62.6
+2020-12-31,0,Centro,
+2020-12-31,0,Cotocollao,
+2020-12-31,0,El Camal,
+2020-12-31,0,Guamaní,
+2020-12-31,0,Los Chillos,
+2020-12-31,0,San Antonio,
+2020-12-31,0,Tumbaco,
+2020-12-31,1,Belisario,
+2020-12-31,1,Carapungo,
+2020-12-31,1,Centro,
+2020-12-31,1,Cotocollao,
+2020-12-31,1,El Camal,
+2020-12-31,1,Guamaní,
+2020-12-31,1,Los Chillos,
+2020-12-31,1,San Antonio,
+2020-12-31,1,Tumbaco,
+2020-12-31,2,Belisario,
+2020-12-31,2,Carapungo,
+2020-12-31,2,Centro,
+2020-12-31,2,Cotocollao,
+2020-12-31,2,El Camal,
+2020-12-31,2,Guamaní,
+2020-12-31,2,Los Chillos,
+2020-12-31,2,San Antonio,
+2020-12-31,2,Tumbaco,
+2020-12-31,3,Belisario,64.1
+2020-12-31,3,Carapungo,
+2020-12-31,3,Centro,
+2020-12-31,3,Cotocollao,
+2020-12-31,3,El Camal,
+2020-12-31,3,Guamaní,
+2020-12-31,3,Los Chillos,
+2020-12-31,3,San Antonio,
+2020-12-31,3,Tumbaco,
+2020-12-31,4,Belisario,64.6
+2020-12-31,4,Carapungo,69.4
+2020-12-31,4,Centro,
+2020-12-31,4,Cotocollao,
+2020-12-31,4,El Camal,
+2020-12-31,4,Guamaní,
+2020-12-31,4,Los Chillos,
+2020-12-31,4,San Antonio,
+2020-12-31,4,Tumbaco,
+2020-12-31,5,Belisario,70.7
+2020-12-31,5,Carapungo,62.8
+2020-12-31,5,Centro,
+2020-12-31,5,Cotocollao,54.6
+2020-12-31,5,El Camal,
+2020-12-31,5,Guamaní,
+2020-12-31,5,Los Chillos,
+2020-12-31,5,San Antonio,
+2020-12-31,5,Tumbaco,
+2021-12-31,18,Belisario,30.1
+2021-12-31,18,Carapungo,20.2
+2021-12-31,18,Centro,15.3
+2021-12-31,18,Cotocollao,15.9
+2021-12-31,18,El Camal,5.7
+2021-12-31,18,Guamaní,19.5
+2021-12-31,18,Los Chillos,
+2021-12-31,18,San Antonio,19.0
+2021-12-31,18,Tumbaco,29.6
+2021-12-31,19,Belisario,29.3
+2021-12-31,19,Carapungo,28.0
+2021-12-31,19,Centro,21.8
+2021-12-31,19,Cotocollao,22.1
+2021-12-31,19,El Camal,14.9
+2021-12-31,19,Guamaní,43.1
+2021-12-31,19,Los Chillos,
+2021-12-31,19,San Antonio,18.9
+2021-12-31,19,Tumbaco,21.6
+2021-12-31,20,Belisario,21.9
+2021-12-31,20,Carapungo,22.2
+2021-12-31,20,Centro,24.2
+2021-12-31,20,Cotocollao,21.1
+2021-12-31,20,El Camal,41.3
+2021-12-31,20,Guamaní,61.4
+2021-12-31,20,Los Chillos,
+2021-12-31,20,San Antonio,25.5
+2021-12-31,20,Tumbaco,24.4
+2021-12-31,21,Belisario,19.8
+2021-12-31,21,Carapungo,12.8
+2021-12-31,21,Centro,24.8
+2021-12-31,21,Cotocollao,30.4
+2021-12-31,21,El Camal,25.9
+2021-12-31,21,Guamaní,39.4
+2021-12-31,21,Los Chillos,
+2021-12-31,21,San Antonio,13.0
+2021-12-31,21,Tumbaco,17.6
+2021-12-31,22,Belisario,18.4
+2021-12-31,22,Carapungo,17.4
+2021-12-31,22,Centro,19.0
+2021-12-31,22,Cotocollao,19.8
+2021-12-31,22,El Camal,30.3
+2021-12-31,22,Guamaní,33.3
+2021-12-31,22,Los Chillos,
+2021-12-31,22,San Antonio,24.9
+2021-12-31,22,Tumbaco,18.8
+2021-12-31,23,Belisario,16.8
+2021-12-31,23,Carapungo,18.4
+2021-12-31,23,Centro,17.5
+2021-12-31,23,Cotocollao,20.1
+2021-12-31,23,El Camal,5.3
+2021-12-31,23,Guamaní,64.1
+2021-12-31,23,Los Chillos,
+2021-12-31,23,San Antonio,10.9
+2021-12-31,23,Tumbaco,21.1
+2021-12-31,0,Belisario,44.2
+2021-12-31,0,Carapungo,81.3
+2021-12-31,0,Centro,30.7
+2021-12-31,0,Cotocollao,
+2021-12-31,0,El Camal,
+2021-12-31,0,Guamaní,
+2021-12-31,0,Los Chillos,
+2021-12-31,0,San Antonio,
+2021-12-31,0,Tumbaco,53.9
+2021-12-31,1,Belisario,66.6
+2021-12-31,1,Carapungo,
+2021-12-31,1,Centro,65.0
+2021-12-31,1,Cotocollao,
+2021-12-31,1,El Camal,
+2021-12-31,1,Guamaní,
+2021-12-31,1,Los Chillos,
+2021-12-31,1,San Antonio,27.8
+2021-12-31,1,Tumbaco,59.4
+2021-12-31,2,Belisario,33.6
+2021-12-31,2,Carapungo,62.9
+2021-12-31,2,Centro,47.2
+2021-12-31,2,Cotocollao,
+2021-12-31,2,El Camal,75.9
+2021-12-31,2,Guamaní,72.1
+2021-12-31,2,Los Chillos,
+2021-12-31,2,San Antonio,14.6
+2021-12-31,2,Tumbaco,9.8
+2021-12-31,3,Belisario,29.9
+2021-12-31,3,Carapungo,37.9
+2021-12-31,3,Centro,24.8
+2021-12-31,3,Cotocollao,62.8
+2021-12-31,3,El Camal,24.7
+2021-12-31,3,Guamaní,46.2
+2021-12-31,3,Los Chillos,
+2021-12-31,3,San Antonio,14.8
+2021-12-31,3,Tumbaco,21.9
+2021-12-31,4,Belisario,15.6
+2021-12-31,4,Carapungo,27.5
+2021-12-31,4,Centro,21.0
+2021-12-31,4,Cotocollao,32.4
+2021-12-31,4,El Camal,19.2
+2021-12-31,4,Guamaní,47.6
+2021-12-31,4,Los Chillos,
+2021-12-31,4,San Antonio,11.1
+2021-12-31,4,Tumbaco,13.2
+2021-12-31,5,Belisario,35.6
+2021-12-31,5,Carapungo,22.0
+2021-12-31,5,Centro,18.2
+2021-12-31,5,Cotocollao,18.1
+2021-12-31,5,El Camal,29.4
+2021-12-31,5,Guamaní,38.4
+2021-12-31,5,Los Chillos,
+2021-12-31,5,San Antonio,14.7
+2021-12-31,5,Tumbaco,18.5
+2022-12-31,18,Belisario,16.7
+2022-12-31,18,Carapungo,9.3
+2022-12-31,18,Centro,20.0
+2022-12-31,18,Cotocollao,6.2
+2022-12-31,18,El Camal,
+2022-12-31,18,Guamaní,22.6
+2022-12-31,18,Los Chillos,25.9
+2022-12-31,18,San Antonio,6.3
+2022-12-31,18,Tumbaco,9.6
+2022-12-31,19,Belisario,14.7
+2022-12-31,19,Carapungo,8.1
+2022-12-31,19,Centro,14.4
+2022-12-31,19,Cotocollao,7.6
+2022-12-31,19,El Camal,
+2022-12-31,19,Guamaní,30.3
+2022-12-31,19,Los Chillos,35.3
+2022-12-31,19,San Antonio,9.1
+2022-12-31,19,Tumbaco,8.2
+2022-12-31,20,Belisario,9.7
+2022-12-31,20,Carapungo,7.4
+2022-12-31,20,Centro,11.1
+2022-12-31,20,Cotocollao,11.3
+2022-12-31,20,El Camal,
+2022-12-31,20,Guamaní,31.4
+2022-12-31,20,Los Chillos,21.1
+2022-12-31,20,San Antonio,16.4
+2022-12-31,20,Tumbaco,13.5
+2022-12-31,21,Belisario,19.4
+2022-12-31,21,Carapungo,10.7
+2022-12-31,21,Centro,13.0
+2022-12-31,21,Cotocollao,21.0
+2022-12-31,21,El Camal,
+2022-12-31,21,Guamaní,23.1
+2022-12-31,21,Los Chillos,13.8
+2022-12-31,21,San Antonio,9.5
+2022-12-31,21,Tumbaco,14.0
+2022-12-31,22,Belisario,14.2
+2022-12-31,22,Carapungo,10.9
+2022-12-31,22,Centro,16.1
+2022-12-31,22,Cotocollao,11.4
+2022-12-31,22,El Camal,
+2022-12-31,22,Guamaní,10.2
+2022-12-31,22,Los Chillos,6.7
+2022-12-31,22,San Antonio,3.2
+2022-12-31,22,Tumbaco,7.9
+2022-12-31,23,Belisario,3.6
+2022-12-31,23,Carapungo,12.1
+2022-12-31,23,Centro,12.1
+2022-12-31,23,Cotocollao,13.7
+2022-12-31,23,El Camal,
+2022-12-31,23,Guamaní,16.2
+2022-12-31,23,Los Chillos,8.4
+2022-12-31,23,San Antonio,9.8
+2022-12-31,23,Tumbaco,3.6
+2022-12-31,0,Belisario,32.3
+2022-12-31,0,Carapungo,
+2022-12-31,0,Centro,29.2
+2022-12-31,0,Cotocollao,
+2022-12-31,0,El Camal,
+2022-12-31,0,Guamaní,
+2022-12-31,0,Los Chillos,50.4
+2022-12-31,0,San Antonio,
+2022-12-31,0,Tumbaco,
+2022-12-31,1,Belisario,
+2022-12-31,1,Carapungo,
+2022-12-31,1,Centro,
+2022-12-31,1,Cotocollao,
+2022-12-31,1,El Camal,
+2022-12-31,1,Guamaní,
+2022-12-31,1,Los Chillos,
+2022-12-31,1,San Antonio,38.6
+2022-12-31,1,Tumbaco,
+2022-12-31,2,Belisario,
+2022-12-31,2,Carapungo,61.9
+2022-12-31,2,Centro,
+2022-12-31,2,Cotocollao,59.2
+2022-12-31,2,El Camal,
+2022-12-31,2,Guamaní,
+2022-12-31,2,Los Chillos,10.7
+2022-12-31,2,San Antonio,15.4
+2022-12-31,2,Tumbaco,25.0
+2022-12-31,3,Belisario,83.1
+2022-12-31,3,Carapungo,23.4
+2022-12-31,3,Centro,
+2022-12-31,3,Cotocollao,50.5
+2022-12-31,3,El Camal,
+2022-12-31,3,Guamaní,
+2022-12-31,3,Los Chillos,8.8
+2022-12-31,3,San Antonio,9.2
+2022-12-31,3,Tumbaco,7.7
+2022-12-31,4,Belisario,65.8
+2022-12-31,4,Carapungo,24.7
+2022-12-31,4,Centro,54.8
+2022-12-31,4,Cotocollao,43.3
+2022-12-31,4,El Camal,
+2022-12-31,4,Guamaní,
+2022-12-31,4,Los Chillos,4.1
+2022-12-31,4,San Antonio,6.4
+2022-12-31,4,Tumbaco,2.5
+2022-12-31,5,Belisario,9.7
+2022-12-31,5,Carapungo,30.0
+2022-12-31,5,Centro,30.8
+2022-12-31,5,Cotocollao,28.4
+2022-12-31,5,El Camal,
+2022-12-31,5,Guamaní,22.8
+2022-12-31,5,Los Chillos,10.6
+2022-12-31,5,San Antonio,6.4
+2022-12-31,5,Tumbaco,8.6
+2023-12-31,18,Belisario,0.3
+2023-12-31,18,Carapungo,17.3
+2023-12-31,18,Centro,4.4
+2023-12-31,18,Cotocollao,7.1
+2023-12-31,18,El Camal,
+2023-12-31,18,Guamaní,14.9
+2023-12-31,18,Los Chillos,38.4
+2023-12-31,18,San Antonio,23.8
+2023-12-31,18,Tumbaco,7.2
+2023-12-31,19,Belisario,3.4
+2023-12-31,19,Carapungo,14.6
+2023-12-31,19,Centro,17.7
+2023-12-31,19,Cotocollao,24.6
+2023-12-31,19,El Camal,
+2023-12-31,19,Guamaní,26.9
+2023-12-31,19,Los Chillos,13.3
+2023-12-31,19,San Antonio,8.2
+2023-12-31,19,Tumbaco,3.0
+2023-12-31,20,Belisario,8.6
+2023-12-31,20,Carapungo,35.0
+2023-12-31,20,Centro,28.1
+2023-12-31,20,Cotocollao,19.5
+2023-12-31,20,El Camal,
+2023-12-31,20,Guamaní,49.9
+2023-12-31,20,Los Chillos,18.4
+2023-12-31,20,San Antonio,0.0
+2023-12-31,20,Tumbaco,13.3
+2023-12-31,21,Belisario,5.4
+2023-12-31,21,Carapungo,27.2
+2023-12-31,21,Centro,27.5
+2023-12-31,21,Cotocollao,16.3
+2023-12-31,21,El Camal,
+2023-12-31,21,Guamaní,65.3
+2023-12-31,21,Los Chillos,14.8
+2023-12-31,21,San Antonio,0.1
+2023-12-31,21,Tumbaco,19.9
+2023-12-31,22,Belisario,13.2
+2023-12-31,22,Carapungo,37.3
+2023-12-31,22,Centro,43.8
+2023-12-31,22,Cotocollao,13.7
+2023-12-31,22,El Camal,
+2023-12-31,22,Guamaní,65.3
+2023-12-31,22,Los Chillos,37.0
+2023-12-31,22,San Antonio,8.1
+2023-12-31,22,Tumbaco,22.3
+2023-12-31,23,Belisario,32.4
+2023-12-31,23,Carapungo,37.4
+2023-12-31,23,Centro,61.3
+2023-12-31,23,Cotocollao,13.1
+2023-12-31,23,El Camal,
+2023-12-31,23,Guamaní,63.5
+2023-12-31,23,Los Chillos,27.8
+2023-12-31,23,San Antonio,8.9
+2023-12-31,23,Tumbaco,20.3
+2023-12-31,0,Belisario,52.3
+2023-12-31,0,Carapungo,
+2023-12-31,0,Centro,
+2023-12-31,0,Cotocollao,
+2023-12-31,0,El Camal,
+2023-12-31,0,Guamaní,
+2023-12-31,0,Los Chillos,
+2023-12-31,0,San Antonio,
+2023-12-31,0,Tumbaco,
+2023-12-31,1,Belisario,
+2023-12-31,1,Carapungo,
+2023-12-31,1,Centro,
+2023-12-31,1,Cotocollao,
+2023-12-31,1,El Camal,
+2023-12-31,1,Guamaní,
+2023-12-31,1,Los Chillos,
+2023-12-31,1,San Antonio,24.2
+2023-12-31,1,Tumbaco,
+2023-12-31,2,Belisario,
+2023-12-31,2,Carapungo,67.3
+2023-12-31,2,Centro,
+2023-12-31,2,Cotocollao,
+2023-12-31,2,El Camal,
+2023-12-31,2,Guamaní,
+2023-12-31,2,Los Chillos,
+2023-12-31,2,San Antonio,7.4
+2023-12-31,2,Tumbaco,
+2023-12-31,3,Belisario,
+2023-12-31,3,Carapungo,45.9
+2023-12-31,3,Centro,
+2023-12-31,3,Cotocollao,
+2023-12-31,3,El Camal,
+2023-12-31,3,Guamaní,
+2023-12-31,3,Los Chillos,
+2023-12-31,3,San Antonio,4.9
+2023-12-31,3,Tumbaco,
+2023-12-31,4,Belisario,
+2023-12-31,4,Carapungo,31.1
+2023-12-31,4,Centro,
+2023-12-31,4,Cotocollao,43.7
+2023-12-31,4,El Camal,
+2023-12-31,4,Guamaní,
+2023-12-31,4,Los Chillos,
+2023-12-31,4,San Antonio,1.1
+2023-12-31,4,Tumbaco,
+2023-12-31,5,Belisario,
+2023-12-31,5,Carapungo,36.2
+2023-12-31,5,Centro,
+2023-12-31,5,Cotocollao,34.0
+2023-12-31,5,El Camal,
+2023-12-31,5,Guamaní,
+2023-12-31,5,Los Chillos,
+2023-12-31,5,San Antonio,0.0
+2023-12-31,5,Tumbaco,
+2024-12-31,18,Belisario,10.8
+2024-12-31,18,Carapungo,13.5
+2024-12-31,18,Centro,5.9
+2024-12-31,18,Cotocollao,6.9
+2024-12-31,18,El Camal,0.0
+2024-12-31,18,Guamaní,21.9
+2024-12-31,18,Los Chillos,14.3
+2024-12-31,18,San Antonio,3.7
+2024-12-31,18,Tumbaco,4.8
+2024-12-31,19,Belisario,13.1
+2024-12-31,19,Carapungo,10.6
+2024-12-31,19,Centro,13.1
+2024-12-31,19,Cotocollao,12.2
+2024-12-31,19,El Camal,0.0
+2024-12-31,19,Guamaní,19.0
+2024-12-31,19,Los Chillos,11.0
+2024-12-31,19,San Antonio,12.1
+2024-12-31,19,Tumbaco,4.7
+2024-12-31,20,Belisario,3.0
+2024-12-31,20,Carapungo,21.7
+2024-12-31,20,Centro,18.9
+2024-12-31,20,Cotocollao,5.0
+2024-12-31,20,El Camal,0.0
+2024-12-31,20,Guamaní,31.2
+2024-12-31,20,Los Chillos,19.3
+2024-12-31,20,San Antonio,7.7
+2024-12-31,20,Tumbaco,6.7
+2024-12-31,21,Belisario,6.8
+2024-12-31,21,Carapungo,19.4
+2024-12-31,21,Centro,15.1
+2024-12-31,21,Cotocollao,15.0
+2024-12-31,21,El Camal,0.2
+2024-12-31,21,Guamaní,29.4
+2024-12-31,21,Los Chillos,13.7
+2024-12-31,21,San Antonio,7.3
+2024-12-31,21,Tumbaco,6.7
+2024-12-31,22,Belisario,3.7
+2024-12-31,22,Carapungo,23.9
+2024-12-31,22,Centro,15.7
+2024-12-31,22,Cotocollao,16.0
+2024-12-31,22,El Camal,0.0
+2024-12-31,22,Guamaní,15.4
+2024-12-31,22,Los Chillos,15.8
+2024-12-31,22,San Antonio,11.4
+2024-12-31,22,Tumbaco,8.6
+2024-12-31,23,Belisario,7.3
+2024-12-31,23,Carapungo,28.2
+2024-12-31,23,Centro,5.3
+2024-12-31,23,Cotocollao,14.0
+2024-12-31,23,El Camal,20.0
+2024-12-31,23,Guamaní,22.3
+2024-12-31,23,Los Chillos,11.3
+2024-12-31,23,San Antonio,17.9
+2024-12-31,23,Tumbaco,14.6
+2024-12-31,0,Belisario,51.2
+2024-12-31,0,Carapungo,
+2024-12-31,0,Centro,35.5
+2024-12-31,0,Cotocollao,
+2024-12-31,0,El Camal,
+2024-12-31,0,Guamaní,
+2024-12-31,0,Los Chillos,7.9
+2024-12-31,0,San Antonio,
+2024-12-31,0,Tumbaco,40.4
+2024-12-31,1,Belisario,34.4
+2024-12-31,1,Carapungo,
+2024-12-31,1,Centro,71.7
+2024-12-31,1,Cotocollao,
+2024-12-31,1,El Camal,
+2024-12-31,1,Guamaní,
+2024-12-31,1,Los Chillos,34.1
+2024-12-31,1,San Antonio,17.9
+2024-12-31,1,Tumbaco,58.4
+2024-12-31,2,Belisario,22.5
+2024-12-31,2,Carapungo,39.9
+2024-12-31,2,Centro,63.4
+2024-12-31,2,Cotocollao,38.5
+2024-12-31,2,El Camal,
+2024-12-31,2,Guamaní,55.9
+2024-12-31,2,Los Chillos,41.0
+2024-12-31,2,San Antonio,6.6
+2024-12-31,2,Tumbaco,11.1
+2024-12-31,3,Belisario,7.3
+2024-12-31,3,Carapungo,5.7
+2024-12-31,3,Centro,65.7
+2024-12-31,3,Cotocollao,12.1
+2024-12-31,3,El Camal,98.3
+2024-12-31,3,Guamaní,25.6
+2024-12-31,3,Los Chillos,33.2
+2024-12-31,3,San Antonio,
+2024-12-31,3,Tumbaco,2.6
+2024-12-31,4,Belisario,21.3
+2024-12-31,4,Carapungo,0.9
+2024-12-31,4,Centro,47.2
+2024-12-31,4,Cotocollao,4.8
+2024-12-31,4,El Camal,78.0
+2024-12-31,4,Guamaní,31.4
+2024-12-31,4,Los Chillos,23.4
+2024-12-31,4,San Antonio,4.5
+2024-12-31,4,Tumbaco,2.8
+2024-12-31,5,Belisario,15.5
+2024-12-31,5,Carapungo,3.2
+2024-12-31,5,Centro,29.6
+2024-12-31,5,Cotocollao,9.6
+2024-12-31,5,El Camal,47.4
+2024-12-31,5,Guamaní,14.2
+2024-12-31,5,Los Chillos,18.4
+2024-12-31,5,San Antonio,1.9
+2024-12-31,5,Tumbaco,4.4
+2025-12-31,18,Belisario,14.5
+2025-12-31,18,Carapungo,18.0
+2025-12-31,18,Centro,12.3
+2025-12-31,18,Cotocollao,14.9
+2025-12-31,18,El Camal,9.3
+2025-12-31,18,Guamaní,
+2025-12-31,18,Los Chillos,1.9
+2025-12-31,18,San Antonio,
+2025-12-31,18,Tumbaco,19.4
+2025-12-31,19,Belisario,8.9
+2025-12-31,19,Carapungo,16.6
+2025-12-31,19,Centro,8.0
+2025-12-31,19,Cotocollao,14.5
+2025-12-31,19,El Camal,11.8
+2025-12-31,19,Guamaní,
+2025-12-31,19,Los Chillos,5.1
+2025-12-31,19,San Antonio,
+2025-12-31,19,Tumbaco,16.4
+2025-12-31,20,Belisario,10.8
+2025-12-31,20,Carapungo,13.6
+2025-12-31,20,Centro,11.4
+2025-12-31,20,Cotocollao,10.8
+2025-12-31,20,El Camal,12.2
+2025-12-31,20,Guamaní,
+2025-12-31,20,Los Chillos,4.3
+2025-12-31,20,San Antonio,
+2025-12-31,20,Tumbaco,11.7
+2025-12-31,21,Belisario,5.8
+2025-12-31,21,Carapungo,31.7
+2025-12-31,21,Centro,9.8
+2025-12-31,21,Cotocollao,16.4
+2025-12-31,21,El Camal,12.3
+2025-12-31,21,Guamaní,
+2025-12-31,21,Los Chillos,7.7
+2025-12-31,21,San Antonio,
+2025-12-31,21,Tumbaco,12.8
+2025-12-31,22,Belisario,12.6
+2025-12-31,22,Carapungo,72.1
+2025-12-31,22,Centro,11.8
+2025-12-31,22,Cotocollao,12.3
+2025-12-31,22,El Camal,11.7
+2025-12-31,22,Guamaní,
+2025-12-31,22,Los Chillos,7.7
+2025-12-31,22,San Antonio,
+2025-12-31,22,Tumbaco,9.9
+2025-12-31,23,Belisario,10.9
+2025-12-31,23,Carapungo,39.9
+2025-12-31,23,Centro,9.7
+2025-12-31,23,Cotocollao,8.0
+2025-12-31,23,El Camal,22.5
+2025-12-31,23,Guamaní,
+2025-12-31,23,Los Chillos,17.3
+2025-12-31,23,San Antonio,
+2025-12-31,23,Tumbaco,25.6
+2025-12-31,0,Belisario,
+2025-12-31,0,Carapungo,
+2025-12-31,0,Centro,
+2025-12-31,0,Cotocollao,
+2025-12-31,0,El Camal,
+2025-12-31,0,Guamaní,
+2025-12-31,0,Los Chillos,
+2025-12-31,0,San Antonio,
+2025-12-31,0,Tumbaco,
+2025-12-31,1,Belisario,
+2025-12-31,1,Carapungo,
+2025-12-31,1,Centro,
+2025-12-31,1,Cotocollao,
+2025-12-31,1,El Camal,
+2025-12-31,1,Guamaní,
+2025-12-31,1,Los Chillos,
+2025-12-31,1,San Antonio,
+2025-12-31,1,Tumbaco,
+2025-12-31,2,Belisario,
+2025-12-31,2,Carapungo,
+2025-12-31,2,Centro,
+2025-12-31,2,Cotocollao,
+2025-12-31,2,El Camal,
+2025-12-31,2,Guamaní,
+2025-12-31,2,Los Chillos,
+2025-12-31,2,San Antonio,
+2025-12-31,2,Tumbaco,30.4
+2025-12-31,3,Belisario,12.9
+2025-12-31,3,Carapungo,
+2025-12-31,3,Centro,
+2025-12-31,3,Cotocollao,
+2025-12-31,3,El Camal,
+2025-12-31,3,Guamaní,
+2025-12-31,3,Los Chillos,
+2025-12-31,3,San Antonio,
+2025-12-31,3,Tumbaco,43.0
+2025-12-31,4,Belisario,57.6
+2025-12-31,4,Carapungo,69.0
+2025-12-31,4,Centro,68.0
+2025-12-31,4,Cotocollao,47.5
+2025-12-31,4,El Camal,96.4
+2025-12-31,4,Guamaní,
+2025-12-31,4,Los Chillos,14.7
+2025-12-31,4,San Antonio,
+2025-12-31,4,Tumbaco,36.7
+2025-12-31,5,Belisario,66.7
+2025-12-31,5,Carapungo,
+2025-12-31,5,Centro,61.6
+2025-12-31,5,Cotocollao,62.5
+2025-12-31,5,El Camal,49.9
+2025-12-31,5,Guamaní,
+2025-12-31,5,Los Chillos,
+2025-12-31,5,San Antonio,
+2025-12-31,5,Tumbaco,16.0
