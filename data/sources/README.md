@@ -113,6 +113,8 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 | REMD 2020-2025, cohorte de matrimonios inscritos en 2020 | `remd_matrimonios/cohort_2020_survival_input.csv` | Usado en `clean_remd_matrimonios_hijos.R` y `plot_48_remd_matrimonios_hijos.R` | `remd_matrimonios_hijos.md` |
 | Balance Nacional de Energía Eléctrica, corte a julio de 2026 | `BNEE_julio_2026.xls` | Usado en `clean_bnee_arconel_sankey_corte_2026_07.R` | `bnee_arconel_sankey_corte_2026_07.md` |
 | Colada morada: costo por litro (octubre 2026) y precios mayoristas SIPA de septiembre y fin de octubre (2025) | `colada_morada/costo_litro_colada_2026_10.csv`, `colada_morada/sipa_precios_sep_oct_2025.csv` | Usado en `plot_52_a_colada_hacer_comprar.R` y `plot_52_b_sipa_colada_difuntos.R` | `colada_morada.md` |
+| PM2.5 por hora en Cuenca y Quito, noche de Año Nuevo de 2025 y noches normales, y PM2.5 por día en Guayaquil, diciembre de 2018 a enero de 2021 | `anio_viejo/cuenca_pm25_por_hora.csv`, `anio_viejo/quito_pm25_fin_de_anio.csv`, `anio_viejo/quito_pm25_noche_normal.csv`, `anio_viejo/guayaquil_pm25_por_dia.csv` | Usado en `clean_anio_viejo_aire.R` | `anio_viejo.md` |
+| Precios de monigotes publicados por la prensa, diciembre de 2025 | `anio_viejo/precios_monigotes_prensa_2025.csv` | Usado en `clean_anio_viejo_precios.R` | `anio_viejo.md` |
 
 ## Cobertura de documentacion
 

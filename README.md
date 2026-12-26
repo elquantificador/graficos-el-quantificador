@@ -98,6 +98,8 @@ En preparacion (borradores sin numero hasta su publicacion):
 - `65_a_ventas-comercio-diciembre-ecuador.png` (ventas mensuales del sector comercio declaradas al SRI, 2019 a 2025, con el porcentaje de cada diciembre sobre el promedio mensual de su año; portada del carrusel 65 de Navidad, viernes 25 de diciembre de 2026)
 - `65_b_juguetes-importados-mes-ecuador.png` (importaciones de juguetes, subpartida 9503, por mes de llegada en 2025, desde China y desde otros países, en millones de dólares FOB; SENAE, régimen general; carrusel 65 de Navidad)
 - `65_c_precio-juguetes-ecuador.png` (IPC nacional de juegos y juguetes frente al IPC general, diciembre 2014 = 100, hasta junio de 2026; series empalmadas del INEC; carrusel 65 de Navidad)
+- `66_a_precio-anio-viejo-ecuador.png` (precio de un monigote según su altura, diciembre de 2025, con figuras a escala; portada del carrusel 66 de año viejo, jueves 31 de diciembre de 2026)
+- `66_b_contaminacion-anio-viejo-ecuador.png` (partículas finas PM2.5 por hora en Cuenca y Quito, noche de Año Nuevo de 2025 frente a una noche normal; IERSE y REMMAQ; carrusel 66 de año viejo)
 - `67_a_efecto-base-pib-ecuador.png` (crecimiento del PIB con y sin el efecto base del petróleo, 2024 a 2026, BCE; portada del carrusel 67, viernes 25 de diciembre de 2026)
 - `67_b_sectores-crecimiento-empleo-ecuador.png` (peso de cada sector en el crecimiento del PIB y en el empleo adecuado, tercer trimestre de 2026, BCE y ENEMDU; carrusel 67)
 - `67_c_exportaciones-consumo-ecuador.png` (crecimiento de exportaciones, inversión y consumo, tercer trimestre de 2026, BCE; carrusel 67)
