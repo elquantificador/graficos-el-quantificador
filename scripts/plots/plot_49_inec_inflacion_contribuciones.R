@@ -150,7 +150,7 @@ component_data <- dplyr::bind_rows(
   incidencias |>
     dplyr::filter(
       .data$codigo %in% c(
-        "02", "03", "05", "06", "08", "09", "10", "13"
+        "02", "03", "05", "06", "08", "09", "10"
       ) |
         (.data$codigo == "12" & .data$fecha >= base_change_date)
     ) |>

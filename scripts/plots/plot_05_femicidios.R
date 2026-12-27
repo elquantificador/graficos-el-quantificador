@@ -20,7 +20,7 @@ purple_women2 <- "#52307c"
 
 portrait_path <- "outputs/figures/05_femicidios_contexto-delictivo-ecuador.png"
 
-title_raw <- "El gobierno ecuatoriano no conoce con exactitud cuantas mujeres mueren por femicidio cada año"
+title_raw <- "El gobierno ecuatoriano no conoce con exactitud cuántas mujeres mueren por femicidio cada año"
 subtitle_raw <- "Los femicidios en Ecuador han caído en los últimos años, pero las mujeres siguen muriendo en contexto delictivo"
 caption_raw <- paste(
   "Fuente: Fiscalía General del Estado. Femicidios corresponden al delito de femicidio según el art. 141 del Código Orgánico Integral Penal.",
