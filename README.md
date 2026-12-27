@@ -103,6 +103,7 @@ En preparacion (borradores sin numero hasta su publicacion):
 - `66_c_exportaciones-consumo-ecuador.png` (crecimiento de exportaciones, inversión y consumo, tercer trimestre de 2026, BCE; carrusel 66)
 - `67_a_precio-anio-viejo-ecuador.png` (precio de un monigote según su altura, diciembre de 2025, con figuras a escala; portada del carrusel 67 de año viejo, jueves 31 de diciembre de 2026)
 - `67_b_contaminacion-anio-viejo-ecuador.png` (partículas finas PM2.5 por hora en Cuenca y Quito, noche de Año Nuevo de 2025 frente a una noche normal; IERSE y REMMAQ; carrusel 67 de año viejo)
+- `68_a_refineria-tercio-gasolina-ecuador.png` (producción de gasolina por refinería y mezclas en terminales, enero a noviembre de 2026, EP Petroecuador; domingo 27 de diciembre de 2026)
 - `59_deficit-actuarial-iess-ecuador.png` (déficit actuarial a 40 años del Seguro de Invalidez, Vejez y Muerte del IESS en los escenarios sin reforma, frente al PIB de 2025; valuación actuarial con corte a diciembre de 2024)
 
 - `60_a_inflacion-quito-guayaquil-cuenca-ecuador.png` (inflación anual del IPC en Quito, Guayaquil y Cuenca, enero de 2006 a octubre de 2026, series empalmadas y base julio 2025 a junio 2026 del INEC; especial Fiestas de Quito; carrusel 60)

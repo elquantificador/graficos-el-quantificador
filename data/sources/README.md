@@ -130,3 +130,8 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 - Los dos ZIP y el GeoPackage son insumos locales no versionados. Scripts: `clean_enemdu_gta_vi.R` y `plot_enemdu_gta_vi.R`.
 
 - El titular nacional usa la mediana de las 24 provincias, incluida Galápagos; el mapa muestra las 23 provincias continentales. Con el precio supuesto, la mediana nacional equivale a 34,66 horas y el 51,49% de las personas incluidas requiere al menos 34 horas.
+
+### Producción de gasolina (68_a): EP Petroecuador
+
+- `data/raw/petroecuador/produccion_gasolina_ene_nov_2026.csv`: totales de enero a noviembre transcritos de las páginas 35 (producción nacional), 37 (Refinería Esmeraldas), 38 (La Libertad) y 39 (Shushufindi) del Informe Estadístico Mensual de EP Petroecuador, cifras provisionales: https://www.eppetroecuador.ec/wp-content/uploads/downloads/2026/12/INFORME-ESTADISTICO-MENSUAL-NOVIEMBRE-2026.pdf. Un barril equivale a 42 galones y el período tiene 334 días.
+- La caída de 13% en los despachos que cita la descripción sale de EP Petroecuador, Despachos día por terminal y producto, corte al 23 de diciembre de 2026: https://www.eppetroecuador.ec/wp-content/plugins/download-monitor/download.php?id=3291. Petroecuador reemplaza el archivo en esa dirección.
