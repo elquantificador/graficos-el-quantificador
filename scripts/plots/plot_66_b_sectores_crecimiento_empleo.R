@@ -1,20 +1,20 @@
 # ============================================================
-# plot_67_b_sectores_crecimiento_empleo.R
+# plot_66_b_sectores_crecimiento_empleo.R
 # Peso de cada sector en el crecimiento del PIB y en el empleo adecuado, tercer
 # trimestre de 2026.
 # Requiere: data/processed/pib_empleo_trimestral.rds
-# Guarda:   outputs/figures/67_b_sectores-crecimiento-empleo-ecuador.png
+# Guarda:   outputs/figures/66_b_sectores-crecimiento-empleo-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_bce_enemdu_pib_empleo.R
-#   Rscript scripts/plots/plot_67_b_sectores_crecimiento_empleo.R
+#   Rscript scripts/plots/plot_66_b_sectores_crecimiento_empleo.R
 # ============================================================
 
 source("scripts/utils.R")
 source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "ragg", "stringr", "tidyr"))
 
-out_path <- "outputs/figures/67_b_sectores-crecimiento-empleo-ecuador.png"
+out_path <- "outputs/figures/66_b_sectores-crecimiento-empleo-ecuador.png"
 spec <- house_spec("portrait")
 
 color_crecimiento <- HOUSE_CATEGORICAL[1]

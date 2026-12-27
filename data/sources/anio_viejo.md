@@ -1,4 +1,4 @@
-# Carrusel 66: año viejo
+# Carrusel 67: año viejo
 
 Tres fuentes de aire y una de precios alimentan el carrusel del 31 de
 diciembre de 2026. El aire es de la noche del 31 de diciembre de 2024 al 1 de
@@ -9,7 +9,7 @@ Todas las cifras de aire son partículas finas (PM2.5) en microgramos por metro
 cúbico. No compares el nivel de una ciudad con el de otra: cada una mide con
 otro equipo y otra limpieza.
 
-## 66_b: cálculo
+## 67_b: cálculo
 
 Cada hora de la noche de Año Nuevo se divide para la misma hora de una noche
 normal de esa ciudad. En Cuenca el máximo es 6,4 veces a las 0 h, y en Quito,
@@ -17,7 +17,7 @@ normal de esa ciudad. En Cuenca el máximo es 6,4 veces a las 0 h, y en Quito,
 pirotecnia: [Atmosphere 16(5), 495](https://mdpi.com/2073-4433/16/5/495) las
 mide juntas en Quito y no las separa.
 
-## 66_b: Cuenca (Universidad del Azuay)
+## 67_b: Cuenca (Universidad del Azuay)
 
 - **Fuente:** Universidad del Azuay, Instituto de Estudios de Régimen Seccional
   del Ecuador (IERSE), estación de calidad del aire:
@@ -32,7 +32,7 @@ mide juntas en Quito y no las separa.
 - **Límites:** es una sola estación, y la página no dice si las lecturas están
   validadas.
 
-## 66_b: Quito (REMMAQ)
+## 67_b: Quito (REMMAQ)
 
 - **Fuente:** Secretaría de Ambiente de Quito, Red Metropolitana de Monitoreo
   Atmosférico (REMMAQ), archivo de PM2.5: <https://datosambiente.quito.gob.ec/>.
@@ -65,7 +65,7 @@ en 2021.
 - **Límites:** es un solo sensor óptico (Dylos DC1100 PRO). No hay valores por
   hora y la serie termina en 2021.
 
-## 66_a: precios de monigotes (prensa)
+## 67_a: precios de monigotes (prensa)
 
 - **Archivo:** `data/raw/anio_viejo/precios_monigotes_prensa_2025.csv`. Cada fila
   es un precio o un rango publicado, con su medio, su fecha y su enlace. Las
