@@ -1,20 +1,20 @@
 # ============================================================
-# plot_67_c_exportaciones_consumo.R
+# plot_66_c_exportaciones_consumo.R
 # Crecimiento interanual de los componentes del gasto del PIB, tercer trimestre
 # de 2026.
 # Requiere: data/processed/pib_empleo_trimestral.rds
-# Guarda:   outputs/figures/67_c_exportaciones-consumo-ecuador.png
+# Guarda:   outputs/figures/66_c_exportaciones-consumo-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_bce_enemdu_pib_empleo.R
-#   Rscript scripts/plots/plot_67_c_exportaciones_consumo.R
+#   Rscript scripts/plots/plot_66_c_exportaciones_consumo.R
 # ============================================================
 
 source("scripts/utils.R")
 source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "ragg", "stringr"))
 
-out_path <- "outputs/figures/67_c_exportaciones-consumo-ecuador.png"
+out_path <- "outputs/figures/66_c_exportaciones-consumo-ecuador.png"
 spec <- house_spec("portrait")
 
 nombres <- c(

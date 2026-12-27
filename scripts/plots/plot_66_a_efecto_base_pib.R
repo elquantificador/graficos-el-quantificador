@@ -1,20 +1,20 @@
 # ============================================================
-# plot_67_a_efecto_base_pib.R
+# plot_66_a_efecto_base_pib.R
 # Crecimiento interanual del PIB por trimestre, 2024 a 2026. La última barra
 # separa el efecto base del petróleo del resto del crecimiento.
 # Requiere: data/processed/pib_empleo_trimestral.rds
-# Guarda:   outputs/figures/67_a_efecto-base-pib-ecuador.png
+# Guarda:   outputs/figures/66_a_efecto-base-pib-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_bce_enemdu_pib_empleo.R
-#   Rscript scripts/plots/plot_67_a_efecto_base_pib.R
+#   Rscript scripts/plots/plot_66_a_efecto_base_pib.R
 # ============================================================
 
 source("scripts/utils.R")
 source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "ragg", "stringr"))
 
-out_path <- "outputs/figures/67_a_efecto-base-pib-ecuador.png"
+out_path <- "outputs/figures/66_a_efecto-base-pib-ecuador.png"
 spec <- house_spec("portrait")
 
 color_base <- HOUSE_CATEGORICAL[2]

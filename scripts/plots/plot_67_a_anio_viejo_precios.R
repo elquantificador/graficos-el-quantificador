@@ -1,14 +1,14 @@
 # ============================================================
-# plot_66_a_anio_viejo_precios.R
+# plot_67_a_anio_viejo_precios.R
 # Author: Daniel Sanchez
 # Purpose: Monigotes dibujados a escala, con el precio publicado para cada
 #          altura en diciembre de 2025
 # Inputs:  data/processed/anio_viejo_precios.rds
-# Outputs: outputs/figures/66_a_precio-anio-viejo-ecuador.png
+# Outputs: outputs/figures/67_a_precio-anio-viejo-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_anio_viejo_precios.R
-#   Rscript scripts/plots/plot_66_a_anio_viejo_precios.R
+#   Rscript scripts/plots/plot_67_a_anio_viejo_precios.R
 
 # 0. Setup ----
 
@@ -133,7 +133,7 @@ p_base <- ggplot(monigotes, aes(x, y)) +
 
 # 4. Write outputs ----
 
-png_path <- "outputs/figures/66_a_precio-anio-viejo-ecuador.png"
+png_path <- "outputs/figures/67_a_precio-anio-viejo-ecuador.png"
 spec <- house_spec("portrait")
 
 ggsave(
