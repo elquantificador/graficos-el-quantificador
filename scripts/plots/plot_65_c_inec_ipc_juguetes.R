@@ -35,10 +35,10 @@ title_text <- paste0(
   "Desde 2014, los juguetes bajaron ", round(-cambio[["Juegos y juguetes"]]),
   "% y los precios en general subieron ", round(cambio[["IPC general"]]), "%"
 )
-subtitle_text <- "Índice de precios al consumidor nacional, diciembre 2014 = 100, de diciembre 2014 a junio 2026"
+subtitle_text <- "Índice de precios al consumidor nacional, diciembre 2014 = 100, Ecuador, diciembre de 2014 a junio de 2026"
 caption_text <- wrap_caption_house(paste(
-  "Fuente: INEC, IPC, series empalmadas de enero 2005 a junio 2026.",
-  "Elaboración: Daniel Sánchez Pazmiño para El Quantificador.",
+  "Fuente: INEC (Ecuador), índice de precios al consumidor (IPC), series empalmadas de enero 2005 a junio 2026.",
+  "Elaboración: Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE.",
   "Nota: Juegos y juguetes es la clase 0921 del IPC. Cada serie se cambió de base para",
   "que valga 100 en diciembre de 2014. La serie termina en junio de 2026 porque desde",
   "julio el INEC usa una canasta nueva, que suma consolas y videojuegos a esta clase y",

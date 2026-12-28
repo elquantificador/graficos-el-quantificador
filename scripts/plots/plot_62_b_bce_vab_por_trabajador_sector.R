@@ -59,14 +59,15 @@ p_base <- ggplot(barras, aes(x = cambio, y = sector, fill = sobre_sbu)) +
       "En 9 de 13 sectores, lo que crea cada trabajador creció menos que el salario básico"
     ),
     subtitle = wrap_subtitle_house(
-      "Variación del valor agregado por trabajador, por sector, y del salario básico, 2017-2025"
+      "Variación del valor agregado por trabajador, por sector, y del salario básico, Ecuador, 2017-2025"
     ),
     caption = wrap_caption_house(
       paste(
-        "Fuente: BCE, valor agregado bruto por industria en dólares corrientes (IEM 4.3.2);",
-        "OIT, ILOSTAT, personas que trabajan por sección de la CIIU, con datos de la ENEMDU;",
+        "Fuente: Banco Central del Ecuador (BCE), valor agregado bruto por industria en dólares corrientes (IEM 4.3.2);",
+        "Organización Internacional del Trabajo (OIT), ILOSTAT, personas que trabajan por sección",
+        "de la CIIU, con datos de la Encuesta Nacional de Empleo, Desempleo y Subempleo (ENEMDU);",
         "Ministerio del Trabajo, salario básico unificado (SBU).",
-        "Elaboración: Daniel Sánchez para El Quantificador de Laboratorio LIDE.",
+        "Elaboración: Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE.",
         "Nota: valor agregado del sector dividido para todas las personas que trabajan en él,",
         "formales e informales. Manufactura sin refinación de petróleo. No se incluyen minería,",
         "administración pública, actividades inmobiliarias ni hogares como empleadores."

@@ -37,10 +37,10 @@ parte_china <- juguetes$anual$parte_china[juguetes$anual$anio == 2025]
 llave_y <- max(totales$millones) + 1.6
 
 title_text <- "Los juguetes importados llegan entre julio y noviembre, y 3 de cada 4 vienen de China"
-subtitle_text <- "Importaciones de juguetes por mes de llegada en 2025, en millones de dólares (FOB)"
+subtitle_text <- "Importaciones de juguetes por mes de llegada a Ecuador en 2025, en millones de dólares (FOB)"
 caption_text <- wrap_caption_house(paste(
-  "Fuente: SENAE, registros de importaciones aduaneras, régimen general, 2025.",
-  "Elaboración: Daniel Sánchez Pazmiño para El Quantificador.",
+  "Fuente: Servicio Nacional de Aduana del Ecuador (SENAE), registros de importaciones aduaneras, régimen general, 2025.",
+  "Elaboración: Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE.",
   "Nota: Juguetes son la subpartida arancelaria 9503 (triciclos, muñecas, trenes,",
   "rompecabezas y demás juguetes), importados a consumo. El mes es el de ingreso de la",
   "declaración aduanera. FOB es el valor de la mercadería sin flete ni seguro.",

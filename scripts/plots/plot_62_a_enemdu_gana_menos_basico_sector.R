@@ -52,12 +52,13 @@ p_base <- ggplot(barras, aes(x = porcentaje, y = sector, fill = empleo)) +
       "Más de 8 de cada 10 personas que trabajan en agricultura y pesca ganan menos del básico"
     ),
     subtitle = wrap_subtitle_house(
-      "Personas que trabajan y ganan menos de $482, por sector, enero a mayo de 2026"
+      "Personas que trabajan y ganan menos de $482, por sector, Ecuador, enero a mayo de 2026"
     ),
     caption = wrap_caption_house(
       paste(
-        "Fuente: INEC, ENEMDU de enero a mayo de 2026.",
-        "Elaboración: Daniel Sánchez para El Quantificador de Laboratorio LIDE.",
+        "Fuente: INEC (Ecuador), Encuesta Nacional de Empleo, Desempleo y Subempleo",
+        "(ENEMDU), de enero a mayo de 2026.",
+        "Elaboración: Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE.",
         "Nota: porcentaje sobre todas las personas que trabajan en cada sector.",
         "Sin empleo formal incluye el sector informal, el empleo doméstico y",
         "los no clasificados."
