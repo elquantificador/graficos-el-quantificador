@@ -1,14 +1,14 @@
 # ============================================================
-# plot_67_b_anio_viejo_contaminacion.R
+# plot_69_b_anio_viejo_contaminacion.R
 # Author: Daniel Sanchez
 # Purpose: Líneas con las partículas finas (PM2.5) de Cuenca y Quito en la
 #          noche de Año Nuevo de 2025, en veces lo de una noche normal
 # Inputs:  data/processed/anio_viejo_aire.rds
-# Outputs: outputs/figures/67_b_contaminacion-anio-viejo-ecuador.png
+# Outputs: outputs/figures/69_b_contaminacion-anio-viejo-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
 #   Rscript scripts/data-cleaning/clean_anio_viejo_aire.R
-#   Rscript scripts/plots/plot_67_b_anio_viejo_contaminacion.R
+#   Rscript scripts/plots/plot_69_b_anio_viejo_contaminacion.R
 
 # 0. Setup ----
 
@@ -94,7 +94,7 @@ p_base <- ggplot(veces, aes(posicion, veces, colour = ciudad)) +
 
 # 4. Write outputs ----
 
-png_path <- "outputs/figures/67_b_contaminacion-anio-viejo-ecuador.png"
+png_path <- "outputs/figures/69_b_contaminacion-anio-viejo-ecuador.png"
 spec <- house_spec("portrait")
 
 ggsave(

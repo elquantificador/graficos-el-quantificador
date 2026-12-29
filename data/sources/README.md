@@ -132,12 +132,12 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 
 - El titular nacional usa la mediana de las 24 provincias, incluida Galápagos; el mapa muestra las 23 provincias continentales. Con el precio supuesto, la mediana nacional equivale a 34,66 horas y el 51,49% de las personas incluidas requiere al menos 34 horas.
 
-### Producción de gasolina (68_a): EP Petroecuador
+### Producción de gasolina (67_a): EP Petroecuador
 
 - `data/raw/petroecuador/produccion_gasolina_ene_nov_2026.csv`: totales de enero a noviembre transcritos de las páginas 35 (producción nacional), 37 (Refinería Esmeraldas), 38 (La Libertad) y 39 (Shushufindi) del Informe Estadístico Mensual de EP Petroecuador, cifras provisionales: https://www.eppetroecuador.ec/wp-content/uploads/downloads/2026/12/INFORME-ESTADISTICO-MENSUAL-NOVIEMBRE-2026.pdf. Un barril equivale a 42 galones y el período tiene 334 días.
 - La caída de 13% en los despachos que cita la descripción sale de EP Petroecuador, Despachos día por terminal y producto, corte al 23 de diciembre de 2026: https://www.eppetroecuador.ec/wp-content/plugins/download-monitor/download.php?id=3291. Petroecuador reemplaza el archivo en esa dirección.
 
-### Temperatura del mar en la región Niño 1+2 (69_a): NOAA
+### Temperatura del mar en la región Niño 1+2 (68_a): NOAA
 
 - `data/raw/noaa_sst/wksst9120.for`: temperatura semanal del mar y anomalía frente al promedio de 1991 a 2020, del Climate Prediction Center de la NOAA, descargada el 27 de diciembre de 2026 de https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for. La serie va del 2 de septiembre de 1981 al 16 de diciembre de 2026. La NOAA reemplaza el archivo en esa dirección cada semana.
 - Las personas fallecidas e impactadas que cita la descripción salen de la Secretaría Nacional de Gestión de Riesgos, SitRep 168, corte al 26 de diciembre de 2026: https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_168_Lluvias_29082026_al_26122026_16h56.pdf.

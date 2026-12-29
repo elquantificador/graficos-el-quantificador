@@ -82,8 +82,11 @@ Los ultimos graficos y su estado son:
 - `51_balance-energetico-ecuador.png` (balance de fuentes y destinos del BNEE de ARCONEL, agosto de 2025 a julio de 2026)
 - `52_a_colada-hacer-comprar-ecuador.png` (costo por litro de colada morada hecha en casa y comprada en locales, octubre de 2026)
 - `52_b_sipa-colada-difuntos-ecuador.png` (precio mayorista por libra de las frutas de la colada morada, septiembre y semana del 26 de octubre al 1 de noviembre de 2025, SIPA)
+- `64_empleo-adecuado-noviembre-ecuador.png` (tasa nacional de empleo adecuado, 2021-2026; publicada en el sitio el 21 de diciembre de 2026, sin post de LinkedIn)
 
-En preparacion (borradores sin numero hasta su publicacion):
+Otros gráficos publicados y en preparación:
+
+Los archivos con los nombres anteriores de los gráficos de la refinería (`68_a`) y El Niño (`69_a`) se conservan para que sigan funcionando los enlaces existentes. El catálogo usa sus nuevos números, `67_a` y `68_a`.
 
 - `55_gta-vi-horas-trabajo-ecuador.png` (horas equivalentes al precio de GTA VI, por provincia, ENEMDU anual 2025; publicado en LinkedIn)
 - `56_a_homicidios-menores-ecuador.png` (víctimas menores de 18 años de muertes violentas intencionales, enero a septiembre, 2014 a 2026, MDI; autora: Odalis Clemente; publicado en LinkedIn el 21 de noviembre de 2026)
@@ -101,10 +104,10 @@ En preparacion (borradores sin numero hasta su publicacion):
 - `66_a_efecto-base-pib-ecuador.png` (crecimiento del PIB con y sin el efecto base del petróleo, 2024 a 2026, BCE; portada del carrusel 66, viernes 25 de diciembre de 2026)
 - `66_b_sectores-crecimiento-empleo-ecuador.png` (peso de cada sector en el crecimiento del PIB y en el empleo adecuado, tercer trimestre de 2026, BCE y ENEMDU; carrusel 66)
 - `66_c_exportaciones-consumo-ecuador.png` (crecimiento de exportaciones, inversión y consumo, tercer trimestre de 2026, BCE; carrusel 66)
-- `67_a_precio-anio-viejo-ecuador.png` (precio de un monigote según su altura, diciembre de 2025, con figuras a escala; portada del carrusel 67 de año viejo, jueves 31 de diciembre de 2026)
-- `67_b_contaminacion-anio-viejo-ecuador.png` (partículas finas PM2.5 por hora en Cuenca y Quito, noche de Año Nuevo de 2025 frente a una noche normal; IERSE y REMMAQ; carrusel 67 de año viejo)
-- `68_a_refineria-tercio-gasolina-ecuador.png` (producción de gasolina por refinería y mezclas en terminales, enero a noviembre de 2026, EP Petroecuador; domingo 27 de diciembre de 2026)
-- `69_a_el-nino-2026-comparado-ecuador.png` (anomalía semanal de la temperatura del mar en la región Niño 1+2 por episodio de El Niño, de 1982-83 a 2026, NOAA; lunes 28 de diciembre de 2026)
+- `67_a_refineria-tercio-gasolina-ecuador.png` (producción de gasolina por refinería y mezclas en terminales, enero a noviembre de 2026, EP Petroecuador; domingo 27 de diciembre de 2026)
+- `68_a_el-nino-2026-comparado-ecuador.png` (anomalía semanal de la temperatura del mar en la región Niño 1+2 por episodio de El Niño, de 1982-83 a 2026, NOAA; lunes 28 de diciembre de 2026)
+- `69_a_precio-anio-viejo-ecuador.png` (precio de un monigote según su altura, diciembre de 2025, con figuras a escala; portada del carrusel 69 de año viejo, jueves 31 de diciembre de 2026)
+- `69_b_contaminacion-anio-viejo-ecuador.png` (partículas finas PM2.5 por hora en Cuenca y Quito, noche de Año Nuevo de 2025 frente a una noche normal; IERSE y REMMAQ; carrusel 69 de año viejo)
 - `59_deficit-actuarial-iess-ecuador.png` (déficit actuarial a 40 años del Seguro de Invalidez, Vejez y Muerte del IESS en los escenarios sin reforma, frente al PIB de 2025; valuación actuarial con corte a diciembre de 2024)
 
 - `60_a_inflacion-quito-guayaquil-cuenca-ecuador.png` (inflación anual del IPC en Quito, Guayaquil y Cuenca, enero de 2006 a octubre de 2026, series empalmadas y base julio 2025 a junio 2026 del INEC; especial Fiestas de Quito; carrusel 60)
@@ -113,7 +116,6 @@ En preparacion (borradores sin numero hasta su publicacion):
 - `61_a_comercio-colombia-ecuador.png` (exportaciones e importaciones mensuales FOB con Colombia, enero de 2025 a septiembre de 2026, con la tasa de seguridad sombreada y la caída de febrero a mayo frente a 2025; portada del carrusel 61, martes 8 de diciembre de 2026; Angel Alava González y Daniel Sánchez Pazmiño)
 - `61_b_proveedores-productos-colombia-ecuador.png` (cambio de las importaciones de 10 productos de consumo desde Colombia y desde los demás países, febrero a mayo de 2026 frente a 2025, por subpartida NANDINA y país de origen, BCE; carrusel 61, martes 8 de diciembre de 2026; Angel Alava González y Daniel Sánchez Pazmiño)
 - `61_c_precios-productos-colombia-ecuador.png` (variación del precio de esos 10 productos en el IPC del INEC, febrero a mayo de 2026 frente a 2025, con el IPC general; carrusel 61, martes 8 de diciembre de 2026; Angel Alava González y Daniel Sánchez Pazmiño)
-- `64_empleo-adecuado-noviembre-ecuador.png` (tasa nacional de empleo adecuado de cada mes, 2026 frente a 2021-2025, tabulados de mercado laboral de noviembre de 2026 de la ENEMDU; Gráfico 1 del artículo sobre el regreso de las cifras del INEC; publicada solo en el sitio el 21 de diciembre de 2026)
 - `draft_piramide-poblacion-ecuador.png` (pirámide de población por sexo y edad, 2022 y proyección a 2050, estimaciones y proyecciones del INEC, revisión 2024; acompaña el artículo de The Gerontologist sobre envejecimiento en Ecuador; borrador sin fecha ni número; Daniel Sánchez Pazmiño)
 - `draft_evolucion-pobreza-ecuador.png` (pobreza por ingresos nacional de cada diciembre, 2007 a 2025, y de junio de 2026, con su intervalo de confianza, tabulados de pobreza de junio de 2026 de la ENEMDU; fila 59 del pipeline; borrador sin fecha ni número; Daniel Sánchez Pazmiño)
 
