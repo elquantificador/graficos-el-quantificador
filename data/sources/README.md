@@ -52,6 +52,7 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 | IPC marzo 2026 | `ipc/ipc_ind_nac_reg_ciud_03_2026.xlsx` | Usado en `clean_salario_ipc.R` | `salario_ipc.md` |
 | REESS enero 2026 | `reess/REESS Indicadores Laborales_Empleo_01_2026.xlsx` | Usado en `clean_salario_ipc.R` | `salario_ipc.md` |
 | REESS febrero 2026 | `reess/Indicadores Laborales_Empleo_02_2026.xlsx` | Usado en `clean_reess_salario_industrias.R` | `reess_salario_industrias.md` |
+| REESS octubre 2026 y ENEMDU noviembre 2026 | `reess/reess_empleo_total_octubre_2026.csv`; `enemdu/202611_Tabulados_Mercado_Laboral_EXCEL.xlsx` | Usados en `clean_reess_enemdu_crecimiento.R` | `reess_octubre_2026.md` |
 | RAS MSP nacional | `ras/msp_serie_nac.rds` | Usado en `clean_ras_personal_salud.R` | `ras_personal_salud.md` |
 | Fiscalia muertes de mujeres | `fiscalia/muertes_fem_fiscalia_2026.csv` | Usado en `clean_femicidios.R` | `femicidios.md` |
 | Exportaciones BCE | `exportaciones/05. Export. por Producto Principal y Pais.xlsx` | Usado en `clean_exportaciones_eeuu.R` | `exportaciones_eeuu.md` |
