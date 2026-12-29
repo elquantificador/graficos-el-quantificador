@@ -56,7 +56,7 @@ ciudades <- monigotes |>
     )
   )
 
-# Por altura (67_a). La altura es la que da cada nota. El precio "desde $50"
+# Por altura (69_a). La altura es la que da cada nota. El precio "desde $50"
 # para más de 1,50 m no entra, porque no tiene tope ni una altura precisa.
 
 alturas <- c(

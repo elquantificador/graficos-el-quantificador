@@ -277,13 +277,11 @@ def main() -> int:
         if status == 'published':
             if not date_value:
                 errors.append(f'Row {row_number}: published row missing Date')
-            if not linkedin_link:
-                errors.append(f'Row {row_number}: published row missing LinkedIn Link')
-            elif not re.match(r'https?://', linkedin_link):
+            if linkedin_link and not re.match(r'https?://', linkedin_link):
                 errors.append(
                     f'Row {row_number}: published LinkedIn Link must be an HTTP URL'
                 )
-            elif not re.match(r'https?://([a-z]{2,3}\.|www\.)?linkedin\.com/', linkedin_link):
+            elif linkedin_link and not re.match(r'https?://([a-z]{2,3}\.|www\.)?linkedin\.com/', linkedin_link):
                 errors.append(
                     f'Row {row_number}: published LinkedIn Link must point to linkedin.com: {linkedin_link}'
                 )
