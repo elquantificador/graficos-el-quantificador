@@ -30,10 +30,10 @@ title_text <- paste0(
   "En diciembre, el comercio vende ", round(100 * dic_2025$sobre_promedio),
   "% más que en un mes promedio"
 )
-subtitle_text <- "Ventas mensuales del sector comercio declaradas al SRI, en miles de millones de dólares, 2019 a 2025"
+subtitle_text <- "Ventas mensuales del sector comercio declaradas al SRI, en miles de millones de dólares, Ecuador, 2019 a 2025"
 caption_text <- wrap_caption_house(paste(
-  "Fuente: SRI, ventas y compras por actividad económica, 2019 a 2025.",
-  "Elaboración: Daniel Sánchez Pazmiño para El Quantificador.",
+  "Fuente: Servicio de Rentas Internas (SRI), ventas y compras por actividad económica, 2019 a 2025.",
+  "Elaboración: Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE.",
   "Nota: Comercio es la sección G de la CIIU, que incluye el comercio al por mayor y al",
   "por menor y la reparación de vehículos. Las ventas son las ventas netas declaradas,",
   "sin IVA, más las exportaciones, en dólares corrientes. Los porcentajes comparan cada",

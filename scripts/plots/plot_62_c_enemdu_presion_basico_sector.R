@@ -33,7 +33,7 @@ nombres <- tibble::tribble(
   "Comercio",                        41.4,      60.5,      0.5,         14,
   "Manufactura",                     31.5,      31.0,      0,           14,
   "Construcción",                    -24.0,     29.0,      0,           14,
-  "Agricultura y pesca",             28.0,      45.5,      0,           12,
+  "Agricultura y pesca",             28.0,      43.4,      0,           12,
   "Alojamiento y comidas",           14.5,      61.0,      0.5,         12,
   "Profesionales y administrativos", -6.1,      48.5,      0.5,         16,
   "Transporte",                      3.5,       40.5,      0,           14,
@@ -97,14 +97,16 @@ p_base <- ggplot(presion, aes(x = cambio_vab_trabajador, y = formales_hasta_el_b
     subtitle = wrap_subtitle_house(
       paste(
         "Variación del valor agregado por trabajador, 2017-2025, y trabajadores",
-        "formales que ganan hasta el básico, enero a mayo de 2026, por sector"
+        "formales que ganan hasta el básico, enero a mayo de 2026, por sector, Ecuador"
       )
     ),
     caption = wrap_caption_house(
       paste(
-        "Fuente: BCE, valor agregado bruto por industria (IEM 4.3.2); OIT, ILOSTAT;",
-        "INEC, ENEMDU de enero a mayo de 2026.",
-        "Elaboración: Daniel Sánchez para El Quantificador de Laboratorio LIDE.",
+        "Fuente: Banco Central del Ecuador (BCE), valor agregado bruto por industria (IEM 4.3.2);",
+        "Organización Internacional del Trabajo (OIT), ILOSTAT;",
+        "INEC, Encuesta Nacional de Empleo, Desempleo y Subempleo (ENEMDU),",
+        "de enero a mayo de 2026.",
+        "Elaboración: Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE.",
         "Nota: en azul, los sectores donde lo que crea cada trabajador creció menos",
         "que el salario básico unificado (SBU) y una parte mayor que el promedio de sus formales gana hasta",
         "$506 (105% del básico de $482). El tamaño de cada círculo es la parte de",
