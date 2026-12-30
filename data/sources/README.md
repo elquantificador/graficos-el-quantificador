@@ -141,3 +141,5 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 
 - `data/raw/noaa_sst/wksst9120.for`: temperatura semanal del mar y anomalía frente al promedio de 1991 a 2020, del Climate Prediction Center de la NOAA, descargada el 27 de diciembre de 2026 de https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for. La serie va del 2 de septiembre de 1981 al 16 de diciembre de 2026. La NOAA reemplaza el archivo en esa dirección cada semana.
 - Las personas fallecidas e impactadas que cita la descripción salen de la Secretaría Nacional de Gestión de Riesgos, SitRep 168, corte al 26 de diciembre de 2026: https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_168_Lluvias_29082026_al_26122026_16h56.pdf.
+
+- REESS y ENEMDU, comparación hasta octubre de 2026: [fuentes y metodología](reess_octubre_2026.md).
