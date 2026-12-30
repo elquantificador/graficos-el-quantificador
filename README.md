@@ -122,3 +122,5 @@ Los archivos con los nombres anteriores de los gráficos de la refinería (`68_a
 ## Notas sobre los datos
 
 Los archivos de datos crudos viven bajo `data/raw/`, organizados por tema o fuente. El inventario y las fichas metodologicas estan en `data/sources/`, empezando por `data/sources/README.md`.
+
+- **70:** Empleo registrado del REESS y empleo de la ENEMDU, enero de 2025 a octubre de 2026.
