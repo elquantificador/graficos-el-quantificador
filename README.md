@@ -118,6 +118,9 @@ Los archivos con los nombres anteriores de los gráficos de la refinería (`68_a
 - `61_c_precios-productos-colombia-ecuador.png` (variación del precio de esos 10 productos en el IPC del INEC, febrero a mayo de 2026 frente a 2025, con el IPC general; carrusel 61, martes 8 de diciembre de 2026; Angel Alava González y Daniel Sánchez Pazmiño)
 - `draft_piramide-poblacion-ecuador.png` (pirámide de población por sexo y edad, 2022 y proyección a 2050, estimaciones y proyecciones del INEC, revisión 2024; acompaña el artículo de The Gerontologist sobre envejecimiento en Ecuador; borrador sin fecha ni número; Daniel Sánchez Pazmiño)
 - `draft_evolucion-pobreza-ecuador.png` (pobreza por ingresos nacional de cada diciembre, 2007 a 2025, y de junio de 2026, con su intervalo de confianza, tabulados de pobreza de junio de 2026 de la ENEMDU; fila 59 del pipeline; borrador sin fecha ni número; Daniel Sánchez Pazmiño)
+- `71_a_busquedas-gasolina-ecuador.png` (búsquedas diarias de «gasolina» en Google en Ecuador, octubre a diciembre de 2026; borrador).
+- `71_b_consultas-gasolina-ecuador.png` (consultas relacionadas con «gasolina» que más subieron en Google en Ecuador, siete días al 30 de diciembre de 2026; borrador).
+- `71_d_provincias-gasolina-ecuador.png` (interés de búsqueda de gasolina por provincia, Google Trends, diciembre de 2026; borrador)
 
 ## Notas sobre los datos
 

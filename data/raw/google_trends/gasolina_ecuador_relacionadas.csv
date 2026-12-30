@@ -1,0 +1,37 @@
+tipo,consulta,valor,fecha_descarga
+top,gasolina ecuador,100,2026-12-30
+top,gasolina quito,91,2026-12-30
+top,gasolina en quito,74,2026-12-30
+top,gasolina en ecuador,74,2026-12-30
+top,gasolina hoy,46,2026-12-30
+top,precio gasolina,40,2026-12-30
+top,hay gasolina en quito,35,2026-12-30
+top,no hay gasolina,35,2026-12-30
+top,bomba de gasolina,28,2026-12-30
+top,gasolina super,25,2026-12-30
+top,gasolina ecuador precio,18,2026-12-30
+top,escasez de gasolina,15,2026-12-30
+top,gasolina extra ecuador,14,2026-12-30
+top,no hay gasolina en quito,14,2026-12-30
+top,precio de la gasolina,13,2026-12-30
+top,donde hay gasolina,12,2026-12-30
+top,porque no hay gasolina,12,2026-12-30
+top,precio de gasolina en ecuador,10,2026-12-30
+top,gasolina extra precio,8,2026-12-30
+top,gasolina en ibarra,7,2026-12-30
+top,donde hay gasolina extra en quito,3,2026-12-30
+top,que pasa con la gasolina hoy,1,2026-12-30
+top,escacez de gasolina,1,2026-12-30
+rising,donde hay gasolina extra en quito,Breakout,2026-12-30
+rising,que pasa con la gasolina hoy,Breakout,2026-12-30
+rising,escacez de gasolina,Breakout,2026-12-30
+rising,donde hay gasolina,+550%,2026-12-30
+rising,hay gasolina en quito,+350%,2026-12-30
+rising,no hay gasolina en quito,+350%,2026-12-30
+rising,escasez de gasolina,+300%,2026-12-30
+rising,gasolina en quito,+250%,2026-12-30
+rising,gasolina quito,+250%,2026-12-30
+rising,gasolina hoy,+200%,2026-12-30
+rising,no hay gasolina,+170%,2026-12-30
+rising,porque no hay gasolina,+160%,2026-12-30
+rising,gasolina en ibarra,+70%,2026-12-30

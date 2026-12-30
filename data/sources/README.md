@@ -143,3 +143,10 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 - Las personas fallecidas e impactadas que cita la descripción salen de la Secretaría Nacional de Gestión de Riesgos, SitRep 168, corte al 26 de diciembre de 2026: https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_168_Lluvias_29082026_al_26122026_16h56.pdf.
 
 - REESS y ENEMDU, comparación hasta octubre de 2026: [fuentes y metodología](reess_octubre_2026.md).
+
+### Búsquedas de gasolina (71): Google Trends
+
+- `data/raw/google_trends/gasolina_ecuador_diario.csv`: interés de búsqueda diario de la palabra «gasolina» en Ecuador, últimos tres meses, descargado el 30 de diciembre de 2026 con `scripts/data-cleaning/download_google_trends_gasolina.R` (https://trends.google.com/trends/explore?geo=EC&q=gasolina&date=today%203-m). El índice es relativo (máximo del período = 100) y se calcula con muestras, así que puede variar un poco entre descargas.
+- `data/raw/google_trends/gasolina_ecuador_relacionadas.csv` (71_b): consultas relacionadas con «gasolina» en Ecuador, últimos siete días, mismo script y fecha de descarga.
+
+- `data/raw/google_trends/gasolina_ecuador_provincias.csv` (gráfico 71_d): Google Trends, interés de búsqueda de "gasolina" por provincia, últimos siete días, consultado el 30 de diciembre de 2026.
