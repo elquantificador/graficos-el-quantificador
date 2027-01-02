@@ -122,7 +122,6 @@ Los archivos con los nombres anteriores de los gráficos de la refinería (`68_a
 - `71_b_consultas-gasolina-ecuador.png` (consultas relacionadas con «gasolina» que más subieron en Google en Ecuador, siete días al 30 de diciembre de 2026; borrador).
 - `71_d_provincias-gasolina-ecuador.png` (interés de búsqueda de gasolina por provincia, Google Trends, diciembre de 2026; borrador)
 - `73_exportaciones-destino-ecuador.png` (exportaciones FOB de 2025 por país de destino, BCE; Moisés Guzmán Proaño; borrador).
-- `74_el-nino-hectareas-perdidas-ecuador.png` (hectáreas de cultivos perdidas por provincia, SNGR, SitRep 176; borrador).
 
 ## Notas sobre los datos
 

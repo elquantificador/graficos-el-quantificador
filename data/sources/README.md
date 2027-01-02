@@ -154,7 +154,3 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 ### Exportaciones por país de destino (73): BCE
 
 - [Fuente, indicador y notas](bce_exportaciones_destino.md). Los productos por destino que cita la descripción salen de `data/raw/exportaciones/05. Export. por Producto Principal y País.xlsx`, año 2025, que suma el mismo total (37.152,0 millones de dólares).
-
-### Hectáreas perdidas por El Niño (74): SNGR
-
-- `data/raw/sngr/sitrep_hectareas_provincia_2026.csv`: hectáreas afectadas y perdidas por provincia, sección «Afectaciones a medios de vida» de los informes de situación (SitRep) 168, corte al 26 de diciembre de 2026 a las 16:56, y 176, corte al 31 de diciembre de 2026 a las 12:09: https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_176_Lluvias_29082026_al_31122026_12h09.pdf. Un guion en el informe se guarda como 0. El informe no separa por cultivo. Para actualizar, agrega las filas del nuevo SitRep.
