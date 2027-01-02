@@ -1,12 +1,12 @@
 # ============================================================
-# plot_inec_piramide_poblacion.R
+# plot_74_inec_piramide_poblacion.R
 # Pirámide de población de Ecuador por sexo y edad: 2022 (barras)
 # y proyección a 2050 (contorno).
 # Requiere: data/processed/inec_piramide_poblacion.rds
-# Guarda:   outputs/figures/draft_piramide-poblacion-ecuador.png
+# Guarda:   outputs/figures/74_piramide-poblacion-ecuador.png
 # ============================================================
 # Ejecutar desde la raíz del proyecto:
-#   Rscript scripts/plots/plot_inec_piramide_poblacion.R
+#   Rscript scripts/plots/plot_74_inec_piramide_poblacion.R
 # ============================================================
 
 source("scripts/utils.R")
@@ -14,7 +14,7 @@ source("scripts/packages.R")
 ensure_packages(c("dplyr", "ggplot2", "scales", "ragg", "stringr"))
 
 data_path <- "data/processed/inec_piramide_poblacion.rds"
-out_path <- "outputs/figures/draft_piramide-poblacion-ecuador.png"
+out_path <- "outputs/figures/74_piramide-poblacion-ecuador.png"
 
 if (!file.exists(data_path)) {
   message("No existe ", data_path, ". Ejecutando limpieza previa...")
