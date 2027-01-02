@@ -23,35 +23,27 @@ if (!file.exists(data_path)) {
 
 piramide <- readRDS(data_path)
 
-# Millones de personas de 65 años y más y de 0 a 14 años, para el texto
-millones <- piramide |>
-  mutate(
-    grupo = case_when(
-      edad_inicio < 15 ~ "ninos",
-      edad_inicio >= 65 ~ "mayores",
-      TRUE ~ NA_character_
-    )
-  ) |>
-  filter(!is.na(grupo)) |>
+# Personas de 15 a 64 años por cada persona de 65 años y más, para el texto
+razon <- piramide |>
   summarise(
-    millones = sum(poblacion, na.rm = FALSE) / 1e6,
-    .by = c(anio, grupo)
-  )
+    trabajar = sum(poblacion[edad_inicio >= 15 & edad_inicio < 65]),
+    mayores = sum(poblacion[edad_inicio >= 65]),
+    .by = anio
+  ) |>
+  mutate(razon = trabajar / mayores)
 
-fmt_millones <- function(anio_sel, grupo_sel) {
-  valor <- millones$millones[millones$anio == anio_sel & millones$grupo == grupo_sel]
-  format(round(valor, 2), nsmall = 2, decimal.mark = ",")
+fmt_razon <- function(anio_sel) {
+  format(round(razon$razon[razon$anio == anio_sel], 1), nsmall = 1, decimal.mark = ",")
 }
 
-title_raw <- "En 2050, Ecuador tendrá más adultos mayores que niños"
+title_raw <- "En 2050, Ecuador tendrá menos de 4 personas en edad de trabajar por cada adulto mayor"
 subtitle_raw <- "Población por sexo y edad, como porcentaje del total: 2022 (barras) y proyección 2050 (contorno)"
 caption_raw <- paste0(
   "Fuente: INEC, Estimaciones y proyecciones de población, revisión 2024. ",
   "Elaboración: Daniel Sánchez Pazmiño para El Quantificador de Laboratorio LIDE. ",
-  "Nota: Adultos mayores: 65 años y más; niños: 0 a 14 años. ",
-  "En 2050 se proyectan ", fmt_millones(2050, "mayores"), " millones de adultos mayores y ",
-  fmt_millones(2050, "ninos"), " millones de niños; en 2022 eran ",
-  fmt_millones(2022, "mayores"), " y ", fmt_millones(2022, "ninos"), " millones. ",
+  "Nota: Edad de trabajar: 15 a 64 años; adultos mayores: 65 años y más. ",
+  "Por cada adulto mayor se proyectan ", fmt_razon(2050),
+  " personas en edad de trabajar en 2050; en 2022 eran ", fmt_razon(2022), ". ",
   "Cada barra agrupa 5 años; la última, de 95 a 100."
 )
 
