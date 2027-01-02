@@ -151,11 +151,6 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 
 - `data/raw/google_trends/gasolina_ecuador_provincias.csv` (gráfico 71_d): Google Trends, interés de búsqueda de "gasolina" por provincia, últimos siete días, consultado el 30 de diciembre de 2026.
 
-### Producción de diésel (72): EP Petroecuador
-
-- `data/raw/petroecuador/produccion_diesel_ene_nov_2026.csv`: parte de la producción nacional de diésel de cada refinería, de enero a noviembre de 2026, y galones diarios de Esmeraldas. Son los valores redondeados de la fila del gráfico en el Pipeline de gráficos, tomados del Informe Estadístico Mensual de EP Petroecuador (cifras provisionales), el mismo documento del gráfico 67_a. Pendiente: reemplazarlos por los barriles de las páginas de producción (35 a 39).
-- El 81% importado de la nota compara los 35,3 millones de barriles de diésel 2 y prémium importados (página 8 del mismo informe) con la producción nacional.
-
 ### Exportaciones por país de destino (73): BCE
 
 - [Fuente, indicador y notas](bce_exportaciones_destino.md). Los productos por destino que cita la descripción salen de `data/raw/exportaciones/05. Export. por Producto Principal y País.xlsx`, año 2025, que suma el mismo total (37.152,0 millones de dólares).
