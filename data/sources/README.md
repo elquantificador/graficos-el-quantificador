@@ -150,3 +150,7 @@ Las fichas `.md` de cada fuente documentan la version, el archivo interno utiliz
 - `data/raw/google_trends/gasolina_ecuador_relacionadas.csv` (71_b): consultas relacionadas con «gasolina» en Ecuador, últimos siete días, mismo script y fecha de descarga.
 
 - `data/raw/google_trends/gasolina_ecuador_provincias.csv` (gráfico 71_d): Google Trends, interés de búsqueda de "gasolina" por provincia, últimos siete días, consultado el 30 de diciembre de 2026.
+
+### Exportaciones por país de destino (73): BCE
+
+- [Fuente, indicador y notas](bce_exportaciones_destino.md). Los productos por destino que cita la descripción salen de `data/raw/exportaciones/05. Export. por Producto Principal y País.xlsx`, año 2025, que suma el mismo total (37.152,0 millones de dólares).
